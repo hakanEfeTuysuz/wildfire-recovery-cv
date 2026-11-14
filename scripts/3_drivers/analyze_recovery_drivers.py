@@ -3,7 +3,7 @@ kullandığı piksel veri setinin (data/interim/recovery_dataset.npz) üretimi."
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import pearsonr
-from wildfire.config import FIGURES_DIR, RECOVERY_DATASET, TARGET_YEAR
+from wildfire.config import FIGURES_DIR, RECOVERY_DATASET, TARGET_YEAR, PIPELINE_VERSION
 from wildfire.imagery import (
     compute_nbr_and_mask, find_best_august_date, get_terrain_features, align_to_reference, load_fire_reference,
 )
@@ -97,5 +97,6 @@ np.savez(
     x_coord=xx[final_valid],
     y_coord=yy[final_valid],
     nbr_2026_date=np.array(str(best_date)),
+    pipeline_version=np.array(PIPELINE_VERSION),
 )
 print(f"Kaydedildi: {RECOVERY_DATASET} (model için, koordinatlar dahil)")

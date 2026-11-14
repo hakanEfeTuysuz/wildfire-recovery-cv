@@ -6,13 +6,10 @@ import numpy as np
 import pandas as pd
 from wildfire.config import INTERIM_DIR, TABLES_DIR, PRE_FIRE_DATE, POST_FIRE_DATE, TARGET_YEAR, PIPELINE_VERSION
 from wildfire.imagery import compute_nbr_and_mask, get_dates_in_window, align_to_reference, load_fire_reference
-from wildfire.severity import SEVERITY_LABELS, BURNED_CLASSES
+from wildfire.severity import SEVERITY_LABELS, class_means
 
 T0_DATE = date.fromisoformat(POST_FIRE_DATE)
 OUT_PATH = TABLES_DIR / "recovery_timeseries_dense.csv"
-
-severity_labels = SEVERITY_LABELS
-burned_indices = BURNED_CLASSES
 
 if os.path.exists(OUT_PATH):
     existing = pd.read_csv(OUT_PATH)
@@ -44,21 +41,13 @@ nbr_pre, mask_pre, forest_mask = ref.nbr_pre, ref.mask_pre, ref.forest_mask
 severity_class = ref.severity_class
 
 
-MIN_VALID_PIXELS = 50
-
-def build_rows(mean_arr, valid_2d, tarih, t_yil):
-    rows = []
-    for idx in burned_indices:
-        class_mask = (severity_class == idx) & valid_2d
-        values = mean_arr[class_mask]
-        values = values[~np.isnan(values)]
-        if len(values) < MIN_VALID_PIXELS:
-            continue
-        mean_val = float(values.mean())
-        rows.append({"tarih": tarih, "t_yil": t_yil,
-                      "siddet_sinifi": severity_labels[idx], "ortalama_nbr": mean_val,
-                      "surum": PIPELINE_VERSION})
-    return rows
+def build_rows(nbr_values, valid_2d, tarih, t_yil):
+    return [
+        {"tarih": tarih, "t_yil": t_yil, "siddet_sinifi": SEVERITY_LABELS[r["sinif"]],
+         "ortalama_nbr": r["ortalama"], "n_piksel": r["n_piksel"], "kapsama": round(r["kapsama"], 4),
+         "surum": PIPELINE_VERSION}
+        for r in class_means(nbr_values, valid_2d, severity_class, label=tarih)
+    ]
 
 
 if str(T0_DATE) not in done_dates:

@@ -243,6 +243,12 @@ Aynı güncellemede ayrıca şu hatalar düzeltilmiştir:
 - `requirements.txt` eksikti (pandas, scikit-learn, xarray, pyproj yoktu) ve kullanılmayan ağır paketler (torch, plotly, scikit-image) içeriyordu.
 - Şiddet eşikleri ve etiketleri tek bir yerde (`src/wildfire/severity.py`) toplandı.
 
+Sonraki inceleme (Kasım 2026, `PIPELINE_VERSION = 3`):
+- Zaman serilerinde bir tarih, bir şiddet sınıfının ortalamasına yalnızca o sınıfın piksellerinin en az %50'si o tarihte geçerliyse katılır (`MIN_CLASS_COVERAGE`). Önceden 50 piksel (sınıfın ~%0,05'i) yetiyordu; kısmen bulutlu ya da eksik karolu tarihler, sınıfın küçük ve temsili olmayan bir parçasının ortalamasını tam görüntü gibi seriye ekliyordu. CSV'lere `kapsama` ve `n_piksel` sütunları eklendi.
+- `estimate_recovery_time.py` ve Het betikleri, girdileri güncel işleme sürümüyle üretilmemişse uyarı verir (`recovery_dataset.npz` artık sürüm bilgisini saklar).
+- `het_reliability.py`: ek tarihlerin mozaiği dışında kalan noktalar, en yakın sınır pikselinin değerini almak yerine geçersiz sayılır.
+- Toparlanma süresi, başlangıç düzeyi yangın öncesinin üstündeyse (formül tanımsız) artık hesaplanmaz; ana tarih ek tarihlerden biriyle çakışırsa o tarih güvenilirlik analizinden çıkarılır; `SpatialFolds` kimlik kodlamasının bozulacağı çok küçük blok boyutlarında hata verir.
+
 ## Sınırlılıklar
 
 - Tek bir yangın olayı incelenmiştir; bulguların genellenebilirliği henüz sınanmamıştır.

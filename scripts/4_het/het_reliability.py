@@ -7,10 +7,10 @@ import xarray as xr
 from itertools import combinations
 from wildfire.config import TABLES_DIR, nbr_cache_path
 from wildfire.imagery import get_sentinel2_items, compute_nbr_and_mask
-from wildfire.het import load_dataset, condition_matrix, SpatialFolds, oof_predict, EXTRA_DATES, main_date
+from wildfire.het import load_dataset, condition_matrix, SpatialFolds, oof_predict, extra_dates, main_date
 
-DATES = EXTRA_DATES   # npz'deki ana tarih (ör. 2026-08-20) ile birlikte 3 tarih
 d = load_dataset()
+DATES = extra_dates(d)   # npz'deki ana tarih (ör. 2026-08-20) ile birlikte 3 tarih
 MAIN_DATE = main_date(d)
 x_c, y_c = d["x_coord"], d["y_coord"]
 X = condition_matrix(d)
@@ -31,7 +31,10 @@ for date in DATES:
     sel = nbr.sel(x=xs, y=ys, method="nearest")
     off = np.maximum(np.abs(sel.x.values - x_c), np.abs(sel.y.values - y_c))
     print(f"    koordinat sapması: medyan {np.median(off):.1f} m, en büyük {off.max():.1f} m")
-    ok = good.sel(x=xs, y=ys, method="nearest").values.astype(bool)
+    # En yakın piksel seçimi mozaik dışındaki noktalarda sınırdaki piksele "yapışır";
+    # yarım pikselden uzak eşleşmeler geçersiz sayılır.
+    res = abs(float(nbr.rio.resolution()[0]))
+    ok = good.sel(x=xs, y=ys, method="nearest").values.astype(bool) & (off <= res / 2)
     v = np.where(ok & np.isfinite(sel.values), sel.values, np.nan).astype("float32")
     np.save(cache, v)
     series[date] = v.astype("float64")

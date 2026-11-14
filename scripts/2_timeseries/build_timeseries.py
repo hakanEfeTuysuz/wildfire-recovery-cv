@@ -3,24 +3,20 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from wildfire.config import FIGURES_DIR, TABLES_DIR, TARGET_YEAR
 from wildfire.imagery import compute_nbr_and_mask, find_best_august_date, align_to_reference, load_fire_reference
-from wildfire.severity import SEVERITY_LABELS, BURNED_CLASSES
+from wildfire.severity import SEVERITY_LABELS, class_means
 
 ref = load_fire_reference()
 nbr_pre, mask_pre, forest_mask = ref.nbr_pre, ref.mask_pre, ref.forest_mask
 severity_labels = SEVERITY_LABELS
 severity_class = ref.severity_class
-burned_indices = BURNED_CLASSES  # sadece gerçekten yanmış sınıfları takip ediyoruz
 
 records = []
 
 
 def mean_nbr_per_class(nbr_array, valid_2d, label):
-    for idx in burned_indices:
-        class_mask = (severity_class == idx) & valid_2d
-        if class_mask.sum() == 0:
-            continue
-        mean_val = float(nbr_array.values[class_mask].mean())
-        records.append({"donem": label, "siddet_sinifi": severity_labels[idx], "ortalama_nbr": mean_val})
+    for r in class_means(nbr_array.values, valid_2d, severity_class, label=label):
+        records.append({"donem": label, "siddet_sinifi": severity_labels[r["sinif"]],
+                        "ortalama_nbr": r["ortalama"], "kapsama": round(r["kapsama"], 4)})
 
 
 mean_nbr_per_class(nbr_pre, (mask_pre & forest_mask).values, "2021_oncesi")

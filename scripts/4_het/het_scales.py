@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from itertools import combinations
 from wildfire.config import TABLES_DIR, nbr_cache_path
-from wildfire.het import load_dataset, condition_matrix, SpatialFolds, oof_predict, smooth_grid, EXTRA_DATES, main_date
+from wildfire.het import load_dataset, condition_matrix, SpatialFolds, oof_predict, smooth_grid, extra_dates, main_date
 
 CELL = 10
 DEEP_ITER = 200
@@ -15,6 +15,7 @@ d = load_dataset()
 x_c, y_c = d["x_coord"], d["y_coord"]
 X = condition_matrix(d)
 MAIN_DATE = main_date(d)
+EXTRA_DATES = extra_dates(d)   # het_reliability.py tarafından önbelleklenir
 DATES = [MAIN_DATE] + EXTRA_DATES
 
 series = {MAIN_DATE: d["nbr_2026"].astype("float64")}

@@ -16,3 +16,34 @@ def classify_severity(dnbr_values):
     dnbr_values = np.asarray(dnbr_values)
     cls = np.digitize(dnbr_values, SEVERITY_BOUNDS)
     return np.where(np.isnan(dnbr_values), -1, cls)
+
+
+# Bir tarihin bir şiddet sınıfının ortalamasına katılması için, sınıf piksellerinin
+# en az bu oranının o tarihte geçerli (bulutsuz, kapsama içinde) olması gerekir.
+# Aksi halde ortalama, sınıfın küçük ve temsili olmayan bir parçasından hesaplanır;
+# tarihler arasında ölçülen alan değiştikçe seri yapay olarak sıçrar.
+MIN_CLASS_COVERAGE = 0.5
+
+
+def class_means(values, valid_2d, severity_class, min_coverage=MIN_CLASS_COVERAGE, label=""):
+    """Yanmış her şiddet sınıfı için geçerli piksellerin ortalamasını döndürür.
+
+    Dönüş: [{"sinif": idx, "ortalama": float, "n_piksel": int, "kapsama": float}, ...]
+    Kapsaması ``min_coverage`` altında kalan sınıflar atlanır (ekrana yazılır).
+    """
+    values = np.asarray(values)
+    rows = []
+    for idx in BURNED_CLASSES:
+        in_class = severity_class == idx
+        n_class = int(in_class.sum())
+        if n_class == 0:
+            continue
+        ok = in_class & valid_2d & np.isfinite(values)
+        n_ok = int(ok.sum())
+        coverage = n_ok / n_class
+        if coverage < min_coverage:
+            print(f"    [atlandı] {label} {SEVERITY_LABELS[idx]}: kapsama %{100 * coverage:.0f} "
+                  f"(< %{100 * min_coverage:.0f})")
+            continue
+        rows.append({"sinif": idx, "ortalama": float(values[ok].mean()), "n_piksel": n_ok, "kapsama": coverage})
+    return rows

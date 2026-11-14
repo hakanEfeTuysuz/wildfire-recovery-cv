@@ -4,7 +4,7 @@ import numpy as np
 from scipy import ndimage
 from sklearn.ensemble import HistGradientBoostingRegressor
 
-from wildfire.config import RECOVERY_DATASET
+from wildfire.config import RECOVERY_DATASET, PIPELINE_VERSION
 
 BLOCK = 1000
 K = 5
@@ -17,12 +17,25 @@ EXTRA_DATES = ["2026-07-24", "2026-08-03"]
 
 def load_dataset(path=RECOVERY_DATASET):
     d = np.load(path)
-    return {k: d[k] for k in d.files}
+    d = {k: d[k] for k in d.files}
+    version = int(d["pipeline_version"]) if "pipeline_version" in d else None
+    if version != PIPELINE_VERSION:
+        print(f"⚠ UYARI: {path} güncel işleme sürümüyle (v{PIPELINE_VERSION}) üretilmemiş "
+              f"(dosyadaki: {'yok' if version is None else f'v{version}'}); sonuçlar eski "
+              "(ör. ofset düzeltmesi öncesi) veriye dayanıyor olabilir. "
+              "Önce analyze_recovery_drivers.py'yi çalıştırın.\n")
+    return d
 
 
 def main_date(d):
     """Veri setindeki hedef (2026) görüntünün tarihi; eski npz dosyalarında yoksa varsayılan."""
     return str(d["nbr_2026_date"]) if "nbr_2026_date" in d else "2026-08-20"
+
+
+def extra_dates(d):
+    """Güvenilirlik analizi için ek tarihler; ana tarihle çakışan atılır (aksi halde aynı
+    görüntü kendisiyle karşılaştırılır ve r = 1 güvenilirliği yapay olarak şişirir)."""
+    return [dt for dt in EXTRA_DATES if dt != main_date(d)]
 
 
 def condition_matrix(d):
@@ -35,8 +48,14 @@ def condition_matrix(d):
 class SpatialFolds:
     def __init__(self, x, y, block=BLOCK, k=K, seed=SEED):
         self.k = k
-        self.block_id = (np.floor(x / block).astype(np.int64) * 10000
-                         + np.floor(y / block).astype(np.int64))
+        bx = np.floor(x / block).astype(np.int64)
+        by = np.floor(y / block).astype(np.int64)
+        # Blok kimliği bx * 10000 + by olarak kodlanır; by (ve komşusu by + 1) 10000'e
+        # ulaşırsa farklı bloklar aynı kimliği alır ve tampon bölgeler sessizce bozulur.
+        if by.min() < 1 or by.max() >= 9999:
+            raise ValueError(f"Blok boyutu {block} m bu koordinatlar için çok küçük (blok y indeksi "
+                             f"{by.min()}..{by.max()}, 1..9998 aralığında olmalı)")
+        self.block_id = bx * 10000 + by
         self.ub = np.unique(self.block_id)
         rng = np.random.default_rng(seed)
         self.perm_fold = rng.permutation(len(self.ub)) % k

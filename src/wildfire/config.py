@@ -32,7 +32,10 @@ TARGET_YEAR = 2026                          # toparlanma düzeyinin ölçüldü�
 
 # Önbelleklenen ara çıktıların sürümü. Ön işleme mantığı değiştiğinde artırılır ki
 # eski (hatalı) önbellekler sessizce yeniden kullanılmasın.
-PIPELINE_VERSION = 2
+#   1: ilk sürüm (Sentinel-2 ofset düzeltmesi yok)
+#   2: BOA_ADD_OFFSET düzeltmesi, SCL nodata ve maske hizalama düzeltmeleri
+#   3: zaman serilerinde sınıf kapsama eşiği; npz'ye sürüm bilgisi eklendi
+PIPELINE_VERSION = 3
 
 
 def nbr_cache_path(date):

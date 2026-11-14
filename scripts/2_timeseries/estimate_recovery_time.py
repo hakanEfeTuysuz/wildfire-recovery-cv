@@ -5,11 +5,15 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.optimize import least_squares
 from scipy.stats import linregress
-from wildfire.config import FIGURES_DIR, TABLES_DIR
+from wildfire.config import FIGURES_DIR, TABLES_DIR, PIPELINE_VERSION
 from wildfire.severity import BURNED_LABELS
 
 df = pd.read_csv(TABLES_DIR / "recovery_timeseries_dense.csv")
 df = df.dropna(subset=["ortalama_nbr"])
+if "surum" not in df.columns or (df["surum"] != PIPELINE_VERSION).any():
+    print(f"⚠ UYARI: yoğun zaman serisi güncel işleme sürümüyle (v{PIPELINE_VERSION}) üretilmemiş; "
+          "sonuçlar eski (ör. ofset düzeltmesi öncesi) veriye dayanıyor olabilir. "
+          "Önce build_dense_timeseries.py'yi çalıştırın.\n")
 
 severity_order = BURNED_LABELS
 colors = dict(zip(severity_order, ["tab:blue", "tab:orange", "tab:green", "tab:red"]))
@@ -32,6 +36,9 @@ print(f"{'Sınıf':22s} {'n':>4s} {'Öncesi NBR':>10s} {'Tavan (A)':>10s} {'tau 
 
 for label in severity_order:
     sub = df[df["siddet_sinifi"] == label]
+    if sub["t_yil"].notna().sum() < 4:
+        print(f"{label:22s} yeterli gözlem yok (en az 4 tarih gerekir), atlanıyor")
+        continue
     nbr_pre = float(sub[sub["t_yil"].isna()]["ortalama_nbr"].iloc[0]) if sub["t_yil"].isna().any() else None
     fit_sub = sub[sub["t_yil"].notna()].sort_values("t_yil")
     t_vals = fit_sub["t_yil"].values.astype(float)
@@ -77,6 +84,8 @@ for label in severity_order:
             recover_str = "BELİRLENEMEDİ (doygunluk yok) — ancak doğrusal trend anlamlı, toparlanma sürüyor olabilir"
         else:
             recover_str = "BELİRLENEMEDİ — ve doğrusal trend de anlamlı değil: bu sınıf muhtemelen erken bir dengeye oturmuş, net bir toparlanma süreci gözlenmiyor"
+    elif N0 >= nbr_pre:
+        recover_str = f"başlangıç düzeyi (N0={N0:.3f}) zaten yangın öncesinin ({nbr_pre:.3f}) üstünde — süre tanımsız"
     elif A > nbr_pre:
         t_recover = -tau * np.log((A - nbr_pre) / (A - N0))
         recover_str = f"~{t_recover:.1f} yıl (yangından itibaren)"
