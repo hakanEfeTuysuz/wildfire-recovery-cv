@@ -9,6 +9,10 @@ SEVERITY_LABELS = [
 SEVERITY_COLORS = ["#0b6623", "#66bb6a", "#fff9c4", "#ffd54f", "#ff8a65", "#e53935", "#7b0000"]
 BURNED_CLASSES = [3, 4, 5, 6]  # sadece gerçekten yanmış sınıflar
 BURNED_LABELS = [SEVERITY_LABELS[i] for i in BURNED_CLASSES]
+# Kontrol: yanmamış (dNBR -0.1..0.1) orman/maki pikselleri. Aynı tarihlerdeki NBR'leri,
+# yangından bağımsız yıllar arası farkları (kuraklık, fenoloji, tarih, atmosfer) gösterir.
+CONTROL_CLASS = 2
+CONTROL_LABEL = SEVERITY_LABELS[CONTROL_CLASS]
 
 
 def classify_severity(dnbr_values):
@@ -26,15 +30,16 @@ def classify_severity(dnbr_values):
 MIN_CLASS_COVERAGE = 0.5
 
 
-def class_means(values, valid_2d, severity_class, min_coverage=MIN_CLASS_COVERAGE, label=""):
-    """Yanmış her şiddet sınıfı için geçerli piksellerin ortalamasını döndürür.
+def class_means(values, valid_2d, severity_class, min_coverage=MIN_CLASS_COVERAGE, label="",
+                classes=BURNED_CLASSES):
+    """``classes`` içindeki (varsayılan: yanmış) her şiddet sınıfı için geçerli piksellerin ortalamasını döndürür.
 
     Dönüş: [{"sinif": idx, "ortalama": float, "n_piksel": int, "kapsama": float}, ...]
     Kapsaması ``min_coverage`` altında kalan sınıflar atlanır (ekrana yazılır).
     """
     values = np.asarray(values)
     rows = []
-    for idx in BURNED_CLASSES:
+    for idx in classes:
         in_class = severity_class == idx
         n_class = int(in_class.sum())
         if n_class == 0:
