@@ -5,6 +5,9 @@ os.environ["CPL_VSIL_CURL_ALLOWED_EXTENSIONS"] = ".tif"
 # GDAL blok önbelleğine üst sınır (MB). Varsayılan, RAM'in bir yüzdesidir ve onlarca
 # tarihin işlendiği uzun döngülerde belleği gereksiz yere şişirir.
 os.environ.setdefault("GDAL_CACHEMAX", "256")
+# GDAL düzeyinde HTTP yeniden denemesi (429/5xx gibi geçici sunucu hataları için).
+os.environ.setdefault("GDAL_HTTP_MAX_RETRY", "3")
+os.environ.setdefault("GDAL_HTTP_RETRY_DELAY", "2")
 
 import gc
 import time
@@ -125,11 +128,15 @@ def find_best_august_date(year, cloud_thresh=20):
     return best_date, deduplicate_items_by_tile(by_date[best_date])
 
 
-def read_mosaic_band(items, band, bbox=BBOX_4326, max_retries=4, retry_delay=5):
+MAX_RETRY_WAIT = 300   # s: tek bir bekleme süresinin üst sınırı
+
+
+def read_mosaic_band(items, band, bbox=BBOX_4326, max_retries=6, retry_delay=5):
     """Bandı her karodan okuyup (gerekirse ofseti uygulayıp) mozaikler.
 
-    Planetary Computer zaman zaman 403 (geçici kısıtlama) döndürür; hata durumunda
-    SAS token önbelleği temizlenip artan bekleme süreleriyle (5, 15, 45 s) yeniden denenir.
+    Planetary Computer zaman zaman 403 (geçici kısıtlama) döndürür ya da yanıtı yarıda
+    keser (eksik karo); hata durumunda SAS token önbelleği temizlenip artan bekleme
+    süreleriyle (5, 15, 45, 135, 300 s; toplam ~8 dk) yeniden denenir.
     """
     is_reflectance = band in REFLECTANCE_BANDS
     arrays = []
@@ -158,7 +165,7 @@ def read_mosaic_band(items, band, bbox=BBOX_4326, max_retries=4, retry_delay=5):
                 print(f"    [uyarı] okuma hatası (deneme {attempt}/{max_retries}): {type(e).__name__}")
                 if attempt < max_retries:
                     pc_sas.TOKEN_CACHE.clear()   # bir sonraki denemede taze token alınsın
-                    time.sleep(retry_delay * 3 ** (attempt - 1))
+                    time.sleep(min(retry_delay * 3 ** (attempt - 1), MAX_RETRY_WAIT))
         if last_exc is not None:
             raise last_exc
     out = arrays[0] if len(arrays) == 1 else merge_arrays(arrays)
