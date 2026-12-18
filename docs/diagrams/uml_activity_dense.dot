@@ -1,0 +1,48 @@
+// UML aktivite şeması: yoğun zaman serisinin oluşturulması (build_dense_timeseries.py)
+digraph activity {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.35];
+  node  [shape=box, style="rounded,filled", fillcolor="#eef7ee", fontname="DejaVu Sans", fontsize=10];
+  edge  [fontname="DejaVu Sans", fontsize=9];
+
+  start [shape=circle, label="", width=0.25, style=filled, fillcolor=black];
+  end   [shape=doublecircle, label="", width=0.2, style=filled, fillcolor=black];
+  node [shape=diamond, style=filled, fillcolor="#fff3cd", fixedsize=false];
+  q_csv   [label="CSV var mı?"];
+  q_ver   [label="sürüm =\nPIPELINE_VERSION?"];
+  q_done  [label="tarih zaten\nişlenmiş mi?"];
+  q_ok    [label="okuma\nbaşarılı mı?"];
+  q_retry [label="deneme < 6?"];
+  q_cov   [label="sınıf kapsaması\n≥ %50?"];
+  q_more  [label="başka tarih /\nyıl var mı?"];
+  node [shape=box, style="rounded,filled", fillcolor="#eef7ee"];
+  backup  [label="eski CSV'yi data/interim'e\nyedekle, baştan başla"];
+  load    [label="işlenmiş tarihleri oku"];
+  ref     [label="yangın referansını yükle\n(2021 öncesi/sonrası, orman maskesi, şiddet)"];
+  search  [label="yılın yaz penceresindeki bulutsuz\ntarihleri ara (STAC, bulut < %20)"];
+  read    [label="B08, B12, SCL bantlarını\nkaro karo akışla oku"];
+  wait    [label="SAS token önbelleğini temizle,\nbekle (5, 15, 45, 135, 300 s)"];
+  fail    [label="tarihi atla, uyarı yaz\n(sonraki çalıştırmada yeniden denenir)", fillcolor="#fce4ec"];
+  nbr     [label="ofseti uygula, mozaikle,\nNBR ve SCL maskesini hesapla"];
+  align   [label="referans ızgaraya hizala\n(kapsama dışı = geçersiz)"];
+  mean    [label="sınıf ortalamasını hesapla"];
+  skip    [label="sınıfı bu tarihte atla", fillcolor="#fce4ec"];
+  append  [label="satırları CSV'ye ekle\n(tarih, t, sınıf, NBR, kapsama, sürüm)"];
+  free    [label="belleği serbest bırak (gc)"];
+
+  start -> q_csv;
+  q_csv -> q_ver [label="evet"]; q_csv -> ref [label="hayır"];
+  q_ver -> load [label="evet"]; q_ver -> backup [label="hayır"];
+  backup -> ref; load -> ref;
+  ref -> search -> q_done;
+  q_done -> q_more [label="evet"]; q_done -> read [label="hayır"];
+  read -> q_ok;
+  q_ok -> nbr [label="evet"]; q_ok -> q_retry [label="hayır"];
+  q_retry -> wait [label="evet"]; wait -> read;
+  q_retry -> fail [label="hayır"]; fail -> free;
+  nbr -> align -> q_cov;
+  q_cov -> mean [label="evet"]; q_cov -> skip [label="hayır"];
+  mean -> append; skip -> append;
+  append -> free -> q_more;
+  q_more -> q_done [label="evet (sonraki tarih)"];
+  q_more -> end [label="hayır"];
+}

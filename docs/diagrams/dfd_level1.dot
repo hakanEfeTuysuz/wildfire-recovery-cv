@@ -1,0 +1,42 @@
+// Veri akış şeması, düzey 1 (Yourdon/DeMarco gösterimi: daire = süreç, açık kutu = veri deposu)
+digraph dfd1 {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9];
+  node  [fontname="DejaVu Sans", fontsize=10];
+  edge  [fontname="DejaVu Sans", fontsize=8, color="#444444"];
+
+  pc [shape=box, label="Planetary\nComputer", style=filled, fillcolor="#e8f1fb"];
+  user [shape=box, label="Araştırmacı", style=filled, fillcolor="#e8f1fb"];
+
+  node [shape=circle, style=filled, fillcolor="#eef7ee", width=1.35, fixedsize=true];
+  p1 [label="1.0\nŞiddet\nhesabı"];
+  p2 [label="2.0\nZaman\nserisi"];
+  p3 [label="2.3\nToparlanma\nsüresi"];
+  p4 [label="3.0\nSürücüler\nve model"];
+  p5 [label="4.0\nHet\nhesabı"];
+  p6 [label="4.5\nGüvenilirlik\nve ölçek"];
+
+  node [shape=record, style=filled, fillcolor="#f3eefa", width=0, fixedsize=false];
+  d1 [label="D1 | dnbr_manavgat_2021.tif"];
+  d2 [label="D2 | recovery_timeseries*.csv"];
+  d3 [label="D3 | recovery_dataset.npz"];
+  d4 [label="D4 | nbr_cache_v3_*.npy"];
+  d5 [label="D5 | outputs/tables, figures"];
+
+  pc -> p1 [label="2021 öncesi/sonrası\nB08, B12, SCL; WorldCover"];
+  p1 -> d1 [label="dNBR rasteri"];
+  pc -> p2 [label="2021–2026 yaz\ngörüntüleri"];
+  p2 -> d2 [label="sınıf × tarih\nortalama NBR, kapsama"];
+  d2 -> p3 [label="yoğun seri"];
+  p3 -> d5 [label="recovery_time.csv,\neğri grafiği"];
+  pc -> p4 [label="2026 görüntüsü, DEM"];
+  p4 -> d3 [label="piksel tablosu\n(~4 M piksel)"];
+  d3 -> p5 [label="koşullar + 2026 NBR"];
+  p5 -> d5 [label="Het haritası, karşılaştırma,\ntanılama tabloları"];
+  pc -> p6 [label="ek 2026 tarihleri"];
+  p6 -> d4 [label="NBR önbelleği"];
+  d4 -> p6;
+  d3 -> p6;
+  p6 -> d5 [label="güvenilirlik,\nölçek tabloları"];
+  p4 -> d5 [label="R², önem\nsıralaması"];
+  d5 -> user [label="sonuçlar"];
+}

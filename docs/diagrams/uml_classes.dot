@@ -1,0 +1,55 @@
+// UML sınıf/paket şeması: wildfire paketinin modülleri, sınıfları ve bağımlılıkları
+digraph uml {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=13, nodesep=0.4, ranksep=0.6];
+  node  [shape=plain, fontname="DejaVu Sans", fontsize=9];
+  edge  [fontname="DejaVu Sans", fontsize=8];
+
+  config [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fffbe6">
+    <tr><td bgcolor="#f5e6a8"><b>«modül» config</b></td></tr>
+    <tr><td align="left" balign="left">ROOT, DATA_DIR, INTERIM_DIR,<br/>FIGURES_DIR, TABLES_DIR, LOGS_DIR<br/>BBOX_4326, UTM_CRS<br/>PRE_FIRE_DATE, POST_FIRE_DATE,<br/>TARGET_YEAR, PIPELINE_VERSION = 3</td></tr>
+    <tr><td align="left">+ nbr_cache_path(date) : Path</td></tr></table>>];
+
+  severity [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fffbe6">
+    <tr><td bgcolor="#f5e6a8"><b>«modül» severity</b></td></tr>
+    <tr><td align="left" balign="left">SEVERITY_BOUNDS, SEVERITY_LABELS<br/>BURNED_CLASSES = [3,4,5,6]<br/>CONTROL_CLASS = 2<br/>MIN_CLASS_COVERAGE = 0.5</td></tr>
+    <tr><td align="left" balign="left">+ classify_severity(dnbr) : int8[]<br/>+ class_means(values, valid, cls,<br/>   min_coverage, label, classes) : list</td></tr></table>>];
+
+  imagery [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fffbe6">
+    <tr><td bgcolor="#f5e6a8"><b>«modül» imagery</b></td></tr>
+    <tr><td align="left" balign="left">BAD_SCL_CLASSES, FOREST_CLASSES<br/>BOA_ADD_OFFSET = -1000, OFFSET_BASELINE = 4.0</td></tr>
+    <tr><td align="left" balign="left">+ get_catalog() : Client<br/>+ get_sentinel2_items(date) : list<br/>+ get_dates_in_window(year, ...) : list<br/>+ find_best_august_date(year) : (date, list)<br/>+ deduplicate_items_by_tile(items) : list<br/>+ boa_offset(item) : int<br/>+ read_mosaic_band(items, band, max_retries=6) : DataArray<br/>+ compute_nbr_and_mask(items) : (DataArray, DataArray)<br/>+ align_to_reference(nbr, mask, ref) : (DataArray, DataArray)<br/>+ get_forest_mask(grid) : DataArray<br/>+ get_terrain_features(grid) : (elev, slope, ns)<br/>+ load_fire_reference(pre, post) : FireReference</td></tr></table>>];
+
+  fireref [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8f1fb">
+    <tr><td bgcolor="#bcd5f0"><b>«dataclass» FireReference</b></td></tr>
+    <tr><td align="left" balign="left">+ nbr_pre : DataArray<br/>+ mask_pre : DataArray<br/>+ nbr_post : DataArray<br/>+ mask_post : DataArray<br/>+ forest_mask : DataArray<br/>+ valid : DataArray<br/>+ dnbr : DataArray<br/>+ severity_class : ndarray</td></tr></table>>];
+
+  het [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fffbe6">
+    <tr><td bgcolor="#f5e6a8"><b>«modül» het</b></td></tr>
+    <tr><td align="left" balign="left">BLOCK = 1000, K = 5, MAX_TRAIN, SEED, EXTRA_DATES</td></tr>
+    <tr><td align="left" balign="left">+ load_dataset(path) : dict<br/>+ main_date(d), extra_dates(d)<br/>+ condition_matrix(d) : float32[n,5]<br/>+ oof_predict(folds, X, y) : ndarray<br/>+ oof_with_baseline(folds, X, y, make_model)<br/>+ percentile_from_quantiles(y, q, qs)<br/>+ spread_ratio(v, cond) : float<br/>+ smooth_grid(g, size) : ndarray</td></tr></table>>];
+
+  folds [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8f1fb">
+    <tr><td bgcolor="#bcd5f0"><b>SpatialFolds</b></td></tr>
+    <tr><td align="left" balign="left">+ k : int<br/>+ block_id : int64[]<br/>+ fold : int[]<br/>+ train_masks : list[bool[]]</td></tr>
+    <tr><td align="left" balign="left">+ __init__(x, y, block, k, seed)<br/>- _train_mask(i) : bool[]  (test + 3×3 komşu blok hariç)</td></tr></table>>];
+
+  recovery [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fffbe6">
+    <tr><td bgcolor="#f5e6a8"><b>«modül» recovery</b></td></tr>
+    <tr><td align="left" balign="left">TAU_BOUNDS, A_BOUNDS, LATE_START = 1.5,<br/>PLATEAU_RATIO = 0.25, MIN_POINTS = 4</td></tr>
+    <tr><td align="left" balign="left">+ model(params, t), model_slope(params, t)<br/>+ fit_saturation(t, y, pre, y0) : OptimizeResult<br/>+ recovery_time(params, pre) : float<br/>+ model_recovery_time(result, pre, n) : (float, str)<br/>+ assess_recovery(t, y, pre) : RecoveryAssessment</td></tr></table>>];
+
+  assess [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8f1fb">
+    <tr><td bgcolor="#bcd5f0"><b>«dataclass» RecoveryAssessment</b></td></tr>
+    <tr><td align="left" balign="left">+ params : (A, tau, N0)<br/>+ status : "evet" | "hayır" | "belirsiz"<br/>+ verdict, late_str : str<br/>+ problems : list[str]<br/>+ t_model, t_linear : float<br/>+ late_fit : LinregressResult</td></tr></table>>];
+
+  ext [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2">
+    <tr><td bgcolor="#d9d9d9"><b>«dış kütüphaneler»</b></td></tr>
+    <tr><td align="left" balign="left">pystac-client, planetary-computer,<br/>rasterio, rioxarray, xarray, pyproj,<br/>numpy, scipy, scikit-learn, pandas</td></tr></table>>];
+
+  edge [style=dashed, arrowhead=open, label="«kullanır»"];
+  imagery -> config; imagery -> severity; het -> config; imagery -> ext; het -> ext; recovery -> ext;
+  edge [style=solid, arrowhead=vee, label="oluşturur"];
+  imagery -> fireref; het -> folds; recovery -> assess;
+  {rank=same; config; severity; recovery}
+  {rank=same; imagery; het}
+}

@@ -1,0 +1,17 @@
+// Veri akış şeması, düzey 0 (bağlam şeması)
+digraph dfd0 {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.6, ranksep=1.2];
+  node  [fontname="DejaVu Sans", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=9];
+
+  pc   [shape=box, label="Microsoft\nPlanetary Computer", style=filled, fillcolor="#e8f1fb"];
+  user [shape=box, label="Araştırmacı", style=filled, fillcolor="#e8f1fb"];
+  dec  [shape=box, label="Orman / afet birimleri\n(çıktı kullanıcısı)", style=filled, fillcolor="#e8f1fb"];
+  sys  [shape=circle, label="0\nYangın sonrası\ntoparlanma\nanaliz sistemi", style=filled, fillcolor="#eef7ee", width=1.9, fixedsize=true];
+
+  user -> sys [label="çalışma alanı, tarihler,\nparametreler, çalıştırma komutu"];
+  sys -> pc   [label="STAC arama sorgusu\n(alan, tarih, bulut eşiği)"];
+  pc  -> sys  [label="sahne meta verisi, imzalı URL,\nbant pikselleri (B08, B12, SCL),\nWorldCover, DEM"];
+  sys -> user [label="tablolar, grafikler,\nkayıtlar, performans ölçümleri"];
+  sys -> dec  [label="şiddet ve Het haritaları,\ntoparlanma özetleri"];
+}

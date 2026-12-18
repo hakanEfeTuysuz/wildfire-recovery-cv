@@ -16,6 +16,8 @@ Sentinel-2 uydu görüntülerinden yangının etkilediği alanı ve yanık şidd
 - [Proje Yapısı](#proje-yapısı)
 - [Kurulum](#kurulum)
 - [Kullanım](#kullanım)
+- [Testler](#testler)
+- [Şemalar](#şemalar)
 - [Çıktılar](#çıktılar)
 - [Bulgular](#bulgular)
 - [Önemli Düzeltme: Sentinel-2 Radyometrik Ofset](#️-önemli-düzeltme-sentinel-2-radyometrik-ofset)
@@ -104,8 +106,11 @@ wildfire-recovery-cv/
 │   ├── config.py                    # Dosya yolları, çalışma alanı (BBOX), referans tarihler, PIPELINE_VERSION
 │   ├── severity.py                  # USGS dNBR şiddet eşikleri, etiketleri, renkleri
 │   ├── imagery.py                   # STAC erişimi, ofset düzeltmesi, maskeleme, mozaikleme, DEM, load_fire_reference()
-│   └── het.py                       # Het için mekansal katlar, OOF tahmin, persentil ve tanılama yardımcıları
+│   ├── het.py                       # Het için mekansal katlar, OOF tahmin, persentil ve tanılama yardımcıları
+│   └── recovery.py                  # Doygunluk eğrisi, toparlanma süresi ve model yeterlilik kontrolleri
 ├── scripts/                         # Çalıştırılan betikler (aşama sırasıyla)
+│   ├── run_pipeline.py              # Bütün adımları sırayla çalıştırır, süre/CPU/bellek ölçer
+│   ├── benchmark_dense_date.py      # Yoğun serinin tarih başına maliyetini ölçer
 │   ├── list_scenes.py               # (keşif) bölgedeki uygun görüntüleri listeler
 │   ├── 1_severity/
 │   │   ├── compute_dnbr.py          # dNBR hesabı → GeoTIFF + önizleme
@@ -125,6 +130,8 @@ wildfire-recovery-cv/
 │       ├── het_reliability.py       # Aynı yazın farklı tarihleri arasında güvenilirlik
 │       ├── het_scales.py            # Het'in ölçek bileşenleri ve tekrarlanabilirliği
 │       └── het_illumination.py      # Güneş geometrisi / gölgeleme etkisinin kontrolü
+├── tests/                           # pytest birim testleri (ağ gerektirmez)
+├── docs/diagrams/                   # Mimari, veri akış ve UML şemaları (.dot kaynak, .png/.svg)
 ├── data/interim/                    # Büyük ara veriler: dNBR GeoTIFF, recovery_dataset.npz, NBR önbellekleri (git'e eklenmez)
 ├── outputs/
 │   ├── figures/                     # Haritalar ve grafikler (.png)
@@ -132,6 +139,7 @@ wildfire-recovery-cv/
 │   └── logs/                        # Uzun süren analizlerin konsol çıktıları (.txt)
 ├── pyproject.toml                   # Paket tanımı ve bağımlılıklar
 ├── requirements.txt                 # pip install -r ile paketi bağımlılıklarıyla kurar
+├── requirements-dev.txt             # + geliştirme araçları (pytest)
 └── README.md
 ```
 
@@ -177,9 +185,71 @@ python scripts/4_het/het_scales.py                      # het_reliability.py ön
 python scripts/4_het/het_illumination.py
 ```
 
-Uzun süren analizlerin konsol çıktısını saklamak için örneğin: `python scripts/4_het/het_skill.py | tee outputs/logs/het_skill.txt`
+Tüm adımları tek komutla, sırayla ve ölçümlü çalıştırmak için:
 
-Het betikleri yaklaşık 4 milyon pikselle çalışır ve birkaç GB RAM gerektirir; her biri birkaç dakikada biter. En uzun adım, ~75 tarihi tek tek indirip işleyen `build_dense_timeseries.py`'dir (bağlantıya göre birkaç saat). Bu betik kaldığı yerden devam eder; geçici ağ hatası alan tarihler yeniden çalıştırıldığında tamamlanır.
+```bash
+python scripts/run_pipeline.py                            # tüm adımlar
+python scripts/run_pipeline.py --from het_method          # bir adımdan başlayarak
+python scripts/run_pipeline.py --skip build_dense_timeseries
+```
+
+Her adımın konsol çıktısı `outputs/logs/<adım>.txt` dosyasına; süre, CPU süresi ve en yüksek bellek kullanımı `outputs/tables/performance.csv` dosyasına yazılır. Bir adım hata verirse çalıştırma durur.
+
+## Testler
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+Birim testleri ağ erişimi gerektirmez; uzak okuma fonksiyonları sahte verilerle değiştirilir ve paket birkaç saniyede biter. Testler şunları sınar:
+- **severity:** USGS eşikleri ve sınır değerler, NaN pikseller, kapsama eşiği, kontrol sınıfı seçimi.
+- **imagery:** işleme sürümüne ve tarihe göre ofset kararı, ofsetin uygulanıp sıfırda kırpılması, sınıflandırma bandına ofset uygulanmaması, 403 benzeri hatalarda artan beklemeyle yeniden deneme, NBR formülü, SCL nodata maskesi, kapsama dışı piksellerin hizalamadan sonra geçersiz kalması.
+- **het:** her pikselin tek bir kata düşmesi, test bloğu ve 3×3 komşularının eğitimden çıkarılması, küçük blok hatası, OOF tahmin, beceri skoru referansı, kantilden persentil, yayılım oranı, NaN'a dayanıklı düzleştirme, sürüm uyarısı.
+- **recovery:** analitik dönüş süresi, bilinen parametrelerin geri kazanılması, doğrusal artışın model süresi olarak raporlanmaması, gerçek platonun tanınması, sınıra dayanan tavanın işaretlenmesi.
+
+Testlerin eski hataları yakaladığı, hatalar koda geçici olarak geri konularak doğrulanmıştır (SCL nodata, maske dolgusu, ofset, tampon bölge, kapsama eşiği).
+
+## Şemalar
+
+`docs/diagrams/` klasöründe Graphviz kaynakları (`.dot`) ve çıktıları (`.png`, `.svg`) bulunur; `docs/diagrams/render.sh` ile yeniden üretilir (Graphviz gerekir).
+
+| Şema | Dosya |
+|---|---|
+| Sistem mimarisi (blok şeması) | `architecture` |
+| Veri akış şeması, düzey 0 (bağlam) | `dfd_level0` |
+| Veri akış şeması, düzey 1 | `dfd_level1` |
+| UML sınıf ve paket şeması | `uml_classes` |
+| UML aktivite şeması (yoğun seri, devam ve yeniden deneme) | `uml_activity_dense` |
+
+**Ölçülen süre ve bellek** (`outputs/tables/performance.csv`; 16 çekirdekli CPU, 15 GB RAM, ev internet bağlantısı, Aralık 2026):
+
+| Adım | Süre | CPU süresi | Tepe bellek | Ağ |
+|---|---|---|---|---|
+| compute_dnbr | 1,8 dk | 0,6 dk | 5,6 GB | evet |
+| classify_severity | 8 s | 10 s | 3,2 GB | evet* |
+| build_timeseries | 22,7 dk*** | 1,7 dk | 3,2 GB | evet |
+| build_dense_timeseries (73 tarih) | ~2–3 sa (tarih başına 1,6–2,6 dk) | — | 2,5 GB | evet |
+| estimate_recovery_time | 1 s | 4 s | 0,2 GB | hayır |
+| analyze_recovery_drivers | 4,4 dk | 0,8 dk | 3,2 GB | evet |
+| model_recovery | 7,8 dk | 111 dk | 2,4 GB | hayır |
+| het_method | 1,0 dk | 11 dk | 1,1 GB | hayır |
+| het_diagnostics | 3,0 dk | 29 dk | 2,5 GB | hayır |
+| het_calibration | 3,9 dk | 40 dk | 0,9 GB | hayır |
+| het_skill | 3,8 dk | 41 dk | 1,0 GB | hayır |
+| het_reliability | 1,0 dk** | 9 dk | 1,6 GB | evet |
+| het_scales | 1,1 dk | 9 dk | 2,1 GB | hayır |
+| het_illumination | 1,3 dk | 7,5 dk | 2,7 GB | evet |
+
+\* yalnızca yerel GeoTIFF'i okur; \** ek tarihler önbellekten okundu (ilk çalıştırmada indirme süresi eklenir); \*\*\* ölçüm sırasında bağlantı kesintileri yaşandı, normal koşulda daha kısadır.
+
+- **Darboğaz ağ.** İndirme yapan adımlarda CPU süresi duvar saatinin %7–32'si kadardır; süre büyük ölçüde görüntü okumayı bekleyerek geçer. Yoğun seride bir tarihin işlenmesinin %98'i bant okumadır (`outputs/tables/performance_dense_date.csv`: okuma 96–151 s, hizalama 1,5 s, sınıf ortalamaları 1 s).
+- **Hesaplama adımları çok çekirdekli çalışır.** Model ve Het adımlarında CPU süresi duvar saatinin 5–14 katıdır (Random Forest ve gradient boosting paralel).
+- **En yüksek bellek** 5,6 GB'tır (compute_dnbr); diğer adımlar en fazla 3,2 GB kullanır; 8 GB RAM'li bir bilgisayar yeterli olmalıdır.
+- Yoğun seri dışında bütün pipeline yaklaşık 50 dakikada biter.
+- **Tekrarlanabilirlik:** Pipeline (yoğun seri hariç) Aralık 2026'da baştan yeniden çalıştırıldığında bütün tablo ve şekiller bir önceki çalıştırmayla bayt bayt aynı çıkmıştır.
+
+`build_dense_timeseries.py` kaldığı yerden devam eder; geçici ağ hatası alan tarihler yeniden çalıştırıldığında tamamlanır. Okuma hatalarında artan beklemeyle (5, 15, 45, 135, 300 s) 6 kez yeniden denenir.
 
 ## Çıktılar
 
@@ -277,7 +347,7 @@ Sonraki inceleme (Kasım 2026, `PIPELINE_VERSION = 3`):
 - Tarihler arası fenoloji, güneş geometrisi ve atmosferik koşul farkları zaman serisine gürültü katar.
 - Kontrol grubu yangın sahnesi içindeki yanmamış piksellerdir; yangın kenarı etkileri ya da yanık alandan farklı arazi koşulları taşıyabilir. Kontrol düzeltmesi şimdilik yalnızca yıllık seriye uygulanmıştır, yoğun seriye ve toparlanma süresi kestirimine uygulanmamıştır.
 - Müdahale (ağaçlandırma, tahliye), toprak ve mikro-iklim gibi önemli faktörler modelde yoktur; açıklanamayan varyansın büyük kısmı bunlara bağlı olabilir.
-- Otomatik test bulunmamaktadır.
+- Birim testleri çekirdek fonksiyonları kapsar; uçtan uca (gerçek veriyle) doğrulama, pipeline'ın yeniden çalıştırılıp çıktıların karşılaştırılmasıyla yapılır.
 
 ## Planlanan Geliştirmeler
 
