@@ -1,0 +1,49 @@
+--- Yangın öncesi (2021-07-20) ---
+  B08 okunuyor: S2B_MSIL2A_20210720T083559_R064_T36SUG_20210720T200226
+  B08 okunuyor: S2B_MSIL2A_20210720T083559_R064_T36SUF_20210720T201756
+  B12 okunuyor: S2B_MSIL2A_20210720T083559_R064_T36SUG_20210720T200226
+  B12 okunuyor: S2B_MSIL2A_20210720T083559_R064_T36SUF_20210720T201756
+  SCL okunuyor: S2B_MSIL2A_20210720T083559_R064_T36SUG_20210720T200226
+  SCL okunuyor: S2B_MSIL2A_20210720T083559_R064_T36SUF_20210720T201756
+--- ESA WorldCover (orman + maki maskesi) ---
+  map okunuyor: ESA_WorldCover_10m_2020_v100_N36E030
+--- Yangın hemen sonrası (2021-08-14) ---
+  B08 okunuyor: S2A_MSIL2A_20210814T083601_R064_T36SUG_20210814T211756
+  B08 okunuyor: S2A_MSIL2A_20210814T083601_R064_T36SUF_20210814T205411
+  B12 okunuyor: S2A_MSIL2A_20210814T083601_R064_T36SUG_20210814T211756
+  B12 okunuyor: S2A_MSIL2A_20210814T083601_R064_T36SUF_20210814T205411
+  SCL okunuyor: S2A_MSIL2A_20210814T083601_R064_T36SUG_20210814T211756
+  SCL okunuyor: S2A_MSIL2A_20210814T083601_R064_T36SUF_20210814T205411
+--- En güncel yıl (2026 Ağustos) ---
+  Seçilen tarih: 2026-08-20
+  B08 okunuyor: S2A_MSIL2A_20260820T084501_R064_T36SUG_20260820T151208
+  B08 okunuyor: S2A_MSIL2A_20260820T084501_R064_T36SUF_20260820T151208
+  B12 okunuyor: S2A_MSIL2A_20260820T084501_R064_T36SUG_20260820T151208
+  B12 okunuyor: S2A_MSIL2A_20260820T084501_R064_T36SUF_20260820T151208
+  SCL okunuyor: S2A_MSIL2A_20260820T084501_R064_T36SUG_20260820T151208
+  SCL okunuyor: S2A_MSIL2A_20260820T084501_R064_T36SUF_20260820T151208
+
+Sınıf içi korelasyon (yangın öncesi NBR vs. toparlanma miktarı):
+  Düşük şiddet             : r=-0.566  p=0.0000  n=913983
+  Orta-düşük şiddet        : r=-0.572  p=0.0000  n=973295
+  Orta-yüksek şiddet       : r=-0.471  p=0.0000  n=904502
+  Yüksek şiddet            : r=0.208  p=0.0000  n=1266338
+
+Kaydedildi: /home/hakanefe/wildfire-recovery-cv/outputs/figures/recovery_vs_baseline_vigor.png
+
+Yangın öncesi NBR vs. 2026 NBR (mutlak seviye) korelasyonu:
+  Düşük şiddet             : r=0.578  p=0.0000
+  Orta-düşük şiddet        : r=0.515  p=0.0000
+  Orta-yüksek şiddet       : r=0.484  p=0.0000
+  Yüksek şiddet            : r=0.479  p=0.0000
+--- Copernicus DEM (yükseklik/eğim/bakı) ---
+  4 DEM karosu bulundu
+  data okunuyor: Copernicus_DSM_COG_10_N37_00_E031_00_DEM
+  data okunuyor: Copernicus_DSM_COG_10_N37_00_E030_00_DEM
+  data okunuyor: Copernicus_DSM_COG_10_N36_00_E031_00_DEM
+  data okunuyor: Copernicus_DSM_COG_10_N36_00_E030_00_DEM
+
+Yükseklik aralığı (temizlik öncesi): -3.7 - 2247.1 m
+Eğim aralığı (temizlik öncesi): 0.0 - 81.7 derece
+Terrain temizliği sonrası geçerli piksel: 4058113 / 4058118
+Kaydedildi: /home/hakanefe/wildfire-recovery-cv/data/interim/recovery_dataset.npz (model için, koordinatlar dahil)

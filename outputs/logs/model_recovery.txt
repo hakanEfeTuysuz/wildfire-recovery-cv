@@ -1,0 +1,18 @@
+
+--- NAİF rastgele piksel ayrımı (sızıntılı, referans) (train n=3246490, test n=811623) ---
+  Linear Regression   R²=0.338  RMSE=0.107
+  Random Forest       R²=0.413  RMSE=0.100
+
+Blok sayısı: 7524 (test için seçilen: 1504)
+Piksel dağılımı — train: 443631  test: 835365  tampon (dışlanan): 2779117
+
+--- TAMPONLU MEKANSAL BLOK ayrımı (doğru değerlendirme) (train n=443631, test n=835365) ---
+  Linear Regression   R²=0.291  RMSE=0.108
+  Random Forest       R²=0.301  RMSE=0.107
+
+Özellik önemi (mekansal blok ayrımlı Random Forest):
+  yangın öncesi NBR   : 0.686
+  dNBR (şiddet)       : 0.039
+  yükseklik           : 0.192
+  eğim (derece)       : 0.032
+  kuzey-güney eğim    : 0.052

@@ -1,0 +1,18 @@
+=== 1) Blok boyutu duyarlılığı ===
+  blok 1000 m ...
+  blok 2000 m ...
+  blok 3000 m ...
+  blok 5000 m ...
+ blok (m)  mekansal CV R²  eğitimde kalan piksel oranı  Het-σ std  σ max/min (yükseklik)
+     1000           0.306                         0.15      1.047                   1.13
+     2000           0.175                         0.12      1.071                   1.32
+     3000           0.073                         0.13      1.001                   1.37
+     5000          -0.358                         0.14      0.960                   1.72
+
+=== 2) Konformal kalibrasyon (%80 aralık, CQR) ===
+  rastgele blok yarısı: düzeltme δ = 0.0209
+    test yarısında kapsama: ham %70.8 → düzeltilmiş %79.2 (hedef %80)
+    ortalama aralık genişliği: 0.228 → 0.270
+  batı yarısı → doğu yarısı: düzeltme δ = 0.0149
+    test yarısında kapsama: ham %68.6 → düzeltilmiş %74.9 (hedef %80)
+    ortalama aralık genişliği: 0.229 → 0.259

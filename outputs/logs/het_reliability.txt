@@ -1,0 +1,37 @@
+--- 2026-07-24 indiriliyor ---
+  B08 okunuyor: S2B_MSIL2A_20260724T083559_R064_T36SUG_20260724T123743
+  B08 okunuyor: S2B_MSIL2A_20260724T083559_R064_T36SUF_20260724T123743
+  B12 okunuyor: S2B_MSIL2A_20260724T083559_R064_T36SUG_20260724T123743
+  B12 okunuyor: S2B_MSIL2A_20260724T083559_R064_T36SUF_20260724T123743
+  SCL okunuyor: S2B_MSIL2A_20260724T083559_R064_T36SUG_20260724T123743
+  SCL okunuyor: S2B_MSIL2A_20260724T083559_R064_T36SUF_20260724T123743
+    koordinat sapması: medyan 0.0 m, en büyük 0.0 m
+--- 2026-08-03 indiriliyor ---
+  B08 okunuyor: S2B_MSIL2A_20260803T083559_R064_T36SUG_20260803T123557
+  B08 okunuyor: S2B_MSIL2A_20260803T083559_R064_T36SUF_20260803T123557
+  B12 okunuyor: S2B_MSIL2A_20260803T083559_R064_T36SUG_20260803T123557
+  B12 okunuyor: S2B_MSIL2A_20260803T083559_R064_T36SUF_20260803T123557
+  SCL okunuyor: S2B_MSIL2A_20260803T083559_R064_T36SUG_20260803T123557
+  SCL okunuyor: S2B_MSIL2A_20260803T083559_R064_T36SUF_20260803T123557
+    koordinat sapması: medyan 0.0 m, en büyük 0.0 m
+Tüm tarihlerde geçerli piksel: 2,475,204 / 4,058,113
+beklenen NBR modeli: 2026-08-20
+beklenen NBR modeli: 2026-07-24
+beklenen NBR modeli: 2026-08-03
+
+=== Test-tekrar test güvenilirliği (aynı yaz, farklı tarihler) ===
+       gösterge  ölçek (m)  tarihler arası ortalama r
+            Het         10                      0.907
+            Het         50                      0.925
+            Het        100                      0.929
+            Het        250                      0.929
+ Ham toparlanma         10                      0.986
+ Ham toparlanma         50                      0.989
+ Ham toparlanma        100                      0.990
+ Ham toparlanma        250                      0.991
+2026 NBR düzeyi         10                      0.939
+2026 NBR düzeyi         50                      0.950
+2026 NBR düzeyi        100                      0.951
+2026 NBR düzeyi        250                      0.951
+
+Kaydedildi: /home/hakanefe/wildfire-recovery-cv/outputs/tables/het_reliability.csv

@@ -1,0 +1,11 @@
+Sınıf bazlı alan (sadece orman pikselleri):
+  Yüksek yeniden büyüme    :         88 ha
+  Düşük yeniden büyüme     :      2,928 ha
+  Yanmamış                 :    167,515 ha
+  Düşük şiddet             :      9,190 ha
+  Orta-düşük şiddet        :      9,748 ha
+  Orta-yüksek şiddet       :      9,051 ha
+  Yüksek şiddet            :     12,666 ha
+
+Toplam yanan orman alanı (düşük şiddet ve üzeri): 40,656 ha
+Kaydedildi: /home/hakanefe/wildfire-recovery-cv/outputs/figures/severity_classified.png

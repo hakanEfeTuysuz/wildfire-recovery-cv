@@ -3,7 +3,7 @@
 
 Sentinel-2 uydu görüntülerinden yangının etkilediği alanı ve yanık şiddetini belirleyen, 2021-2026 arasındaki bitki örtüsü toparlanmasını izleyen ve beklenenden farklı toparlanan alanları **Het (Koşullu Toparlanma Sapması)** göstergesiyle haritalayan, tamamen Python ile yazılmış bir uzaktan algılama çalışması.
 
-> **Not (Ekim 2026):** Kodda, 2022 sonrası Sentinel-2 görüntülerinin NBR değerlerini sistematik olarak bozan bir radyometrik ofset hatası düzeltildi (ayrıntılar: [Önemli Düzeltme](#️-önemli-düzeltme-sentinel-2-radyometrik-ofset)). `outputs/` klasöründeki sayısal sonuçlar (ve `data/interim/recovery_dataset.npz`) ve aşağıdaki bulgular **düzeltmeden önce** üretilmiştir; pipeline yeniden çalıştırılıp güncellenmelidir.
+> **Not (Aralık 2026):** `outputs/` altındaki tüm sonuçlar, radyometrik ofset ve diğer düzeltmelerden sonra (`PIPELINE_VERSION = 3`) bütün 2022–2026 görüntüleri yeniden indirilip işlenerek **yeniden üretilmiştir**. Düzeltme öncesi sürümle farklar [Bulgular](#bulgular) bölümünde belirtilmiştir.
 
 ---
 
@@ -93,7 +93,8 @@ Beklenen değer, komşu pikseller arasındaki benzerlikten kaynaklanan bilgi sı
 6. **Tahmin modeli:** Doğrusal regresyon ve Random Forest; naif rastgele piksel ayrımı ile tamponlu mekansal blok ayrımı karşılaştırılır.
 7. **Het göstergesi:** Gradient boosting ile mekansal OOF beklenen değer; bilinen toparlanma göstergeleriyle (ham NBR artışı, göreli toparlanma oranı, ham düzey) koşullara bağımlılık açısından karşılaştırma.
 8. **Het tanılamaları:** Kantil kalibrasyonu, varyogram, yama analizi, blok boyutu duyarlılığı, konformal kalibrasyon (CQR), beceri eğrisi, aynı yazın farklı tarihleri arasında test-tekrar test güvenilirliği, ölçek ayrıştırması ve aydınlanma (güneş geometrisi) kontrolü.
-9. **Toparlanma süresi:** Yoğun seriye doygunluk modeli `NBR(t) = A − (A − N₀)·e^(−t/τ)` uydurulur; parametre belirsizliği Monte Carlo ile yayılır, sonuç doğrusal trend testiyle sağlamlık açısından denetlenir.
+9. **Kontrol grubu:** Aynı tarihlerde yanmamış (dNBR −0,1…0,1) orman/maki piksellerinin NBR'si ölçülür; kontrolün yangın öncesine göre değişimi yangından bağımsız yıllar arası farkları (kuraklık, fenoloji, görüntü tarihi) gösterir ve yıllık seriden çıkarılarak `kontrole_gore_nbr` elde edilir.
+10. **Toparlanma süresi:** Yoğun seriye doygunluk modeli `NBR(t) = A − (A − N₀)·e^(−t/τ)` uydurulur. Model üç açıdan sınanır (τ veya A sınırına dayandı mı; model "doydu" derken ilk yıldan sonraki gözlenen artış sürüyor mu); geçemezse modelin süresi raporlanmaz. Her durumda ilk yıldan sonraki (t ≥ 1,5 yıl) doğrusal artış hızı ve bu hızla yangın öncesine dönüş süresi verilir.
 
 ## Proje Yapısı
 
@@ -178,7 +179,7 @@ python scripts/4_het/het_illumination.py
 
 Uzun süren analizlerin konsol çıktısını saklamak için örneğin: `python scripts/4_het/het_skill.py | tee outputs/logs/het_skill.txt`
 
-Het betikleri yaklaşık 4 milyon pikselle çalışır; bellek ve süre gereksinimi yüksektir (birkaç GB RAM, betik başına dakikalar-saatler).
+Het betikleri yaklaşık 4 milyon pikselle çalışır ve birkaç GB RAM gerektirir; her biri birkaç dakikada biter. En uzun adım, ~75 tarihi tek tek indirip işleyen `build_dense_timeseries.py`'dir (bağlantıya göre birkaç saat). Bu betik kaldığı yerden devam eder; geçici ağ hatası alan tarihler yeniden çalıştırıldığında tamamlanır.
 
 ## Çıktılar
 
@@ -186,9 +187,9 @@ Het betikleri yaklaşık 4 milyon pikselle çalışır; bellek ve süre gereksin
 |---|---|---|
 | `figures/dnbr_preview.png` | compute_dnbr | dNBR haritası (orman+maki) |
 | `figures/severity_classified.png` | classify_severity | Şiddet sınıfları haritası |
-| `tables/recovery_timeseries.csv`, `figures/recovery_timeseries.png` | build_timeseries | Sınıf bazında yıllık ortalama NBR |
+| `tables/recovery_timeseries.csv`, `figures/recovery_timeseries.png` | build_timeseries | Sınıf bazında yıllık ortalama NBR, yanmamış kontrol grubu ve kontrole göre düzeltilmiş NBR |
 | `tables/recovery_timeseries_dense.csv` | build_dense_timeseries | Sınıf bazında tarih-tarih ortalama NBR |
-| `figures/recovery_curves.png` | estimate_recovery_time | Uydurulan toparlanma eğrileri |
+| `tables/recovery_time.csv`, `figures/recovery_curves.png` | estimate_recovery_time | Doygunluk modeli, model yeterlilik kontrolleri, geç dönem doğrusal trendi |
 | `figures/recovery_vs_baseline_vigor.png` | analyze_recovery_drivers | Yangın öncesi NBR – toparlanma ilişkisi |
 | `tables/het_comparison.csv`, `figures/het_map.png` | het_method | Göstergelerin koşullara bağımlılığı, Het haritası |
 | `tables/het_diagnostics.csv`, `figures/het_variogram.png` | het_diagnostics | Yayılım eşitliği, mekansal yapı |
@@ -201,21 +202,41 @@ Tüm yollar `outputs/` altındadır. `data/interim/` içindeki dNBR GeoTIFF, `re
 
 ## Bulgular
 
-> ⚠️ Aşağıdaki sayılar radyometrik ofset düzeltmesinden **önce** üretilmiştir. Yalnızca 2021 görüntülerine dayanan sonuçlar (yanık alanı, şiddet dağılımı) etkilenmez; 2022 ve sonrasının NBR değerlerine dayanan sonuçlar (zaman serisi, toparlanma miktarı/süresi, model R² değerleri, Het istatistikleri) yeniden hesaplandığında değişebilir.
+Sayılar Aralık 2026 tarihli yeniden çalıştırmaya aittir. Yoğun seride 78 aday tarihten 73'ü kullanılmış; 5 tarih (2022-08-04, 2022-08-09, 2024-08-23, 2024-09-07, 2025-08-03) sınıf kapsaması %50'nin altında kaldığı için çıkarılmıştır.
 
-**Yanık alanı (etkilenmez).** Tahmini yanık orman alanı ≈ **40.656 ha** olup resmi olarak bildirilen rakamın (56.663 ha) yaklaşık **%72**'sine karşılık gelir. Fark büyük ölçüde maskelemeden kaynaklanır: yalnızca orman/maki pikselleri sayılır, bulutlu/gölgeli pikseller ve tarım alanları dışlanır.
+**Yanık alanı.** Tahmini yanık orman alanı ≈ **40.656 ha** olup resmi olarak bildirilen rakamın (56.663 ha) yaklaşık **%72**'sine karşılık gelir. Fark büyük ölçüde maskelemeden kaynaklanır: yalnızca orman/maki pikselleri sayılır, bulutlu/gölgeli pikseller ve tarım alanları dışlanır. Bu sonuç yalnızca 2021 görüntülerine dayandığı için düzeltmeden etkilenmemiştir.
 
-**Toparlanma sürücüleri.** Toparlanma düzeyini belirleyen temel faktör yangının şiddetinden çok **arazinin yangın öncesi bitki yoğunluğu**dur; yükseklik ve yamaç yönü ikincil katkı sağlar.
+**Toparlanma seyri.** Yıllık Ağustos görüntülerinde sınıf ortalaması NBR:
 
-**Tahmin modeli.** Mekansal otokorelasyon etkisi giderildiğinde (tamponlu blok doğrulama) doğrusal regresyon R² ≈ 0,28, Random Forest R² ≈ 0,30 elde edilmiştir; yani koşullar toparlanma düzeyindeki değişkenliğin yaklaşık üçte birini açıklar. Blok boyutu büyüdükçe (5 km) derin ağaç modellerinin becerisi hızla düşer, doğrusal model daha sağlamdır.
+| | Yanmamış (kontrol) | Düşük | Orta-düşük | Orta-yüksek | Yüksek |
+|---|---|---|---|---|---|
+| Yangın öncesi (07/2021) | 0,292 | 0,288 | 0,316 | 0,337 | 0,440 |
+| Yangın sonrası (08/2021) | 0,313 | 0,099 | −0,035 | −0,207 | −0,424 |
+| 2022 | 0,320 | 0,067 | 0,004 | −0,016 | −0,032 |
+| 2023 | 0,322 | 0,094 | 0,077 | 0,099 | 0,137 |
+| 2024 | 0,317 | 0,090 | 0,082 | 0,108 | 0,154 |
+| 2025 | 0,334 | 0,124 | 0,125 | 0,151 | 0,202 |
+| 2026 | 0,356 | 0,178 | 0,183 | 0,213 | 0,265 |
 
-**Het göstergesi.**
-- Ham toparlanma (NBR artışı) koşullarla büyük ölçüde açıklanırken (dNBR ile r ≈ 0,90), Het koşullardan neredeyse bağımsızdır (tüm koşullarla |r| < 0,04).
-- Aynı yazın üç farklı tarihi arasında Het'in tekrarlanabilirliği yüksektir (r ≈ 0,91–0,93); yani ölçüm gürültüsü değil, kalıcı bir sinyal taşır.
-- Artık varyansın yaklaşık yarısı 50 m – 1 km ölçeğindedir ve bu bileşen tarihler arasında en tekrarlanabilir olanlardandır (r ≈ 0,94).
-- Koşullu ölçek kullanan Het-σ, yayılımı koşul grupları arasında eşitler (σ max/min ≈ 1,0–1,1; Het-z için 1,4–1,6).
+- Yanık sınıflarının hiçbiri beş yılda yangın öncesi düzeye dönmemiştir. 2026'da ham NBR yangın öncesinin %58–63'ündedir.
+- Yanmamış kontrol de bu sürede 0,292'den 0,356'ya yükselmiştir; artışın çoğu 2025–2026'dadır. Bu yükseliş yangından bağımsızdır (yıllar arası iklim/fenoloji ya da görüntü tarihi farkı). Kontrolün değişimi çıkarıldığında 2026 düzeyi yangın öncesinin yalnızca **%38–46**'sına iner. Yani son iki yılda ham seride görülen hızlanmanın önemli bir kısmı toparlanma değil, bölge genelindeki koşullardır.
+- Ofset düzeltmesinden önceki sürüm 2023–2026 NBR değerlerini %30–45 düşük gösteriyordu (ör. yüksek şiddet 2026: 0,181 → 0,265).
 
-**Toparlanma süresi.** Orta-yüksek ve yüksek şiddetli alanlarda yaklaşık 1 yıl içinde bir platoya ulaşıldığı, bu düzeyin yangın öncesinin altında kaldığı gözlenmiştir; düşük ve orta-düşük şiddette veri güvenilir bir süre kestirimine yetmemiştir. **Bu bulgu ofset hatasından doğrudan etkilenir** (bkz. aşağı) ve yeniden değerlendirilmelidir.
+**Toparlanma süresi.** Doygunluk modeli hiçbir sınıfta güvenilir bir süre vermemektedir (`tables/recovery_time.csv`):
+- Düşük ve orta-düşük şiddette modelin tavanı (A) üst sınırına dayanmıştır; yani gözlem aralığında doygunluk yoktur. Modelin önceki sürümünün bu sınıflar için verdiği "~9–11 yıl" bu yüzden anlamsızdır.
+- Orta-yüksek ve yüksek şiddette model tavanı yangın öncesinin altında çıkar (0,24 ve 0,26). Ancak ilk yıldan sonra NBR anlamlı biçimde artmayı sürdürmektedir (+0,041 ve +0,045 NBR/yıl, p < 10⁻²⁶). Bu tavan, ilk yıldaki hızlı yeşerme sıçramasına uyan modelin biçiminden gelir, veriden değil. Daha önce raporlanan **"yangın öncesinin altında plato" bulgusu desteklenmemektedir**; büyük ölçüde ofset hatasının ürünüydü.
+- İlk yıldan sonraki doğrusal hızla, ham seride bütün sınıflar yangın öncesine yangından ~8–9 yıl sonra ulaşır. Bu bir alt sınırdır: kontrol grubunun yükselişi hesaba katılınca ve artış yavaşlarsa süre daha uzundur. Beş yıllık veri gerçek doygunluk düzeyini belirlemeye yetmemektedir.
+
+**Toparlanma sürücüleri.** Şiddet sınıfı içinde 2026 NBR düzeyi en çok yangın öncesi bitki yoğunluğuyla ilişkilidir (r = 0,48–0,58). Yangın öncesi NBR'si yüksek alanlar mutlak düzeyde daha yükseğe çıkar. Ama yangından sonraki NBR artışları, düşük, orta-düşük ve orta-yüksek şiddette daha küçüktür (yangın öncesi NBR ile artış arasında r = −0,47…−0,57); yüksek şiddette ilişki zayıf ve pozitiftir (r = +0,21).
+
+**Tahmin modeli.** 2026 NBR'si yangın öncesi NBR, dNBR ve arazi değişkenleriyle tahmin edilmiştir. Rastgele piksel ayrımında R² = 0,34 (doğrusal) ve 0,41 (Random Forest) elde edilir; mekansal otokorelasyon tamponlu blok doğrulamayla giderildiğinde 0,29 ve 0,30'a düşer. Koşullar toparlanma düzeyindeki değişkenliğin yaklaşık üçte birini açıklar. Random Forest önem sıralaması: yangın öncesi NBR 0,69, yükseklik 0,19, kuzey-güney eğim 0,05, dNBR 0,04, eğim 0,03. Blok boyutu büyüdükçe (5 km) derin ağaç modellerinin becerisi hızla düşer, doğrusal model daha sağlamdır.
+
+**Het göstergesi.** Het, tek bir tarih içindeki pikselleri birbiriyle karşılaştırdığı için ofset düzeltmesinden ve yıllar arası farklardan neredeyse etkilenmemiştir; bütün tanılama sonuçları önceki sürümle ±0,01 içinde aynıdır.
+- Ham toparlanma (NBR artışı) koşullarla büyük ölçüde açıklanır (dNBR ile r = 0,89). Het ise koşullardan neredeyse bağımsızdır (bütün koşullarla |r| ≤ 0,035).
+- Aynı yazın farklı tarihleri arasında Het'in tekrarlanabilirliği yüksektir (r = 0,91–0,93). Yani ölçüm gürültüsü değil, kalıcı bir sinyal taşır.
+- Artık varyansın %47'si 50 m – 1 km ölçeğindedir ve bu bileşen tarihler arasında en tekrarlanabilir olanlardandır (r = 0,94).
+- Koşullu ölçek kullanan Het-σ, yayılımı koşul grupları arasında eşitler (σ max/min = 1,02–1,13; Het-z için 1,14–1,51).
+- Beklenen değer modelinin mekansal CV R²'si 0,31'dir. Ham %10–%90 aralığı %71 kapsar (hedef %80); konformal düzeltmeyle rastgele bloklarda %79'a, batıdan doğuya aktarımda %75'e çıkar.
 
 | | |
 |---|---|
@@ -254,6 +275,7 @@ Sonraki inceleme (Kasım 2026, `PIPELINE_VERSION = 3`):
 - Tek bir yangın olayı incelenmiştir; bulguların genellenebilirliği henüz sınanmamıştır.
 - NBR bir vekil göstergedir; tür kompozisyonu, biyokütle veya ağaç örtüsünü doğrudan ölçmez. Çalılık/maki hızlı yeşerip NBR'yi orman yeniden oluşmadan yükseltebilir.
 - Tarihler arası fenoloji, güneş geometrisi ve atmosferik koşul farkları zaman serisine gürültü katar.
+- Kontrol grubu yangın sahnesi içindeki yanmamış piksellerdir; yangın kenarı etkileri ya da yanık alandan farklı arazi koşulları taşıyabilir. Kontrol düzeltmesi şimdilik yalnızca yıllık seriye uygulanmıştır, yoğun seriye ve toparlanma süresi kestirimine uygulanmamıştır.
 - Müdahale (ağaçlandırma, tahliye), toprak ve mikro-iklim gibi önemli faktörler modelde yoktur; açıklanamayan varyansın büyük kısmı bunlara bağlı olabilir.
 - Otomatik test bulunmamaktadır.
 

@@ -12,18 +12,18 @@
   blok 5000 m, Sığ ağaç (derinlik 3) ...
   blok 5000 m, Derin ağaç (Het'te kullanılan) ...
  blok (m)                          model  R² (genel ortalamaya göre)  beceri skoru (eğitim ortalamasına göre)
-     1000                       Doğrusal                       0.311                                    0.321
-     1000          Sığ ağaç (derinlik 3)                       0.326                                    0.335
-     1000 Derin ağaç (Het'te kullanılan)                       0.299                                    0.309
-     2000                       Doğrusal                       0.279                                    0.331
-     2000          Sığ ağaç (derinlik 3)                       0.241                                    0.296
-     2000 Derin ağaç (Het'te kullanılan)                       0.192                                    0.251
-     3000                       Doğrusal                       0.294                                    0.308
-     3000          Sığ ağaç (derinlik 3)                       0.187                                    0.203
-     3000 Derin ağaç (Het'te kullanılan)                       0.098                                    0.116
-     5000                       Doğrusal                      -0.002                                    0.140
-     5000          Sığ ağaç (derinlik 3)                      -0.029                                    0.117
-     5000 Derin ağaç (Het'te kullanılan)                      -0.200                                   -0.030
+     1000                       Doğrusal                       0.321                                    0.330
+     1000          Sığ ağaç (derinlik 3)                       0.335                                    0.343
+     1000 Derin ağaç (Het'te kullanılan)                       0.306                                    0.315
+     2000                       Doğrusal                       0.286                                    0.340
+     2000          Sığ ağaç (derinlik 3)                       0.237                                    0.295
+     2000 Derin ağaç (Het'te kullanılan)                       0.175                                    0.238
+     3000                       Doğrusal                       0.302                                    0.316
+     3000          Sığ ağaç (derinlik 3)                       0.171                                    0.187
+     3000 Derin ağaç (Het'te kullanılan)                       0.073                                    0.091
+     5000                       Doğrusal                      -0.133                                    0.097
+     5000          Sığ ağaç (derinlik 3)                      -0.189                                    0.053
+     5000 Derin ağaç (Het'te kullanılan)                      -0.358                                   -0.082
 
 === 2) Het-σ: yığılmış ve iç içe (sızıntısız) hesabın karşılaştırması ===
   yığılmış sürüm ...
@@ -34,8 +34,8 @@
     dış kat 4/5
     dış kat 5/5
          sürüm   std  σ max/min (yükseklik)  σ max/min (yangın öncesi NBR)
-Het-σ yığılmış 1.046                   1.13                           1.02
-  Het-σ iç içe 1.034                   1.13                           1.03
+Het-σ yığılmış 1.047                   1.13                           1.02
+  Het-σ iç içe 1.014                   1.13                           1.05
 
-İki sürümün korelasyonu: r = 0.9859
-Ortalama mutlak fark: 0.093 (Het birimi)
+İki sürümün korelasyonu: r = 0.9849
+Ortalama mutlak fark: 0.101 (Het birimi)

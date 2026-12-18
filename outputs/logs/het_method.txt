@@ -1,0 +1,21 @@
+Het için beklenen NBR hesaplanıyor (mekansal çapraz doğrulama)...
+Beklenen NBR modelinin mekansal CV R²'si: 0.306
+Karşılaştırma: Het (koşullu sapma)
+Karşılaştırma: Ham toparlanma (NBR artışı)
+Karşılaştırma: Göreli toparlanma oranı
+Karşılaştırma: 2026 NBR (ham düzey)
+
+=== Göstergelerin koşullara bağımlılığı ===
+                   gösterge  r(yangın öncesi NBR)  r(yükseklik)  r(eğim)  r(kuzey-güney eğim)  r(dNBR (şiddet))  max |r|  koşullarla açıklanan varyans (mekansal CV R²)
+        Het (koşullu sapma)                -0.006        -0.005   -0.035               -0.016             0.030    0.035                                         -0.386
+Ham toparlanma (NBR artışı)                 0.174        -0.322   -0.062               -0.030             0.888    0.888                                          0.848
+    Göreli toparlanma oranı                -0.324        -0.306   -0.124               -0.004             0.308    0.324                                          0.403
+       2026 NBR (ham düzey)                 0.564        -0.039    0.056               -0.175             0.300    0.564                                          0.306
+
+=== Het özeti (şiddet sınıfına göre) ===
+Düşük şiddet         ortalama Het=-0.037   geride kalan (Het<-1) oranı=%16.9
+Orta-düşük şiddet    ortalama Het=-0.034   geride kalan (Het<-1) oranı=%15.3
+Orta-yüksek şiddet   ortalama Het=+0.016   geride kalan (Het<-1) oranı=%14.1
+Yüksek şiddet        ortalama Het=+0.035   geride kalan (Het<-1) oranı=%14.2
+
+Kaydedildi: /home/hakanefe/wildfire-recovery-cv/outputs/tables/het_comparison.csv ve /home/hakanefe/wildfire-recovery-cv/outputs/figures/het_map.png
