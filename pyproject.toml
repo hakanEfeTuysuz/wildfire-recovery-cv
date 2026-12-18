@@ -28,5 +28,14 @@ dependencies = [
     "matplotlib>=3.7",
 ]
 
+[project.optional-dependencies]
+# Geliştirme: birim testleri (pip install -e ".[dev]")
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# rioxarray/affine iç uyarıları; bizim kodumuzla ilgisiz
+filterwarnings = ["ignore::PendingDeprecationWarning:rioxarray"]
+
 [tool.setuptools.packages.find]
 where = ["src"]

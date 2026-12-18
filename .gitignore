@@ -4,6 +4,7 @@ venv/
 __pycache__/
 *.pyc
 *.egg-info/
+.pytest_cache/
 build/
 
 # Büyük / yeniden üretilebilir ara veriler

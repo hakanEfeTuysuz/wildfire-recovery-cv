@@ -1,0 +1,2 @@
+# Geliştirme bağımlılıkları (birim testleri): pip install -r requirements-dev.txt
+-e .[dev]
