@@ -1,0 +1,14 @@
+adim,betik,ag_erisimi,sure_s,cpu_s,cpu_orani,tepe_bellek_mb,cikis_kodu,tarih
+compute_dnbr,scripts/1_severity/compute_dnbr.py,evet,105.8,34.2,0.32,5634,0,2026-12-18 19:54
+classify_severity,scripts/1_severity/classify_severity.py,evet,8.3,9.5,1.14,3204,0,2026-12-18 19:54
+build_timeseries,scripts/2_timeseries/build_timeseries.py,evet,1363.7,100.0,0.07,3165,0,2026-12-18 20:32
+estimate_recovery_time,scripts/2_timeseries/estimate_recovery_time.py,hayır,0.9,3.5,3.92,161,0,2026-12-18 20:32
+analyze_recovery_drivers,scripts/3_drivers/analyze_recovery_drivers.py,evet,262.8,49.3,0.19,3221,0,2026-12-18 21:48
+model_recovery,scripts/3_drivers/model_recovery.py,hayır,468.9,6642.8,14.17,2394,0,2026-12-18 21:55
+het_method,scripts/4_het/het_method.py,hayır,62.3,684.9,11.0,1053,0,2026-12-18 21:57
+het_diagnostics,scripts/4_het/het_diagnostics.py,hayır,182.3,1732.3,9.5,2531,0,2026-12-18 22:00
+het_calibration,scripts/4_het/het_calibration.py,hayır,233.4,2424.1,10.38,914,0,2026-12-18 22:03
+het_skill,scripts/4_het/het_skill.py,hayır,227.3,2444.5,10.76,1002,0,2026-12-18 22:07
+het_reliability,scripts/4_het/het_reliability.py,evet,59.5,523.2,8.79,1574,0,2026-12-18 22:08
+het_scales,scripts/4_het/het_scales.py,hayır,68.7,538.6,7.84,2110,0,2026-12-18 22:09
+het_illumination,scripts/4_het/het_illumination.py,evet,80.7,449.9,5.57,2711,0,2026-12-18 22:11
