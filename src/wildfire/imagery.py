@@ -2,7 +2,11 @@
 import os
 os.environ["GDAL_DISABLE_READDIR_ON_OPEN"] = "EMPTY_DIR"
 os.environ["CPL_VSIL_CURL_ALLOWED_EXTENSIONS"] = ".tif"
+# GDAL blok önbelleğine üst sınır (MB). Varsayılan, RAM'in bir yüzdesidir ve onlarca
+# tarihin işlendiği uzun döngülerde belleği gereksiz yere şişirir.
+os.environ.setdefault("GDAL_CACHEMAX", "256")
 
+import gc
 import time
 from collections import defaultdict
 from dataclasses import dataclass
@@ -15,6 +19,7 @@ from pyproj import Transformer
 from rasterio.enums import Resampling
 import pystac_client
 import planetary_computer
+from planetary_computer import sas as pc_sas
 
 from wildfire.config import BBOX_4326, PRE_FIRE_DATE, POST_FIRE_DATE
 from wildfire.severity import classify_severity
@@ -120,7 +125,12 @@ def find_best_august_date(year, cloud_thresh=20):
     return best_date, deduplicate_items_by_tile(by_date[best_date])
 
 
-def read_mosaic_band(items, band, bbox=BBOX_4326, max_retries=3, retry_delay=3):
+def read_mosaic_band(items, band, bbox=BBOX_4326, max_retries=4, retry_delay=5):
+    """Bandı her karodan okuyup (gerekirse ofseti uygulayıp) mozaikler.
+
+    Planetary Computer zaman zaman 403 (geçici kısıtlama) döndürür; hata durumunda
+    SAS token önbelleği temizlenip artan bekleme süreleriyle (5, 15, 45 s) yeniden denenir.
+    """
     is_reflectance = band in REFLECTANCE_BANDS
     arrays = []
     for it in items:
@@ -129,7 +139,8 @@ def read_mosaic_band(items, band, bbox=BBOX_4326, max_retries=3, retry_delay=3):
         for attempt in range(1, max_retries + 1):
             try:
                 href = planetary_computer.sign(it.assets[band].href)  # TAZE imza, her okumadan hemen önce
-                da = rioxarray.open_rasterio(href, masked=True).squeeze()
+                # cache=False: açılan uzak dosyalar xarray'in dosya önbelleğinde birikmesin
+                da = rioxarray.open_rasterio(href, masked=True, cache=False).squeeze()
                 da = clip_to_bbox(da, bbox)
                 da = da.load()
                 if is_reflectance:
@@ -146,10 +157,14 @@ def read_mosaic_band(items, band, bbox=BBOX_4326, max_retries=3, retry_delay=3):
                 last_exc = e
                 print(f"    [uyarı] okuma hatası (deneme {attempt}/{max_retries}): {type(e).__name__}")
                 if attempt < max_retries:
-                    time.sleep(retry_delay)
+                    pc_sas.TOKEN_CACHE.clear()   # bir sonraki denemede taze token alınsın
+                    time.sleep(retry_delay * 3 ** (attempt - 1))
         if last_exc is not None:
             raise last_exc
-    return arrays[0] if len(arrays) == 1 else merge_arrays(arrays)
+    out = arrays[0] if len(arrays) == 1 else merge_arrays(arrays)
+    del arrays
+    gc.collect()
+    return out
 
 
 def compute_nbr_and_mask(items, bbox=BBOX_4326):

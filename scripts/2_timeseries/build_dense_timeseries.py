@@ -1,5 +1,6 @@
 """Yoğun zaman serisi: her yılın 15 Temmuz - 15 Eylül penceresindeki tüm bulutsuz
 görüntüler. Uzun sürer; kesilirse kaldığı tarihten devam eder."""
+import gc
 import os
 from datetime import date
 import numpy as np
@@ -78,8 +79,11 @@ for year in range(T0_DATE.year, TARGET_YEAR + 1):
             append_rows(build_rows(nbr_d.values, valid_d, tarih_str, t_yil))
             done_dates.add(tarih_str)
         except Exception as e:
-            print(f"  [UYARI] {d} işlenemedi, atlanıyor: {type(e).__name__}: {e}")
+            print(f"  [UYARI] {d} işlenemedi, atlanıyor: {type(e).__name__}: {str(e)[:200]}")
             continue
+        finally:
+            nbr_d = mask_d = valid_d = None
+            gc.collect()
 
 print(f"\nBitti. Tüm sonuçlar {OUT_PATH} dosyasında birikti.")
 final_df = pd.read_csv(OUT_PATH)

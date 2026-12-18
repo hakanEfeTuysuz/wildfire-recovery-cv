@@ -12,10 +12,11 @@ BURNED_LABELS = [SEVERITY_LABELS[i] for i in BURNED_CLASSES]
 
 
 def classify_severity(dnbr_values):
-    """dNBR dizisini USGS sınıflarına ayırır; NaN pikseller -1 olur."""
+    """dNBR dizisini USGS sınıflarına ayırır; NaN pikseller -1 olur (int8: tam bölge
+    rasterinde int64'e göre ~8 kat daha az bellek)."""
     dnbr_values = np.asarray(dnbr_values)
-    cls = np.digitize(dnbr_values, SEVERITY_BOUNDS)
-    return np.where(np.isnan(dnbr_values), -1, cls)
+    cls = np.digitize(dnbr_values, SEVERITY_BOUNDS).astype(np.int8)
+    return np.where(np.isnan(dnbr_values), np.int8(-1), cls)
 
 
 # Bir tarihin bir şiddet sınıfının ortalamasına katılması için, sınıf piksellerinin
