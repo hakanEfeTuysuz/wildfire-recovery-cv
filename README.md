@@ -97,6 +97,8 @@ Beklenen değer, komşu pikseller arasındaki benzerlikten kaynaklanan bilgi sı
 8. **Het tanılamaları:** Kantil kalibrasyonu, varyogram, yama analizi, blok boyutu duyarlılığı, konformal kalibrasyon (CQR), beceri eğrisi, aynı yazın farklı tarihleri arasında test-tekrar test güvenilirliği, ölçek ayrıştırması ve aydınlanma (güneş geometrisi) kontrolü.
 9. **Kontrol grubu:** Aynı tarihlerde yanmamış (dNBR −0,1…0,1) orman/maki piksellerinin NBR'si ölçülür; kontrolün yangın öncesine göre değişimi yangından bağımsız yıllar arası farkları (kuraklık, fenoloji, görüntü tarihi) gösterir ve yıllık seriden çıkarılarak `kontrole_gore_nbr` elde edilir.
 10. **Toparlanma süresi:** Yoğun seriye doygunluk modeli `NBR(t) = A − (A − N₀)·e^(−t/τ)` uydurulur. Model üç açıdan sınanır (τ veya A sınırına dayandı mı; model "doydu" derken ilk yıldan sonraki gözlenen artış sürüyor mu); geçemezse modelin süresi raporlanmaz. Her durumda ilk yıldan sonraki (t ≥ 1,5 yıl) doğrusal artış hızı ve bu hızla yangın öncesine dönüş süresi verilir.
+11. **Literatür göstergeleri ve T80:** RdNBR (Miller ve Thode 2007), RRI, R80P ve YrYr (Kennedy vd. 2012; Frazier vd. 2018) hem sınıf ortalamalarından (ham ve kontrol düzeltmeli) hem piksel bazında hesaplanır. Yangın yılı y = 2021, y+4 = 2025, y+5 = 2026'dır. T80, NBR'nin yangın öncesi düzeyin %80'ine ilk ulaştığı süredir; gözlemde ulaşılmadıysa ilk yıldan sonraki doğrusal hızla kestirilir. Tanımlar `src/wildfire/metrics.py` içindedir.
+12. **CBS çıktısı:** Şiddet poligonları (1 ha'dan küçük lekeler ayıklanmış) ve 100 m hücrelerde Het ile toparlanma göstergeleri bir GeoPackage dosyasına yazılır.
 
 ## Proje Yapısı
 
@@ -107,7 +109,8 @@ wildfire-recovery-cv/
 │   ├── severity.py                  # USGS dNBR şiddet eşikleri, etiketleri, renkleri
 │   ├── imagery.py                   # STAC erişimi, ofset düzeltmesi, maskeleme, mozaikleme, DEM, load_fire_reference()
 │   ├── het.py                       # Het için mekansal katlar, OOF tahmin, persentil ve tanılama yardımcıları
-│   └── recovery.py                  # Doygunluk eğrisi, toparlanma süresi ve model yeterlilik kontrolleri
+│   ├── recovery.py                  # Doygunluk eğrisi, toparlanma süresi ve model yeterlilik kontrolleri
+│   └── metrics.py                   # RdNBR, RRI, R80P, YrYr ve T80 yardımcıları
 ├── scripts/                         # Çalıştırılan betikler (aşama sırasıyla)
 │   ├── run_pipeline.py              # Bütün adımları sırayla çalıştırır, süre/CPU/bellek ölçer
 │   ├── benchmark_dense_date.py      # Yoğun serinin tarih başına maliyetini ölçer
@@ -121,22 +124,26 @@ wildfire-recovery-cv/
 │   │   └── estimate_recovery_time.py# Doygunluk eğrisi ile toparlanma süresi
 │   ├── 3_drivers/
 │   │   ├── analyze_recovery_drivers.py # Toparlanma sürücüleri + model veri setinin (npz) üretimi
-│   │   └── model_recovery.py        # LR / RF, naif vs. mekansal blok doğrulama
-│   └── 4_het/
-│       ├── het_method.py            # Het göstergesi, karşılaştırma tablosu ve harita
-│       ├── het_diagnostics.py       # Het-z / Het-σ / Het-P, kalibrasyon, varyogram, yamalar
-│       ├── het_calibration.py       # Blok boyutu duyarlılığı ve konformal kalibrasyon
-│       ├── het_skill.py             # Model türü × blok boyutu beceri eğrisi, iç içe σ
-│       ├── het_reliability.py       # Aynı yazın farklı tarihleri arasında güvenilirlik
-│       ├── het_scales.py            # Het'in ölçek bileşenleri ve tekrarlanabilirliği
-│       └── het_illumination.py      # Güneş geometrisi / gölgeleme etkisinin kontrolü
+│   │   ├── model_recovery.py        # LR / RF, naif vs. mekansal blok doğrulama
+│   │   └── recovery_metrics.py      # RdNBR / RRI / R80P / YrYr ve T80
+│   ├── 4_het/
+│   │   ├── het_method.py            # Het göstergesi, karşılaştırma tablosu ve harita
+│   │   ├── het_diagnostics.py       # Het-z / Het-σ / Het-P, kalibrasyon, varyogram, yamalar
+│   │   ├── het_calibration.py       # Blok boyutu duyarlılığı ve konformal kalibrasyon
+│   │   ├── het_skill.py             # Model türü × blok boyutu beceri eğrisi, iç içe σ
+│   │   ├── het_reliability.py       # Aynı yazın farklı tarihleri arasında güvenilirlik
+│   │   ├── het_scales.py            # Het'in ölçek bileşenleri ve tekrarlanabilirliği
+│   │   └── het_illumination.py      # Güneş geometrisi / gölgeleme etkisinin kontrolü
+│   └── 5_export/
+│       └── export_geopackage.py     # Şiddet poligonları ve 100 m Het/gösterge hücreleri → GeoPackage
 ├── tests/                           # pytest birim testleri (ağ gerektirmez)
 ├── docs/diagrams/                   # Mimari, veri akış ve UML şemaları (.dot kaynak, .png/.svg)
 ├── data/interim/                    # Büyük ara veriler: dNBR GeoTIFF, recovery_dataset.npz, NBR önbellekleri (git'e eklenmez)
 ├── outputs/
 │   ├── figures/                     # Haritalar ve grafikler (.png)
 │   ├── tables/                      # Sonuç tabloları (.csv)
-│   └── logs/                        # Uzun süren analizlerin konsol çıktıları (.txt)
+│   ├── logs/                        # Uzun süren analizlerin konsol çıktıları (.txt)
+│   └── gis/                         # GeoPackage (QGIS/ArcGIS ile açılır)
 ├── pyproject.toml                   # Paket tanımı ve bağımlılıklar
 ├── requirements.txt                 # pip install -r ile paketi bağımlılıklarıyla kurar
 ├── requirements-dev.txt             # + geliştirme araçları (pytest)
@@ -174,6 +181,7 @@ python scripts/2_timeseries/estimate_recovery_time.py   # yoğun seriyi kullanı
 # 3) Toparlanma sürücüleri ve tahmin modeli
 python scripts/3_drivers/analyze_recovery_drivers.py    # → data/interim/recovery_dataset.npz
 python scripts/3_drivers/model_recovery.py
+python scripts/3_drivers/recovery_metrics.py            # yıllık/yoğun seri ve npz'yi kullanır
 
 # 4) Het göstergesi ve tanılamaları (hepsi recovery_dataset.npz kullanır)
 python scripts/4_het/het_method.py
@@ -183,6 +191,9 @@ python scripts/4_het/het_skill.py
 python scripts/4_het/het_reliability.py                 # ek tarihleri indirir ve data/interim'e önbelleğe alır
 python scripts/4_het/het_scales.py                      # het_reliability.py önbelleğine ihtiyaç duyar
 python scripts/4_het/het_illumination.py
+
+# 5) CBS çıktısı (het_method.py'nin piksel çıktısını kullanır)
+python scripts/5_export/export_geopackage.py            # → outputs/gis/manavgat_2021.gpkg
 ```
 
 Tüm adımları tek komutla, sırayla ve ölçümlü çalıştırmak için:
@@ -207,6 +218,7 @@ Birim testleri ağ erişimi gerektirmez; uzak okuma fonksiyonları sahte veriler
 - **imagery:** işleme sürümüne ve tarihe göre ofset kararı, ofsetin uygulanıp sıfırda kırpılması, sınıflandırma bandına ofset uygulanmaması, 403 benzeri hatalarda artan beklemeyle yeniden deneme, NBR formülü, SCL nodata maskesi, kapsama dışı piksellerin hizalamadan sonra geçersiz kalması.
 - **het:** her pikselin tek bir kata düşmesi, test bloğu ve 3×3 komşularının eğitimden çıkarılması, küçük blok hatası, OOF tahmin, beceri skoru referansı, kantilden persentil, yayılım oranı, NaN'a dayanıklı düzleştirme, sürüm uyarısı.
 - **recovery:** analitik dönüş süresi, bilinen parametrelerin geri kazanılması, doğrusal artışın model süresi olarak raporlanmaması, gerçek platonun tanınması, sınıra dayanan tavanın işaretlenmesi.
+- **metrics:** RdNBR'nin literatür ölçeği ve küçük paydanın sınırlanması, RRI/R80P'nin y+4 ve y+5'in büyüğünü kullanması ve eksik yılı tolere etmesi, kayıp yoksa tanımsız olması, YrYr, T80 için eşik geçiş zamanının ara değerlenmesi, anlamsız veya azalan trendde süre verilmemesi.
 
 Testlerin eski hataları yakaladığı, hatalar koda geçici olarak geri konularak doğrulanmıştır (SCL nodata, maske dolgusu, ofset, tampon bölge, kapsama eşiği).
 
@@ -231,15 +243,17 @@ Testlerin eski hataları yakaladığı, hatalar koda geçici olarak geri konular
 | build_timeseries | 22,7 dk*** | 1,7 dk | 3,2 GB | evet |
 | build_dense_timeseries (73 tarih) | ~2–3 sa (tarih başına 1,6–2,6 dk) | — | 2,5 GB | evet |
 | estimate_recovery_time | 1 s | 4 s | 0,2 GB | hayır |
-| analyze_recovery_drivers | 4,4 dk | 0,8 dk | 3,2 GB | evet |
-| model_recovery | 7,8 dk | 111 dk | 2,4 GB | hayır |
-| het_method | 1,0 dk | 11 dk | 1,1 GB | hayır |
+| analyze_recovery_drivers (2026 + 2025) | 3,9 dk | 0,8 dk | 3,4 GB | evet |
+| model_recovery | 5,4 dk | 82 dk | 2,4 GB | hayır |
+| recovery_metrics | 2 s | 4 s | 0,7 GB | hayır |
+| het_method | 0,8 dk | 9 dk | 1,1 GB | hayır |
 | het_diagnostics | 3,0 dk | 29 dk | 2,5 GB | hayır |
 | het_calibration | 3,9 dk | 40 dk | 0,9 GB | hayır |
 | het_skill | 3,8 dk | 41 dk | 1,0 GB | hayır |
 | het_reliability | 1,0 dk** | 9 dk | 1,6 GB | evet |
 | het_scales | 1,1 dk | 9 dk | 2,1 GB | hayır |
 | het_illumination | 1,3 dk | 7,5 dk | 2,7 GB | evet |
+| export_geopackage | 8 s | 11 s | 1,5 GB | hayır |
 
 \* yalnızca yerel GeoTIFF'i okur; \** ek tarihler önbellekten okundu (ilk çalıştırmada indirme süresi eklenir); \*\*\* ölçüm sırasında bağlantı kesintileri yaşandı, normal koşulda daha kısadır.
 
@@ -247,7 +261,7 @@ Testlerin eski hataları yakaladığı, hatalar koda geçici olarak geri konular
 - **Hesaplama adımları çok çekirdekli çalışır.** Model ve Het adımlarında CPU süresi duvar saatinin 5–14 katıdır (Random Forest ve gradient boosting paralel).
 - **En yüksek bellek** 5,6 GB'tır (compute_dnbr); diğer adımlar en fazla 3,2 GB kullanır; 8 GB RAM'li bir bilgisayar yeterli olmalıdır.
 - Yoğun seri dışında bütün pipeline yaklaşık 50 dakikada biter.
-- **Tekrarlanabilirlik:** Pipeline (yoğun seri hariç) Aralık 2026'da baştan yeniden çalıştırıldığında bütün tablo ve şekiller bir önceki çalıştırmayla bayt bayt aynı çıkmıştır.
+- **Tekrarlanabilirlik:** Pipeline (yoğun seri hariç) Aralık 2026'da baştan yeniden çalıştırıldığında bütün tablo ve şekiller bir önceki çalıştırmayla bayt bayt aynı çıkmıştır. Veri setine 2025 NBR'si eklendikten sonra yeniden çalıştırılan model ve Het çıktıları da değişmemiştir.
 
 `build_dense_timeseries.py` kaldığı yerden devam eder; geçici ağ hatası alan tarihler yeniden çalıştırıldığında tamamlanır. Okuma hatalarında artan beklemeyle (5, 15, 45, 135, 300 s) 6 kez yeniden denenir.
 
@@ -261,12 +275,14 @@ Testlerin eski hataları yakaladığı, hatalar koda geçici olarak geri konular
 | `tables/recovery_timeseries_dense.csv` | build_dense_timeseries | Sınıf bazında tarih-tarih ortalama NBR |
 | `tables/recovery_time.csv`, `figures/recovery_curves.png` | estimate_recovery_time | Doygunluk modeli, model yeterlilik kontrolleri, geç dönem doğrusal trendi |
 | `figures/recovery_vs_baseline_vigor.png` | analyze_recovery_drivers | Yangın öncesi NBR – toparlanma ilişkisi |
+| `tables/recovery_metrics.csv`, `tables/recovery_metrics_pixels.csv` | recovery_metrics | RRI, R80P, YrYr (sınıf ortalaması: ham ve kontrol düzeltmeli), T80; piksel bazında RdNBR/RRI/R80P/YrYr dağılımı |
 | `tables/het_comparison.csv`, `figures/het_map.png` | het_method | Göstergelerin koşullara bağımlılığı, Het haritası |
 | `tables/het_diagnostics.csv`, `figures/het_variogram.png` | het_diagnostics | Yayılım eşitliği, mekansal yapı |
 | `tables/het_skill_curve.csv`, `logs/het_skill.txt` | het_skill | Beceri eğrisi (txt: konsol çıktısı) |
 | `tables/het_reliability.csv` | het_reliability | Tarihler arası güvenilirlik |
 | `tables/het_scales.csv`, `logs/het_scales.txt` | het_scales | Ölçek bileşenleri |
 | `tables/het_illumination_*.csv`, `logs/het_illumination.txt` | het_illumination | Aydınlanma değişkenlerinin katkısı |
+| `gis/manavgat_2021.gpkg` | export_geopackage | `siddet_poligonlari` ve `toparlanma_100m` katmanları (EPSG:32636) |
 
 Tüm yollar `outputs/` altındadır. `data/interim/` içindeki dNBR GeoTIFF, `recovery_dataset.npz` ve `nbr_cache_*.npy` dosyaları büyük oldukları için depoya eklenmez (`.gitignore`).
 
@@ -296,6 +312,22 @@ Sayılar Aralık 2026 tarihli yeniden çalıştırmaya aittir. Yoğun seride 78 
 - Düşük ve orta-düşük şiddette modelin tavanı (A) üst sınırına dayanmıştır; yani gözlem aralığında doygunluk yoktur. Modelin önceki sürümünün bu sınıflar için verdiği "~9–11 yıl" bu yüzden anlamsızdır.
 - Orta-yüksek ve yüksek şiddette model tavanı yangın öncesinin altında çıkar (0,24 ve 0,26). Ancak ilk yıldan sonra NBR anlamlı biçimde artmayı sürdürmektedir (+0,041 ve +0,045 NBR/yıl, p < 10⁻²⁶). Bu tavan, ilk yıldaki hızlı yeşerme sıçramasına uyan modelin biçiminden gelir, veriden değil. Daha önce raporlanan **"yangın öncesinin altında plato" bulgusu desteklenmemektedir**; büyük ölçüde ofset hatasının ürünüydü.
 - İlk yıldan sonraki doğrusal hızla, ham seride bütün sınıflar yangın öncesine yangından ~8–9 yıl sonra ulaşır. Bu bir alt sınırdır: kontrol grubunun yükselişi hesaba katılınca ve artış yavaşlarsa süre daha uzundur. Beş yıllık veri gerçek doygunluk düzeyini belirlemeye yetmemektedir.
+
+**Literatür göstergeleri ve T80** (`tables/recovery_metrics.csv`, `tables/recovery_metrics_pixels.csv`). Sınıf ortalamaları üzerinden, y+4 = 2025 ve y+5 = 2026:
+
+| Şiddet | RRI ham / kontrol | R80P ham / kontrol | YrYr ham (NBR/yıl) | T80 (doğrusal kestirim) | %80'e dönen piksel |
+|---|---|---|---|---|---|
+| Düşük | 0,42 / 0,17 | 0,77 / 0,49 | +0,016 | ~6,7 yıl | %35 |
+| Orta-düşük | 0,62 / 0,47 | 0,72 / 0,47 | +0,044 | ~6,8 yıl | %29 |
+| Orta-yüksek | 0,77 / 0,67 | 0,79 / 0,55 | +0,084 | ~6,4 yıl | %33 |
+| Yüksek | 0,80 / 0,73 | 0,75 / 0,57 | +0,138 | ~7,0 yıl | %23 |
+
+- Hiçbir sınıf beş yılda yangın öncesi düzeyin %80'ine ulaşmamıştır (R80P < 1). T80 gözlenemediği için ilk yıldan sonraki doğrusal hızla kestirilmiştir; ham seriye dayandığından bir alt sınırdır.
+- RRI ve YrYr şiddet arttıkça yükselir: yüksek şiddette kaybedilen NBR daha büyük olduğu için kaybın daha büyük kesri geri gelmiş görünür. Bu iki gösterge yanık şiddetine güçlü biçimde bağlıdır; Het'in giderdiği bağımlılık tam da budur.
+- Yanmamış kontrol grubunun yükselişi çıkarıldığında R80P 0,47–0,57'ye, düşük şiddette RRI 0,42'den 0,17'ye düşer.
+- Piksel bazında RdNBR medyanları (×1000 ölçeğinde) şiddet sınıflarıyla tutarlıdır: 369, 633, 950, 1340.
+
+**CBS çıktısı** (`gis/manavgat_2021.gpkg`, depoda değil, `export_geopackage.py` ile ~8 sn'de üretilir). `siddet_poligonlari` katmanında 45.324 poligon vardır; yanmış alan içindeki 0,25 ha'dan küçük sınıf lekeleri komşu sınıfa katılmış, toplam 40.656 ha korunmuştur. `toparlanma_100m` katmanında 55.445 hücre vardır; hücrelerin %10,0'unda ortalama Het < −1 (benzerlerine göre geride), %11,4'ünde Het > +1'dir.
 
 **Toparlanma sürücüleri.** Şiddet sınıfı içinde 2026 NBR düzeyi en çok yangın öncesi bitki yoğunluğuyla ilişkilidir (r = 0,48–0,58). Yangın öncesi NBR'si yüksek alanlar mutlak düzeyde daha yükseğe çıkar. Ama yangından sonraki NBR artışları, düşük, orta-düşük ve orta-yüksek şiddette daha küçüktür (yangın öncesi NBR ile artış arasında r = −0,47…−0,57); yüksek şiddette ilişki zayıf ve pozitiftir (r = +0,21).
 
@@ -354,7 +386,8 @@ Sonraki inceleme (Kasım 2026, `PIPELINE_VERSION = 3`):
 - **Genellenebilirlik testi:** Yöntemin 2021'in diğer büyük yangınlarına (Marmaris, Bodrum, Köyceğiz) uygulanması.
 - **Kümeleme analizi:** Toparlanma hızına göre bölgelerin gruplandırılması.
 - Komut satırı parametreleri (tarih, bölge) ve yapılandırma dosyası.
-- Temel birim testleri ve interaktif görselleştirme / gösterge paneli.
+- 2018–2020 yaz medyanından yangın öncesi referans (şu an tek görüntü: 20.07.2021).
+- Lojistik toparlanma eğrisi ve interaktif harita paneli.
 
 ## Yöntemsel Not
 
@@ -364,6 +397,9 @@ Sonraki inceleme (Kasım 2026, `PIPELINE_VERSION = 3`):
 
 - Key, C. H., & Benson, N. C. (2006). *Landscape Assessment (LA): Sampling and Analysis Methods.* USDA Forest Service, RMRS-GTR-164-CD.
 - ESA (2022). *Sentinel-2 Processing Baseline 04.00 — introduction of BOA_ADD_OFFSET.*
+- Miller, J. D., & Thode, A. E. (2007). Quantifying burn severity in a heterogeneous landscape with a relative version of the delta Normalized Burn Ratio (dNBR). *Remote Sensing of Environment*, 109(1), 66–80.
+- Kennedy, R. E. et al. (2012). Spatial and temporal patterns of forest disturbance and regrowth within the area of the Northwest Forest Plan. *Remote Sensing of Environment*, 122, 117–133.
+- Frazier, R. J. et al. (2018). Analyzing spatial and temporal variability in short-term rates of post-fire vegetation return from Landsat time series. *Remote Sensing of Environment*, 205, 32–45.
 - Roberts, D. R. et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography*, 40(8).
 
 ## Veri Atfı ve Lisans

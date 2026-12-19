@@ -19,6 +19,10 @@ dependencies = [
     "rioxarray>=0.15",
     "xarray>=2023.1",
     "pyproj>=3.5",
+    "geopandas>=0.14",     # GeoPackage çıktıları (pyogrio + shapely ile)
+    # pyogrio kendi GDAL'ını paketler; rasterio 1.4 ile aynı GDAL (3.10) olmazsa iki kütüphane
+    # aynı süreçte çakışır ve her yüklemede onlarca hata satırı basılır.
+    "pyogrio>=0.11,<0.12",
     # Sayısal hesaplama ve modelleme
     "numpy>=1.24",
     "pandas>=2.0",

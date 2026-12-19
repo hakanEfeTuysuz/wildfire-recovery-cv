@@ -26,6 +26,18 @@ nbr_2026, mask_2026 = compute_nbr_and_mask(items)
 nbr_2026, mask_2026 = align_to_reference(nbr_2026, mask_2026, nbr_pre)
 valid_2026 = (mask_2026 & forest_mask).values
 
+# RRI ve R80P (wildfire.metrics) için y+4 yılı. Piksel seçimini etkilemez: 2025'te
+# geçersiz (bulut, gölge vb.) pikseller NaN olarak saklanır.
+YEAR_4 = TARGET_YEAR - 1
+print(f"--- y+4 yılı ({YEAR_4} Ağustos) ---")
+date_y4, items_y4 = find_best_august_date(YEAR_4)
+if not items_y4:
+    raise SystemExit(f"{YEAR_4} Ağustos için uygun (bulutsuz) görüntü bulunamadı")
+print(f"  Seçilen tarih: {date_y4}")
+nbr_y4, mask_y4 = compute_nbr_and_mask(items_y4)
+nbr_y4, mask_y4 = align_to_reference(nbr_y4, mask_y4, nbr_pre)
+nbr_y4 = nbr_y4.where(mask_y4 & forest_mask).values
+
 recovery_amount = (nbr_2026 - nbr_post).values
 baseline_vigor = nbr_pre.values
 
@@ -91,12 +103,14 @@ np.savez(
     dnbr_value=dnbr_2021.values[final_valid],
     severity_class=severity_class[final_valid],
     nbr_2026=nbr_2026.values[final_valid],
+    nbr_2025=nbr_y4[final_valid],
     elevation=elevation[final_valid],
     slope_deg=slope_deg[final_valid],
     ns_gradient=ns_gradient[final_valid],
     x_coord=xx[final_valid],
     y_coord=yy[final_valid],
     nbr_2026_date=np.array(str(best_date)),
+    nbr_2025_date=np.array(str(date_y4)),
     pipeline_version=np.array(PIPELINE_VERSION),
 )
 print(f"Kaydedildi: {RECOVERY_DATASET} (model için, koordinatlar dahil)")

@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.metrics import r2_score
-from wildfire.config import FIGURES_DIR, TABLES_DIR
+from wildfire.config import FIGURES_DIR, TABLES_DIR, HET_PIXELS, PIPELINE_VERSION
 from wildfire.het import load_dataset, SpatialFolds, oof_predict
 from wildfire.severity import SEVERITY_LABELS, BURNED_CLASSES
 
@@ -45,6 +45,9 @@ expected = oof_predict(folds, X_het, y)
 print(f"Beklenen NBR modelinin mekansal CV R²'si: {r2_score(y, expected):.3f}")
 resid = y - expected
 het = resid / np.std(resid)
+# Piksel bazında Het: GeoPackage dışa aktarımı (export_geopackage.py) kullanır.
+np.savez(HET_PIXELS, het=het.astype("float32"), expected=expected.astype("float32"),
+         x_coord=x_c, y_coord=y_c, pipeline_version=np.array(PIPELINE_VERSION))
 
 # --- Karşılaştırılacak bilinen göstergeler ---
 ham = y - post                                  # ham NBR artışı

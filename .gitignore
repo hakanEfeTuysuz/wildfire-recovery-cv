@@ -13,3 +13,6 @@ data/interim/
 *.tif
 *.npy
 *.npz
+
+# GeoPackage çıktısı büyük (~40 MB); export_geopackage.py ile yeniden üretilir
+outputs/gis/

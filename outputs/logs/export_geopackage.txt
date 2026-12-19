@@ -1,0 +1,12 @@
+siddet_poligonlari: 45,324 poligon (yanmış alan içinde < 0.25 ha sınıf lekeleri komşu sınıfa katıldı)
+  Düşük şiddet        :  26,816 poligon       8,865 ha
+  Orta-düşük şiddet   :   9,096 poligon       9,199 ha
+  Orta-yüksek şiddet  :   6,504 poligon       8,816 ha
+  Yüksek şiddet       :   2,908 poligon      13,776 ha
+  toplam yanmış alan: 40,656 ha
+
+toparlanma_100m: 55,445 hücre (en az 10 geçerli piksel; 15,240 hücre atlandı)
+  Het < −1 (benzerlerine göre geride) hücre oranı: %10.0
+  Het > +1 (benzerlerinden iyi) hücre oranı:       %11.4
+
+Kaydedildi: /home/hakanefe/wildfire-recovery-cv/outputs/gis/manavgat_2021.gpkg (62.7 MB)

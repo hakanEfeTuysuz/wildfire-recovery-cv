@@ -1,0 +1,5 @@
+siddet_sinifi,yangin_oncesi_nbr,RRI_ham,RRI_kontrol,R80P_ham,R80P_kontrol,YrYr_ham,YrYr_kontrol,T80_gozlenen_yil,T80_dogrusal_yil,T80_model_yil,son_gozlem_yil
+Düşük şiddet,0.2879,0.4158,0.1703,0.7709,0.4919,0.01571,0.00717,,6.7,,5.08
+Orta-düşük şiddet,0.3164,0.6213,0.4709,0.7239,0.4699,0.04369,0.03515,,6.8,,5.08
+Orta-yüksek şiddet,0.3369,0.772,0.667,0.7899,0.5515,0.08396,0.07542,,6.4,,5.08
+Yüksek şiddet,0.4399,0.798,0.7303,0.7544,0.5717,0.13783,0.12929,,7.0,,5.08

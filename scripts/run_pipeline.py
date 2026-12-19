@@ -32,6 +32,7 @@ STEPS = [
     ("estimate_recovery_time", "2_timeseries/estimate_recovery_time.py", False),
     ("analyze_recovery_drivers", "3_drivers/analyze_recovery_drivers.py", True),
     ("model_recovery", "3_drivers/model_recovery.py", False),
+    ("recovery_metrics", "3_drivers/recovery_metrics.py", False),
     ("het_method", "4_het/het_method.py", False),
     ("het_diagnostics", "4_het/het_diagnostics.py", False),
     ("het_calibration", "4_het/het_calibration.py", False),
@@ -39,6 +40,7 @@ STEPS = [
     ("het_reliability", "4_het/het_reliability.py", True),
     ("het_scales", "4_het/het_scales.py", False),
     ("het_illumination", "4_het/het_illumination.py", True),
+    ("export_geopackage", "5_export/export_geopackage.py", False),
 ]
 PERF_CSV = TABLES_DIR / "performance.csv"
 

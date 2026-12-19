@@ -13,13 +13,15 @@ OUTPUT_DIR = ROOT / "outputs"
 FIGURES_DIR = OUTPUT_DIR / "figures"
 TABLES_DIR = OUTPUT_DIR / "tables"
 LOGS_DIR = OUTPUT_DIR / "logs"
+GIS_DIR = OUTPUT_DIR / "gis"              # GeoPackage çıktıları
 
-for _d in (INTERIM_DIR, FIGURES_DIR, TABLES_DIR, LOGS_DIR):
+for _d in (INTERIM_DIR, FIGURES_DIR, TABLES_DIR, LOGS_DIR, GIS_DIR):
     _d.mkdir(parents=True, exist_ok=True)
 
 # --- Ara veri dosyaları ---
 DNBR_TIF = INTERIM_DIR / "dnbr_manavgat_2021.tif"
 RECOVERY_DATASET = INTERIM_DIR / "recovery_dataset.npz"
+HET_PIXELS = INTERIM_DIR / "het_pixels.npz"          # het_method.py: piksel bazında Het
 
 # --- Çalışma alanı ---
 BBOX_4326 = [30.95, 36.65, 31.75, 37.20]   # boylam/enlem, WGS84
