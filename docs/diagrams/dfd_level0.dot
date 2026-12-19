@@ -13,5 +13,5 @@ digraph dfd0 {
   sys -> pc   [label="STAC arama sorgusu\n(alan, tarih, bulut eşiği)"];
   pc  -> sys  [label="sahne meta verisi, imzalı URL,\nbant pikselleri (B08, B12, SCL),\nWorldCover, DEM"];
   sys -> user [label="tablolar, grafikler,\nkayıtlar, performans ölçümleri"];
-  sys -> dec  [label="şiddet ve Het haritaları,\ntoparlanma özetleri"];
+  sys -> dec  [label="şiddet ve Het haritaları,\ntoparlanma göstergeleri,\nGeoPackage (CBS katmanları)"];
 }

@@ -6,7 +6,7 @@ digraph uml {
 
   config [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fffbe6">
     <tr><td bgcolor="#f5e6a8"><b>«modül» config</b></td></tr>
-    <tr><td align="left" balign="left">ROOT, DATA_DIR, INTERIM_DIR,<br/>FIGURES_DIR, TABLES_DIR, LOGS_DIR<br/>BBOX_4326, UTM_CRS<br/>PRE_FIRE_DATE, POST_FIRE_DATE,<br/>TARGET_YEAR, PIPELINE_VERSION = 3</td></tr>
+    <tr><td align="left" balign="left">ROOT, DATA_DIR, INTERIM_DIR,<br/>FIGURES_DIR, TABLES_DIR, LOGS_DIR, GIS_DIR<br/>RECOVERY_DATASET, HET_PIXELS<br/>BBOX_4326, UTM_CRS<br/>PRE_FIRE_DATE, POST_FIRE_DATE,<br/>TARGET_YEAR, PIPELINE_VERSION = 3</td></tr>
     <tr><td align="left">+ nbr_cache_path(date) : Path</td></tr></table>>];
 
   severity [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fffbe6">
@@ -42,14 +42,19 @@ digraph uml {
     <tr><td bgcolor="#bcd5f0"><b>«dataclass» RecoveryAssessment</b></td></tr>
     <tr><td align="left" balign="left">+ params : (A, tau, N0)<br/>+ status : "evet" | "hayır" | "belirsiz"<br/>+ verdict, late_str : str<br/>+ problems : list[str]<br/>+ t_model, t_linear : float<br/>+ late_fit : LinregressResult</td></tr></table>>];
 
+  metrics [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fffbe6">
+    <tr><td bgcolor="#f5e6a8"><b>«modül» metrics</b></td></tr>
+    <tr><td align="left" balign="left">RECOVERY_TARGET = 0.8, YRYR_YEARS = 5,<br/>RDNBR_MIN_ABS_PRE = 0.001</td></tr>
+    <tr><td align="left" balign="left">+ rdnbr(dnbr, pre) : ndarray<br/>+ rri(pre, post, y4, y5) : ndarray<br/>+ r80p(pre, y4, y5) : ndarray<br/>+ yryr(post, y5) : ndarray<br/>+ first_crossing_time(t, y, target) : float<br/>+ linear_time_to(late_fit, target) : float</td></tr></table>>];
+
   ext [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2">
     <tr><td bgcolor="#d9d9d9"><b>«dış kütüphaneler»</b></td></tr>
-    <tr><td align="left" balign="left">pystac-client, planetary-computer,<br/>rasterio, rioxarray, xarray, pyproj,<br/>numpy, scipy, scikit-learn, pandas</td></tr></table>>];
+    <tr><td align="left" balign="left">pystac-client, planetary-computer,<br/>rasterio, rioxarray, xarray, pyproj,<br/>numpy, scipy, scikit-learn, pandas,<br/>geopandas, pyogrio, shapely</td></tr></table>>];
 
   edge [style=dashed, arrowhead=open, label="«kullanır»"];
-  imagery -> config; imagery -> severity; het -> config; imagery -> ext; het -> ext; recovery -> ext;
+  imagery -> config; imagery -> severity; het -> config; imagery -> ext; het -> ext; recovery -> ext; metrics -> ext;
   edge [style=solid, arrowhead=vee, label="oluşturur"];
   imagery -> fireref; het -> folds; recovery -> assess;
-  {rank=same; config; severity; recovery}
+  {rank=same; config; severity; recovery; metrics}
   {rank=same; imagery; het}
 }

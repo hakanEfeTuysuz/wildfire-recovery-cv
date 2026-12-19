@@ -11,23 +11,25 @@ digraph architecture {
         <td bgcolor="white">Copernicus DEM GLO-30<br/>yükseklik (30 m)</td></tr></table>>];
 
   pkg [label=<<table border="1" cellborder="1" cellspacing="4" cellpadding="6" bgcolor="#eef7ee" style="rounded">
-    <tr><td colspan="5" border="0"><b>Ortak kod katmanı — wildfire paketi (src/wildfire)</b></td></tr>
+    <tr><td colspan="6" border="0"><b>Ortak kod katmanı — wildfire paketi (src/wildfire)</b></td></tr>
     <tr><td bgcolor="white"><b>imagery</b><br/>STAC arama, akışla okuma,<br/>ofset düzeltme, NBR,<br/>maske, hizalama</td>
         <td bgcolor="white"><b>severity</b><br/>USGS şiddet sınıfları,<br/>sınıf ortalamaları<br/>(kapsama ≥ %50)</td>
         <td bgcolor="white"><b>het</b><br/>mekansal bloklu katlar,<br/>OOF tahmin,<br/>tanılama araçları</td>
         <td bgcolor="white"><b>recovery</b><br/>doygunluk eğrisi,<br/>yeterlilik<br/>kontrolleri</td>
+        <td bgcolor="white"><b>metrics</b><br/>RdNBR, RRI,<br/>R80P, YrYr, T80</td>
         <td bgcolor="white"><b>config</b><br/>yollar, alan,<br/>tarihler, sürüm</td></tr></table>>];
 
   scripts [label=<<table border="1" cellborder="1" cellspacing="4" cellpadding="6" bgcolor="#fdf3e6" style="rounded">
-    <tr><td colspan="4" border="0"><b>Analiz katmanı — betikler (scripts/), run_pipeline.py ile sırayla ve ölçümlü</b></td></tr>
+    <tr><td colspan="5" border="0"><b>Analiz katmanı — betikler (scripts/), run_pipeline.py ile sırayla ve ölçümlü</b></td></tr>
     <tr><td bgcolor="white"><b>1 Şiddet</b><br/>compute_dnbr<br/>classify_severity</td>
         <td bgcolor="white"><b>2 Zaman serisi</b><br/>build_timeseries<br/>build_dense_timeseries<br/>estimate_recovery_time</td>
-        <td bgcolor="white"><b>3 Sürücüler</b><br/>analyze_recovery_drivers<br/>model_recovery</td>
-        <td bgcolor="white"><b>4 Het</b><br/>het_method, het_diagnostics,<br/>het_calibration, het_skill,<br/>het_reliability, het_scales,<br/>het_illumination</td></tr></table>>];
+        <td bgcolor="white"><b>3 Sürücüler</b><br/>analyze_recovery_drivers<br/>model_recovery<br/>recovery_metrics</td>
+        <td bgcolor="white"><b>4 Het</b><br/>het_method, het_diagnostics,<br/>het_calibration, het_skill,<br/>het_reliability, het_scales,<br/>het_illumination</td>
+        <td bgcolor="white"><b>5 Dışa aktarım</b><br/>export_geopackage</td></tr></table>>];
 
   store [label=<<table border="1" cellborder="1" cellspacing="4" cellpadding="6" bgcolor="#f3eefa" style="rounded">
     <tr><td colspan="2" border="0"><b>Depolama katmanı</b></td></tr>
-    <tr><td bgcolor="white"><b>data/interim</b> (git dışı, büyük)<br/>dNBR GeoTIFF, recovery_dataset.npz,<br/>NBR önbelleği (.npy)</td>
+    <tr><td bgcolor="white"><b>data/interim</b> (git dışı, büyük)<br/>dNBR GeoTIFF, recovery_dataset.npz,<br/>het_pixels.npz, NBR önbelleği (.npy),<br/>outputs/gis/*.gpkg</td>
         <td bgcolor="white"><b>outputs</b> (git'te)<br/>figures/*.png, tables/*.csv,<br/>logs/*.txt</td></tr></table>>];
 
   tests [label=<<table border="1" cellborder="0" cellpadding="6" bgcolor="#fce4ec" style="rounded">
