@@ -89,10 +89,11 @@
 <text text-anchor="start" x="277.5" y="-157.5" font-family="DejaVu Sans" font-size="10.00">classify_severity</text>
 <polygon fill="white" stroke="transparent" points="370.5,-137.5 370.5,-201.5 504.5,-201.5 504.5,-137.5 370.5,-137.5"/>
 <polygon fill="none" stroke="black" points="370.5,-137.5 370.5,-201.5 504.5,-201.5 504.5,-137.5 370.5,-137.5"/>
-<text text-anchor="start" x="395" y="-182.5" font-family="DejaVu Sans" font-weight="bold" font-size="10.00">2 Zaman serisi</text>
-<text text-anchor="start" x="396.5" y="-172.5" font-family="DejaVu Sans" font-size="10.00">build_timeseries</text>
-<text text-anchor="start" x="379.5" y="-162.5" font-family="DejaVu Sans" font-size="10.00">build_dense_timeseries</text>
-<text text-anchor="start" x="377.5" y="-152.5" font-family="DejaVu Sans" font-size="10.00">estimate_recovery_time</text>
+<text text-anchor="start" x="395" y="-187.5" font-family="DejaVu Sans" font-weight="bold" font-size="10.00">2 Zaman serisi</text>
+<text text-anchor="start" x="396.5" y="-177.5" font-family="DejaVu Sans" font-size="10.00">build_timeseries</text>
+<text text-anchor="start" x="379.5" y="-167.5" font-family="DejaVu Sans" font-size="10.00">build_dense_timeseries</text>
+<text text-anchor="start" x="383.5" y="-157.5" font-family="DejaVu Sans" font-size="10.00">build_prefire_baseline</text>
+<text text-anchor="start" x="377.5" y="-147.5" font-family="DejaVu Sans" font-size="10.00">estimate_recovery_time</text>
 <polygon fill="white" stroke="transparent" points="508.5,-137.5 508.5,-201.5 648.5,-201.5 648.5,-137.5 508.5,-137.5"/>
 <polygon fill="none" stroke="black" points="508.5,-137.5 508.5,-201.5 648.5,-201.5 648.5,-137.5 508.5,-137.5"/>
 <text text-anchor="start" x="545.5" y="-182.5" font-family="DejaVu Sans" font-weight="bold" font-size="10.00">3 Sürücüler</text>
@@ -122,22 +123,22 @@
 <!-- store -->
 <g id="node4" class="node">
 <title>store</title>
-<path fill="#f3eefa" stroke="transparent" d="M431,0C431,0 764,0 764,0 770,0 776,-6 776,-12 776,-12 776,-79 776,-79 776,-85 770,-91 764,-91 764,-91 431,-91 431,-91 425,-91 419,-85 419,-79 419,-79 419,-12 419,-12 419,-6 425,0 431,0"/>
+<path fill="#f3eefa" stroke="transparent" d="M378,0C378,0 817,0 817,0 823,0 829,-6 829,-12 829,-12 829,-79 829,-79 829,-85 823,-91 817,-91 817,-91 378,-91 378,-91 372,-91 366,-85 366,-79 366,-79 366,-12 366,-12 366,-6 372,0 378,0"/>
 <text text-anchor="start" x="544.5" y="-72.5" font-family="DejaVu Sans" font-weight="bold" font-size="10.00">Depolama katmanı</text>
-<polygon fill="white" stroke="transparent" points="424.5,-4.5 424.5,-58.5 623.5,-58.5 623.5,-4.5 424.5,-4.5"/>
-<polygon fill="none" stroke="black" points="424.5,-4.5 424.5,-58.5 623.5,-58.5 623.5,-4.5 424.5,-4.5"/>
+<polygon fill="white" stroke="transparent" points="371.5,-4.5 371.5,-58.5 676.5,-58.5 676.5,-4.5 371.5,-4.5"/>
+<polygon fill="none" stroke="black" points="371.5,-4.5 371.5,-58.5 676.5,-58.5 676.5,-4.5 371.5,-4.5"/>
 <text text-anchor="start" x="448.5" y="-44.5" font-family="DejaVu Sans" font-weight="bold" font-size="10.00">data/interim</text>
 <text text-anchor="start" x="519.5" y="-44.5" font-family="DejaVu Sans" font-size="10.00"> (git dışı, büyük)</text>
-<text text-anchor="start" x="431.5" y="-34.5" font-family="DejaVu Sans" font-size="10.00">dNBR GeoTIFF, recovery_dataset.npz,</text>
-<text text-anchor="start" x="434" y="-24.5" font-family="DejaVu Sans" font-size="10.00">het_pixels.npz, NBR önbelleği (.npy),</text>
+<text text-anchor="start" x="427" y="-34.5" font-family="DejaVu Sans" font-size="10.00">dNBR ve medyan referans GeoTIFF&#39;leri,</text>
+<text text-anchor="start" x="378.5" y="-24.5" font-family="DejaVu Sans" font-size="10.00">recovery_dataset.npz, het_pixels.npz, NBR önbelleği (.npy),</text>
 <text text-anchor="start" x="479" y="-14.5" font-family="DejaVu Sans" font-size="10.00">outputs/gis/*.gpkg</text>
-<polygon fill="white" stroke="transparent" points="627.5,-4.5 627.5,-58.5 771.5,-58.5 771.5,-4.5 627.5,-4.5"/>
-<polygon fill="none" stroke="black" points="627.5,-4.5 627.5,-58.5 771.5,-58.5 771.5,-4.5 627.5,-4.5"/>
-<text text-anchor="start" x="659.5" y="-39.5" font-family="DejaVu Sans" font-weight="bold" font-size="10.00">outputs</text>
-<text text-anchor="start" x="702.5" y="-39.5" font-family="DejaVu Sans" font-size="10.00"> (git&#39;te)</text>
-<text text-anchor="start" x="634.5" y="-29.5" font-family="DejaVu Sans" font-size="10.00">figures/*.png, tables/*.csv,</text>
-<text text-anchor="start" x="676.5" y="-19.5" font-family="DejaVu Sans" font-size="10.00">logs/*.txt</text>
-<path fill="none" stroke="black" d="M431,0C431,0 764,0 764,0 770,0 776,-6 776,-12 776,-12 776,-79 776,-79 776,-85 770,-91 764,-91 764,-91 431,-91 431,-91 425,-91 419,-85 419,-79 419,-79 419,-12 419,-12 419,-6 425,0 431,0"/>
+<polygon fill="white" stroke="transparent" points="680.5,-4.5 680.5,-58.5 824.5,-58.5 824.5,-4.5 680.5,-4.5"/>
+<polygon fill="none" stroke="black" points="680.5,-4.5 680.5,-58.5 824.5,-58.5 824.5,-4.5 680.5,-4.5"/>
+<text text-anchor="start" x="712.5" y="-39.5" font-family="DejaVu Sans" font-weight="bold" font-size="10.00">outputs</text>
+<text text-anchor="start" x="755.5" y="-39.5" font-family="DejaVu Sans" font-size="10.00"> (git&#39;te)</text>
+<text text-anchor="start" x="687.5" y="-29.5" font-family="DejaVu Sans" font-size="10.00">figures/*.png, tables/*.csv,</text>
+<text text-anchor="start" x="729.5" y="-19.5" font-family="DejaVu Sans" font-size="10.00">logs/*.txt</text>
+<path fill="none" stroke="black" d="M378,0C378,0 817,0 817,0 823,0 829,-6 829,-12 829,-12 829,-79 829,-79 829,-85 823,-91 817,-91 817,-91 378,-91 378,-91 372,-91 366,-85 366,-79 366,-79 366,-12 366,-12 366,-6 372,0 378,0"/>
 </g>
 <!-- scripts&#45;&gt;store -->
 <g id="edge3" class="edge">

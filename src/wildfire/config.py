@@ -20,6 +20,7 @@ for _d in (INTERIM_DIR, FIGURES_DIR, TABLES_DIR, LOGS_DIR, GIS_DIR):
 
 # --- Ara veri dosyaları ---
 DNBR_TIF = INTERIM_DIR / "dnbr_manavgat_2021.tif"
+PRE_FIRE_BASELINE_TIF = INTERIM_DIR / "nbr_pre_median_2018_2020.tif"  # build_prefire_baseline.py
 RECOVERY_DATASET = INTERIM_DIR / "recovery_dataset.npz"
 HET_PIXELS = INTERIM_DIR / "het_pixels.npz"          # het_method.py: piksel bazında Het
 
@@ -30,6 +31,7 @@ UTM_CRS = "EPSG:32636"                      # WGS 84 / UTM 36N
 # --- Yangın referans tarihleri ---
 PRE_FIRE_DATE = "2021-07-20"
 POST_FIRE_DATE = "2021-08-14"               # toparlanma için t = 0
+BASELINE_YEARS = (2018, 2019, 2020)         # alternatif yangın öncesi referans: yaz medyanı
 TARGET_YEAR = 2026                          # toparlanma düzeyinin ölçüldüğü yıl
 
 # Önbelleklenen ara çıktıların sürümü. Ön işleme mantığı değiştiğinde artırılır ki

@@ -1,0 +1,27 @@
+Referans ızgara: 7232 × 5980 piksel, geçerli 21,118,734
+2018: 9 uygun tarih, seçilen: 2018-08-15, 2018-08-25, 2018-08-30, 2018-09-04
+2019: 10 uygun tarih, seçilen: 2019-07-21, 2019-07-31, 2019-08-10, 2019-09-09
+2020: 13 uygun tarih, seçilen: 2020-07-25, 2020-08-04, 2020-08-24, 2020-09-03
+  2018-08-15: önbellekten okundu
+  2018-08-25: önbellekten okundu
+  2018-08-30: önbellekten okundu
+  2018-09-04: önbellekten okundu
+  2019-07-21: önbellekten okundu
+  2019-07-31: önbellekten okundu
+  2019-08-10: önbellekten okundu
+  2019-09-09: önbellekten okundu
+  2020-07-25: önbellekten okundu
+  2020-08-04: önbellekten okundu
+  2020-08-24: önbellekten okundu
+  2020-09-03: önbellekten okundu
+
+Gözlem sayısı (piksel başına): medyan 12, en az 3 gözlemi olan piksel oranı %100.0
+
+Sınıf ortalaması: tek görüntü (20.07.2021) ve 2018–2020 yaz medyanı
+  Yanmamış            : medyan 0.307  tek görüntü 0.292  fark +0.015  (kapsama %100.0)
+  Düşük şiddet        : medyan 0.309  tek görüntü 0.288  fark +0.021  (kapsama %100.0)
+  Orta-düşük şiddet   : medyan 0.347  tek görüntü 0.316  fark +0.031  (kapsama %100.0)
+  Orta-yüksek şiddet  : medyan 0.372  tek görüntü 0.337  fark +0.036  (kapsama %100.0)
+  Yüksek şiddet       : medyan 0.479  tek görüntü 0.440  fark +0.039  (kapsama %100.0)
+
+Kaydedildi: /home/hakanefe/wildfire-recovery-cv/data/interim/nbr_pre_median_2018_2020.tif ve /home/hakanefe/wildfire-recovery-cv/outputs/tables/prefire_baseline.csv

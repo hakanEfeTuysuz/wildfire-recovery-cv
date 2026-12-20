@@ -1,29 +1,36 @@
 === Sınıf ortalaması üzerinden göstergeler (y = 2021, y+4 = 2025, y+5 = 2026) ===
-    ham: ölçülen NBR; kontrol: yanmamış ormandaki yıllar arası değişim çıkarılmış NBR
+    ham: ölçülen NBR; kontrol: yanmamış ormanın referansa göre değişimi çıkarılmış NBR
 
-Düşük şiddet  (yangın öncesi NBR = 0.288, %80 hedefi = 0.230)
-  RRI  ham 0.416   kontrol 0.170
-  R80P ham 0.771   kontrol 0.492   (≥ 1: %80'e dönüldü)
-  YrYr ham +0.0157  kontrol +0.0072 NBR/yıl
-  T80: gözlem süresinde (5.1 yıl) ulaşılmadı; ilk yıldan sonraki doğrusal hızla ~6.7. yılda (ham NBR)
+Düşük şiddet
+  [tek görüntü 20.07.2021] öncesi NBR 0.288, %80 hedefi 0.230
+    RRI ham 0.416 / kontrol 0.170   R80P ham 0.771 / kontrol 0.492   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~6.7. yılda
+  [2018–2020 yaz medyanı] öncesi NBR 0.309, %80 hedefi 0.247
+    RRI ham 0.373 / kontrol 0.166   R80P ham 0.718 / kontrol 0.520   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~7.3. yılda
+  YrYr ham +0.0157 / kontrol +0.0072 NBR/yıl
 
-Orta-düşük şiddet  (yangın öncesi NBR = 0.316, %80 hedefi = 0.253)
-  RRI  ham 0.621   kontrol 0.471
-  R80P ham 0.724   kontrol 0.470   (≥ 1: %80'e dönüldü)
-  YrYr ham +0.0437  kontrol +0.0351 NBR/yıl
-  T80: gözlem süresinde (5.1 yıl) ulaşılmadı; ilk yıldan sonraki doğrusal hızla ~6.8. yılda (ham NBR)
+Orta-düşük şiddet
+  [tek görüntü 20.07.2021] öncesi NBR 0.316, %80 hedefi 0.253
+    RRI ham 0.621 / kontrol 0.471   R80P ham 0.724 / kontrol 0.470   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~6.8. yılda
+  [2018–2020 yaz medyanı] öncesi NBR 0.347, %80 hedefi 0.278
+    RRI ham 0.571 / kontrol 0.452   R80P ham 0.659 / kontrol 0.483   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~7.4. yılda
+  YrYr ham +0.0437 / kontrol +0.0352 NBR/yıl
 
-Orta-yüksek şiddet  (yangın öncesi NBR = 0.337, %80 hedefi = 0.270)
-  RRI  ham 0.772   kontrol 0.667
-  R80P ham 0.790   kontrol 0.551   (≥ 1: %80'e dönüldü)
-  YrYr ham +0.0840  kontrol +0.0754 NBR/yıl
-  T80: gözlem süresinde (5.1 yıl) ulaşılmadı; ilk yıldan sonraki doğrusal hızla ~6.4. yılda (ham NBR)
+Orta-yüksek şiddet
+  [tek görüntü 20.07.2021] öncesi NBR 0.337, %80 hedefi 0.270
+    RRI ham 0.772 / kontrol 0.667   R80P ham 0.790 / kontrol 0.551   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~6.4. yılda
+  [2018–2020 yaz medyanı] öncesi NBR 0.372, %80 hedefi 0.298
+    RRI ham 0.725 / kontrol 0.644   R80P ham 0.714 / kontrol 0.551   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~7.1. yılda
+  YrYr ham +0.0840 / kontrol +0.0754 NBR/yıl
 
-Yüksek şiddet  (yangın öncesi NBR = 0.440, %80 hedefi = 0.352)
-  RRI  ham 0.798   kontrol 0.730
-  R80P ham 0.754   kontrol 0.572   (≥ 1: %80'e dönüldü)
-  YrYr ham +0.1378  kontrol +0.1293 NBR/yıl
-  T80: gözlem süresinde (5.1 yıl) ulaşılmadı; ilk yıldan sonraki doğrusal hızla ~7.0. yılda (ham NBR)
+Yüksek şiddet
+  [tek görüntü 20.07.2021] öncesi NBR 0.440, %80 hedefi 0.352
+    RRI ham 0.798 / kontrol 0.730   R80P ham 0.754 / kontrol 0.572   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~7.0. yılda
+  [2018–2020 yaz medyanı] öncesi NBR 0.479, %80 hedefi 0.383
+    RRI ham 0.763 / kontrol 0.711   R80P ham 0.693 / kontrol 0.565   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~7.7. yılda
+  YrYr ham +0.1378 / kontrol +0.1293 NBR/yıl
+
+=== Yangın öncesi referanslar (piksel bazında, n = 4,057,972) ===
+  r(tek görüntü, medyan) = 0.895; fark (medyan − tek) medyanı +0.0304
 
 === Piksel bazında (2025: 2025-08-28, 2026: 2026-08-20) ===
     medyan [%25–%75]; R80P ≥ 1 olan piksellerin oranı
@@ -33,27 +40,35 @@ Düşük şiddet  (n = 913,978, 2025 eksik %0.2)
   RRI 0.507 [-0.055–0.970]
   R80P 0.788 [0.452–1.197]
   YrYr 0.018 [-0.003–0.035]
-  %80'e dönen piksel oranı: %35.3
+  RRI_medyan 0.456 [-0.047–0.941]
+  R80P_medyan 0.726 [0.405–1.180]
+  %80'e dönen piksel oranı: %36.0 (tek görüntü), %33.4 (2018–2020 medyanı)
 
 Orta-düşük şiddet  (n = 973,295, 2025 eksik %0.1)
   RdNBR 633.330 [529.189–791.878]
   RRI 0.644 [0.351–0.905]
   R80P 0.731 [0.450–1.070]
   YrYr 0.044 [0.024–0.064]
-  %80'e dönen piksel oranı: %29.1
+  RRI_medyan 0.590 [0.315–0.876]
+  R80P_medyan 0.662 [0.400–1.018]
+  %80'e dönen piksel oranı: %29.3 (tek görüntü), %25.9 (2018–2020 medyanı)
 
 Orta-yüksek şiddet  (n = 904,502, 2025 eksik %0.0)
   RdNBR 949.802 [816.377–1128.917]
   RRI 0.786 [0.616–0.938]
   R80P 0.805 [0.535–1.100]
   YrYr 0.085 [0.065–0.104]
-  %80'e dönen piksel oranı: %32.5
+  RRI_medyan 0.733 [0.567–0.910]
+  R80P_medyan 0.722 [0.470–1.037]
+  %80'e dönen piksel oranı: %32.5 (tek görüntü), %27.3 (2018–2020 medyanı)
 
 Yüksek şiddet  (n = 1,266,338, 2025 eksik %0.0)
   RdNBR 1339.555 [1204.288–1438.093]
   RRI 0.802 [0.715–0.891]
   R80P 0.759 [0.551–0.977]
   YrYr 0.138 [0.118–0.158]
-  %80'e dönen piksel oranı: %22.7
+  RRI_medyan 0.763 [0.675–0.861]
+  R80P_medyan 0.689 [0.492–0.915]
+  %80'e dönen piksel oranı: %22.7 (tek görüntü), %18.1 (2018–2020 medyanı)
 
 Kaydedildi: /home/hakanefe/wildfire-recovery-cv/outputs/tables/recovery_metrics.csv ve /home/hakanefe/wildfire-recovery-cv/outputs/tables/recovery_metrics_pixels.csv

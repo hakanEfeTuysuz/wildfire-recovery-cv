@@ -15,6 +15,7 @@ digraph dfd1 {
   p5 [label="4.0\nHet\nhesabı"];
   p6 [label="4.5\nGüvenilirlik\nve ölçek"];
   p7 [label="3.5\nToparlanma\ngöstergeleri"];
+  p9 [label="2.5\nMedyan\nreferans"];
   p8 [label="5.0\nCBS\ndışa aktarımı"];
 
   node [shape=record, style=filled, fillcolor="#f3eefa", width=0, fixedsize=false];
@@ -25,6 +26,7 @@ digraph dfd1 {
   d5 [label="D5 | outputs/tables, figures"];
   d6 [label="D6 | het_pixels.npz"];
   d7 [label="D7 | manavgat_2021.gpkg"];
+  d8 [label="D8 | nbr_pre_median_2018_2020.tif"];
 
   pc -> p1 [label="2021 öncesi/sonrası\nB08, B12, SCL; WorldCover"];
   p1 -> d1 [label="dNBR rasteri"];
@@ -35,6 +37,10 @@ digraph dfd1 {
   pc -> p4 [label="2025 ve 2026\ngörüntüleri, DEM"];
   p4 -> d3 [label="piksel tablosu\n(~4 M piksel)"];
   d2 -> p7 [label="yıllık ve\nyoğun seri"];
+  pc -> p9 [label="2018–2020 yaz\ngörüntüleri (12)"];
+  d1 -> p9 [label="ızgara, şiddet sınıfı"];
+  p9 -> d8 [label="piksel medyanı"];
+  d8 -> p7;
   d3 -> p7 [label="piksel NBR\n(önce, sonra, 2025, 2026)"];
   p7 -> d5 [label="RRI, R80P, YrYr,\nRdNBR, T80"];
   p5 -> d6 [label="piksel Het"];

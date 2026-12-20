@@ -98,7 +98,8 @@ Beklenen değer, komşu pikseller arasındaki benzerlikten kaynaklanan bilgi sı
 9. **Kontrol grubu:** Aynı tarihlerde yanmamış (dNBR −0,1…0,1) orman/maki piksellerinin NBR'si ölçülür; kontrolün yangın öncesine göre değişimi yangından bağımsız yıllar arası farkları (kuraklık, fenoloji, görüntü tarihi) gösterir ve yıllık seriden çıkarılarak `kontrole_gore_nbr` elde edilir.
 10. **Toparlanma süresi:** Yoğun seriye doygunluk modeli `NBR(t) = A − (A − N₀)·e^(−t/τ)` uydurulur. Model üç açıdan sınanır (τ veya A sınırına dayandı mı; model "doydu" derken ilk yıldan sonraki gözlenen artış sürüyor mu); geçemezse modelin süresi raporlanmaz. Her durumda ilk yıldan sonraki (t ≥ 1,5 yıl) doğrusal artış hızı ve bu hızla yangın öncesine dönüş süresi verilir.
 11. **Literatür göstergeleri ve T80:** RdNBR (Miller ve Thode 2007), RRI, R80P ve YrYr (Kennedy vd. 2012; Frazier vd. 2018) hem sınıf ortalamalarından (ham ve kontrol düzeltmeli) hem piksel bazında hesaplanır. Yangın yılı y = 2021, y+4 = 2025, y+5 = 2026'dır. T80, NBR'nin yangın öncesi düzeyin %80'ine ilk ulaştığı süredir; gözlemde ulaşılmadıysa ilk yıldan sonraki doğrusal hızla kestirilir. Tanımlar `src/wildfire/metrics.py` içindedir.
-12. **CBS çıktısı:** Şiddet poligonları (1 ha'dan küçük lekeler ayıklanmış) ve 100 m hücrelerde Het ile toparlanma göstergeleri bir GeoPackage dosyasına yazılır.
+12. **CBS çıktısı:** Şiddet poligonları (yanmış alan içindeki 0,25 ha'dan küçük sınıf lekeleri komşu sınıfa katılmış) ve 100 m hücrelerde Het ile toparlanma göstergeleri bir GeoPackage dosyasına yazılır.
+13. **Alternatif yangın öncesi referans:** 2018–2020 yazlarının (15 Temmuz – 15 Eylül) her birinden iki karonun da bulunduğu en az bulutlu 4 tarih, toplam 12 görüntü seçilir. Piksel bazında medyan NBR hesaplanır (en az 3 geçerli gözlem şartıyla). Bu medyan, RRI, R80P ve T80'de tek görüntüye (20.07.2021) alternatif referans olarak kullanılır. dNBR ve şiddet sınıfları değişmez, çünkü dNBR yangına yakın tek bir öncesi/sonrası görüntü çiftiyle tanımlıdır.
 
 ## Proje Yapısı
 
@@ -121,6 +122,7 @@ wildfire-recovery-cv/
 │   ├── 2_timeseries/
 │   │   ├── build_timeseries.py      # Yıllık (Ağustos) NBR zaman serisi
 │   │   ├── build_dense_timeseries.py# Yoğun (tüm bulutsuz yaz görüntüleri) seri, kaldığı yerden devam eder
+│   │   ├── build_prefire_baseline.py# 2018–2020 yaz medyanı: alternatif yangın öncesi referans
 │   │   └── estimate_recovery_time.py# Doygunluk eğrisi ile toparlanma süresi
 │   ├── 3_drivers/
 │   │   ├── analyze_recovery_drivers.py # Toparlanma sürücüleri + model veri setinin (npz) üretimi
@@ -138,7 +140,7 @@ wildfire-recovery-cv/
 │       └── export_geopackage.py     # Şiddet poligonları ve 100 m Het/gösterge hücreleri → GeoPackage
 ├── tests/                           # pytest birim testleri (ağ gerektirmez)
 ├── docs/diagrams/                   # Mimari, veri akış ve UML şemaları (.dot kaynak, .png/.svg)
-├── data/interim/                    # Büyük ara veriler: dNBR GeoTIFF, recovery_dataset.npz, NBR önbellekleri (git'e eklenmez)
+├── data/interim/                    # Büyük ara veriler: dNBR ve medyan referans GeoTIFF'leri, npz'ler, NBR önbellekleri (git'e eklenmez)
 ├── outputs/
 │   ├── figures/                     # Haritalar ve grafikler (.png)
 │   ├── tables/                      # Sonuç tabloları (.csv)
@@ -176,6 +178,7 @@ python scripts/1_severity/classify_severity.py          # dnbr .tif dosyasını 
 # 2) Zaman serileri ve toparlanma süresi
 python scripts/2_timeseries/build_timeseries.py
 python scripts/2_timeseries/build_dense_timeseries.py   # uzun sürer; kesilirse kaldığı yerden devam eder
+python scripts/2_timeseries/build_prefire_baseline.py   # 12 görüntü (~22 dk); kesilirse kaldığı yerden devam eder
 python scripts/2_timeseries/estimate_recovery_time.py   # yoğun seriyi kullanır
 
 # 3) Toparlanma sürücüleri ve tahmin modeli
@@ -242,6 +245,7 @@ Testlerin eski hataları yakaladığı, hatalar koda geçici olarak geri konular
 | classify_severity | 8 s | 10 s | 3,2 GB | evet* |
 | build_timeseries | 22,7 dk*** | 1,7 dk | 3,2 GB | evet |
 | build_dense_timeseries (73 tarih) | ~2–3 sa (tarih başına 1,6–2,6 dk) | — | 2,5 GB | evet |
+| build_prefire_baseline (12 tarih) | 22 dk | 1,9 dk | 2,9 GB | evet |
 | estimate_recovery_time | 1 s | 4 s | 0,2 GB | hayır |
 | analyze_recovery_drivers (2026 + 2025) | 3,9 dk | 0,8 dk | 3,4 GB | evet |
 | model_recovery | 5,4 dk | 82 dk | 2,4 GB | hayır |
@@ -273,6 +277,7 @@ Testlerin eski hataları yakaladığı, hatalar koda geçici olarak geri konular
 | `figures/severity_classified.png` | classify_severity | Şiddet sınıfları haritası |
 | `tables/recovery_timeseries.csv`, `figures/recovery_timeseries.png` | build_timeseries | Sınıf bazında yıllık ortalama NBR, yanmamış kontrol grubu ve kontrole göre düzeltilmiş NBR |
 | `tables/recovery_timeseries_dense.csv` | build_dense_timeseries | Sınıf bazında tarih-tarih ortalama NBR |
+| `tables/prefire_baseline.csv` | build_prefire_baseline | Sınıf bazında 2018–2020 medyanı ile tek görüntü (20.07.2021) karşılaştırması |
 | `tables/recovery_time.csv`, `figures/recovery_curves.png` | estimate_recovery_time | Doygunluk modeli, model yeterlilik kontrolleri, geç dönem doğrusal trendi |
 | `figures/recovery_vs_baseline_vigor.png` | analyze_recovery_drivers | Yangın öncesi NBR – toparlanma ilişkisi |
 | `tables/recovery_metrics.csv`, `tables/recovery_metrics_pixels.csv` | recovery_metrics | RRI, R80P, YrYr (sınıf ortalaması: ham ve kontrol düzeltmeli), T80; piksel bazında RdNBR/RRI/R80P/YrYr dağılımı |
@@ -317,15 +322,25 @@ Sayılar Aralık 2026 tarihli yeniden çalıştırmaya aittir. Yoğun seride 78 
 
 | Şiddet | RRI ham / kontrol | R80P ham / kontrol | YrYr ham (NBR/yıl) | T80 (doğrusal kestirim) | %80'e dönen piksel |
 |---|---|---|---|---|---|
-| Düşük | 0,42 / 0,17 | 0,77 / 0,49 | +0,016 | ~6,7 yıl | %35 |
+| Düşük | 0,42 / 0,17 | 0,77 / 0,49 | +0,016 | ~6,7 yıl | %36 |
 | Orta-düşük | 0,62 / 0,47 | 0,72 / 0,47 | +0,044 | ~6,8 yıl | %29 |
 | Orta-yüksek | 0,77 / 0,67 | 0,79 / 0,55 | +0,084 | ~6,4 yıl | %33 |
 | Yüksek | 0,80 / 0,73 | 0,75 / 0,57 | +0,138 | ~7,0 yıl | %23 |
+
+Yangın öncesi referans olarak 2018–2020 yaz medyanı kullanıldığında (`tables/prefire_baseline.csv`):
+
+| Şiddet | Öncesi NBR: tek görüntü → medyan | RRI ham / kontrol | R80P ham / kontrol | T80 (doğrusal kestirim) | %80'e dönen piksel |
+|---|---|---|---|---|---|
+| Düşük | 0,288 → 0,309 | 0,37 / 0,17 | 0,72 / 0,52 | ~7,3 yıl | %33 |
+| Orta-düşük | 0,316 → 0,347 | 0,57 / 0,45 | 0,66 / 0,48 | ~7,4 yıl | %26 |
+| Orta-yüksek | 0,337 → 0,372 | 0,73 / 0,64 | 0,71 / 0,55 | ~7,1 yıl | %27 |
+| Yüksek | 0,440 → 0,479 | 0,76 / 0,71 | 0,69 / 0,57 | ~7,7 yıl | %18 |
 
 - Hiçbir sınıf beş yılda yangın öncesi düzeyin %80'ine ulaşmamıştır (R80P < 1). T80 gözlenemediği için ilk yıldan sonraki doğrusal hızla kestirilmiştir; ham seriye dayandığından bir alt sınırdır.
 - RRI ve YrYr şiddet arttıkça yükselir: yüksek şiddette kaybedilen NBR daha büyük olduğu için kaybın daha büyük kesri geri gelmiş görünür. Bu iki gösterge yanık şiddetine güçlü biçimde bağlıdır; Het'in giderdiği bağımlılık tam da budur.
 - Yanmamış kontrol grubunun yükselişi çıkarıldığında R80P 0,47–0,57'ye, düşük şiddette RRI 0,42'den 0,17'ye düşer.
 - Piksel bazında RdNBR medyanları (×1000 ölçeğinde) şiddet sınıflarıyla tutarlıdır: 369, 633, 950, 1340.
+- **Referans seçimi sonucu değiştiriyor.** 20.07.2021 görüntüsü bütün sınıflarda 2018–2020 medyanından 0,015–0,039 NBR düşüktür (yanmamış ormanda +0,015; 2021 yazının kuraklığı ve görüntü tarihiyle tutarlı). Medyan referansla ham R80P 0,66–0,72'ye iner, T80 ~7,1–7,7 yıla çıkar. Yani tek görüntü referansı toparlanmayı olduğundan biraz iyi gösterir. Kontrol düzeltmeli R80P ise iki referansta yakındır (0,47–0,57 ve 0,48–0,57), çünkü kontrol grubu da aynı referansla düzeltilir. Piksel bazında iki referans arasındaki korelasyon r = 0,895'tir.
 
 **CBS çıktısı** (`gis/manavgat_2021.gpkg`, depoda değil, `export_geopackage.py` ile ~8 sn'de üretilir). `siddet_poligonlari` katmanında 45.324 poligon vardır; yanmış alan içindeki 0,25 ha'dan küçük sınıf lekeleri komşu sınıfa katılmış, toplam 40.656 ha korunmuştur. `toparlanma_100m` katmanında 55.445 hücre vardır; hücrelerin %10,0'unda ortalama Het < −1 (benzerlerine göre geride), %11,4'ünde Het > +1'dir.
 
@@ -386,7 +401,6 @@ Sonraki inceleme (Kasım 2026, `PIPELINE_VERSION = 3`):
 - **Genellenebilirlik testi:** Yöntemin 2021'in diğer büyük yangınlarına (Marmaris, Bodrum, Köyceğiz) uygulanması.
 - **Kümeleme analizi:** Toparlanma hızına göre bölgelerin gruplandırılması.
 - Komut satırı parametreleri (tarih, bölge) ve yapılandırma dosyası.
-- 2018–2020 yaz medyanından yangın öncesi referans (şu an tek görüntü: 20.07.2021).
 - Lojistik toparlanma eğrisi ve interaktif harita paneli.
 
 ## Yöntemsel Not

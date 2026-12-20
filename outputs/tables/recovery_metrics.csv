@@ -1,5 +1,5 @@
-siddet_sinifi,yangin_oncesi_nbr,RRI_ham,RRI_kontrol,R80P_ham,R80P_kontrol,YrYr_ham,YrYr_kontrol,T80_gozlenen_yil,T80_dogrusal_yil,T80_model_yil,son_gozlem_yil
-Düşük şiddet,0.2879,0.4158,0.1703,0.7709,0.4919,0.01571,0.00717,,6.7,,5.08
-Orta-düşük şiddet,0.3164,0.6213,0.4709,0.7239,0.4699,0.04369,0.03515,,6.8,,5.08
-Orta-yüksek şiddet,0.3369,0.772,0.667,0.7899,0.5515,0.08396,0.07542,,6.4,,5.08
-Yüksek şiddet,0.4399,0.798,0.7303,0.7544,0.5717,0.13783,0.12929,,7.0,,5.08
+siddet_sinifi,son_gozlem_yil,yangin_oncesi_nbr,RRI_ham,RRI_kontrol,R80P_ham,R80P_kontrol,T80_gozlenen_yil,T80_dogrusal_yil,T80_model_yil,YrYr_ham,YrYr_kontrol,yangin_oncesi_nbr_medyan,RRI_ham_medyan,RRI_kontrol_medyan,R80P_ham_medyan,R80P_kontrol_medyan,T80_gozlenen_yil_medyan,T80_dogrusal_yil_medyan,T80_model_yil_medyan
+Düşük şiddet,5.08,0.2879,0.4158,0.1703,0.7709,0.4919,,6.7,,0.01571,0.00717,0.3093,0.3734,0.1656,0.7175,0.5203,,7.3,
+Orta-düşük şiddet,5.08,0.3164,0.6213,0.4709,0.7239,0.4699,,6.8,,0.04369,0.03515,0.3475,0.5707,0.452,0.659,0.4834,,7.4,
+Orta-yüksek şiddet,5.08,0.3369,0.772,0.667,0.7899,0.5515,,6.4,,0.08396,0.07542,0.3725,0.7246,0.6441,0.7145,0.5507,,7.1,
+Yüksek şiddet,5.08,0.4399,0.798,0.7303,0.7544,0.5717,,7.0,,0.13783,0.12929,0.4791,0.7634,0.7112,0.6926,0.5652,,7.7,

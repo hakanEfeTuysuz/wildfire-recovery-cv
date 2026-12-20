@@ -29,6 +29,7 @@ STEPS = [
     ("classify_severity", "1_severity/classify_severity.py", True),
     ("build_timeseries", "2_timeseries/build_timeseries.py", True),
     ("build_dense_timeseries", "2_timeseries/build_dense_timeseries.py", True),
+    ("build_prefire_baseline", "2_timeseries/build_prefire_baseline.py", True),
     ("estimate_recovery_time", "2_timeseries/estimate_recovery_time.py", False),
     ("analyze_recovery_drivers", "3_drivers/analyze_recovery_drivers.py", True),
     ("model_recovery", "3_drivers/model_recovery.py", False),
