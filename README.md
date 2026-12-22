@@ -28,6 +28,10 @@
 
 ## Ne soruyoruz?
 
+Büyük bir yangından sonra "orman geri geliyor mu?" sorusuna sahada cevap vermek zordur: alan çok geniştir ve değişim yıllar sürer. Uydu aynı yeri birkaç günde bir görüntülediği için bu süreci baştan sona izlemeye imkân verir.
+
+Ama yalnızca "ne kadar yeşerdi?" diye bakmak yanıltıcı olabilir. Ağır yanan bir alan çok şey kaybettiği için çok şey kazanmış görünür; yangından önce sık orman olan bir yer de seyrek makilikten farklı toparlanır. Bu yüzden alanları **kendi benzerleriyle** karşılaştırıyoruz. Cevap aradığımız sorular:
+
 1. Yangın ne kadar alanı, hangi şiddette etkiledi?
 2. Toparlanmayı belirleyen yangının şiddeti mi, yoksa yangın öncesi bitki örtüsü ve arazi mi?
 3. Bu koşullar hesaba katıldıktan sonra beklenenden iyi ya da kötü toparlanan alanlar var mı (Het)?
@@ -43,24 +47,58 @@ Hazır bir veri seti kullanılmıyor. Bütün veriler **Microsoft Planetary Comp
 | ESA WorldCover 2020 (10 m) | Yalnızca orman ve maki alanlarını seçmek |
 | Copernicus DEM (30 m) | Yükseklik, eğim ve yamaç yönü |
 
-Kullanılan üç temel ölçü:
+### Üç temel ölçü
 
-- **NBR**, bitki örtüsünün ne kadar sağlıklı olduğunu gösterir: `NBR = (NIR − SWIR2) / (NIR + SWIR2)`. Yeşil ormanda yüksek, yanık alanda düşüktür.
-- **dNBR**, yangın öncesi ile sonrası arasındaki NBR farkıdır ve yanık şiddetini gösterir. Alanlar USGS eşikleriyle düşük, orta-düşük, orta-yüksek ve yüksek şiddet sınıflarına ayrılır.
-- **Het**, bir alanın gerçek NBR'sinin, benzer koşullardaki (yangın öncesi bitki örtüsü, yükseklik, eğim, yamaç yönü, yanık şiddeti) alanlardan beklenen NBR'den ne kadar saptığıdır: `Het = (gözlenen − beklenen) / σ`. Het > 0 ise alan beklenenden iyi, Het < 0 ise geride.
+**NBR: bitki örtüsü ne durumda?** Sağlıklı bitki yakın kızılötesi ışığı (NIR) güçlü yansıtır, kısa dalga kızılötesini (SWIR2) ise az yansıtır. Yanmış alanda durum tersine döner. NBR bu farkı tek sayıya indirir; yeşil ormanda yüksek, yanık alanda düşüktür:
 
-Adımlar:
+```
+NBR = (NIR − SWIR2) / (NIR + SWIR2)
+```
 
-1. **Yanık şiddeti:** 20 Temmuz 2021 (önce) ve 14 Ağustos 2021 (sonra) görüntülerinden dNBR hesaplanır.
-2. **Zaman serisi:** 2022–2026 yazlarının görüntüleriyle her şiddet sınıfının NBR'si yıl yıl izlenir. Yanmamış orman, bölge genelindeki iklim etkisini ayırmak için kontrol grubu olarak kullanılır.
-3. **Toparlanma süresi ve göstergeler:** Literatürdeki RdNBR, RRI, R80P, YrYr ve T80 hesaplanır. Yangın öncesi düzey için iki referans karşılaştırılır: 20.07.2021 görüntüsü ve 2018–2020 yazlarının medyanı.
-4. **Toparlanmanın nedenleri:** 2026 NBR'si yangın öncesi bitki örtüsü, şiddet ve araziyle tahmin edilir (doğrusal regresyon ve Random Forest).
-5. **Het:** Beklenen NBR, komşu piksellerden bilgi sızmasını önleyen *mekânsal blok çapraz doğrulama* ile tahmin edilir. Het'in güvenilirliği birçok testle sınanır.
-6. **Çıktılar:** Tablolar, grafikler ve QGIS'te açılabilen bir GeoPackage dosyası üretilir.
+**dNBR: ne kadar şiddetli yandı?** Yangın öncesi NBR'den yangın sonrası NBR çıkarılır. Fark büyüdükçe yangın şiddeti artar. Sınıflar USGS eşikleriyle belirlenir:
+
+| dNBR | Sınıf | Manavgat'taki alan |
+|---|---|---|
+| −0,10 – 0,10 | Yanmamış (kontrol grubu) | – |
+| 0,10 – 0,27 | Düşük şiddet | 9.190 ha |
+| 0,27 – 0,44 | Orta-düşük şiddet | 9.748 ha |
+| 0,44 – 0,66 | Orta-yüksek şiddet | 9.051 ha |
+| > 0,66 | Yüksek şiddet | 12.666 ha |
+
+**Het: benzerlerine göre nasıl toparlanıyor?** Önce bir model, her alan için "bu koşullardaki bir yerin NBR'si bugün kaç olmalı?" sorusunu cevaplar. Koşullar yangın öncesi bitki örtüsü, yükseklik, eğim, yamaç yönü ve yanık şiddetidir. Sonra gerçek değerin bu beklentiden ne kadar saptığına bakılır:
+
+```
+Het = (gözlenen NBR − beklenen NBR) / σ        (σ: sapmaların tipik büyüklüğü)
+```
+
+- **Het > 0:** alan, benzerlerinden iyi toparlanıyor.
+- **Het ≈ 0:** beklendiği gibi toparlanıyor.
+- **Het < 0:** benzerlerinin gerisinde.
+
+*Örnek (sayılar temsilîdir):* Benzer koşullardaki alanlarda beklenen NBR 0,20 ve σ 0,08 olsun. NBR'si 0,10 olan bir alanın Het değeri (0,10 − 0,20) / 0,08 = −1,25 çıkar; yani alan belirgin biçimde geridedir ve sahada incelenmeye değer.
+
+### Adımlar
+
+1. **Yanık şiddeti.** 20 Temmuz 2021 (önce) ve 14 Ağustos 2021 (sonra) görüntülerinden dNBR hesaplanır. Bulut, gölge ve su pikselleri ile tarım ve yerleşim alanları çıkarılır.
+2. **Zaman serisi.** 2022–2026 yazlarının görüntüleriyle her şiddet sınıfının NBR'si izlenir. Yanmamış orman **kontrol grubu** olarak kullanılır: yağışlı bir yılda her yer yeşerir, bunu yangın sonrası toparlanma sanmamak için yanmamış ormandaki değişim yanık alanlardan çıkarılır.
+3. **Toparlanma süresi ve göstergeler.** Literatürdeki göstergeler hesaplanır (aşağıdaki tablo). Yangın öncesi düzey için iki referans karşılaştırılır: 20.07.2021 görüntüsü ve 2018–2020 yazlarının medyanı.
+4. **Toparlanmanın nedenleri.** 2026 NBR'si yangın öncesi bitki örtüsü, şiddet ve araziyle tahmin edilir (doğrusal regresyon ve Random Forest). Böylece hangi etkenin daha önemli olduğu görülür.
+5. **Het.** Beklenen NBR, *mekânsal blok çapraz doğrulama* ile tahmin edilir: harita bloklara bölünür, bir blok tahmin edilirken o blok ve komşuları eğitimde kullanılmaz. Böylece model cevabı yandaki pikselden kopyalayamaz. Het'in güvenilirliği ayrıca birçok testle sınanır.
+6. **Çıktılar.** Tablolar, grafikler ve QGIS'te açılabilen bir GeoPackage dosyası üretilir.
+
+| Gösterge | Neyi söyler? |
+|---|---|
+| RdNBR | Yanık şiddeti, yangın öncesi bitki örtüsüne göre ölçeklenmiş hâliyle |
+| RRI | Yangında kaybedilen NBR'nin ne kadarı geri geldi? |
+| R80P | Yangın öncesi düzeyin %80'ine ne kadar yaklaşıldı? (1 ve üstü: ulaşıldı) |
+| YrYr | İlk beş yılda NBR yılda ortalama ne kadar arttı? |
+| T80 | Yangın öncesi düzeyin %80'ine dönmek kaç yıl sürer? |
 
 ## Bulgular
 
-**Toparlanma seyri.** Her yıl Ağustos görüntülerinde şiddet sınıflarının ortalama NBR'si:
+### Toparlanma seyri
+
+Her yıl Ağustos görüntülerinde şiddet sınıflarının ortalama NBR'si:
 
 | | Yanmamış (kontrol) | Düşük | Orta-düşük | Orta-yüksek | Yüksek |
 |---|---|---|---|---|---|
@@ -76,7 +114,9 @@ Adımlar:
 - Yanmamış orman da bu sürede 0,292'den 0,356'ya çıktı. Bu artış yangınla ilgisiz; yıllar arası iklim ve görüntü tarihi farkından geliyor. Bu etki çıkarılınca yanık alanlar yangın öncesinin yalnızca %38–46'sında.
 - Bitki örtüsü her yıl yaklaşık +0,03–0,05 NBR artıyor. Bu hızla yangın öncesi düzeye dönüş en az 8–9 yıl sürer. Daha önce bulduğumuz "toparlanma yangın öncesinin altında duruyor" sonucu veriyle desteklenmiyor.
 
-**Toparlanma göstergeleri** (2026 itibarıyla, sınıf ortalamaları):
+### Toparlanma göstergeleri
+
+2026 itibarıyla sınıf ortalamaları; son sütun ise tek tek piksellerin payı:
 
 | Şiddet | R80P (≥ 1: %80'e dönüldü) | T80 (tahmini) | %80'e dönen alan |
 |---|---|---|---|
@@ -85,20 +125,29 @@ Adımlar:
 | Orta-yüksek | 0,71–0,79 | ~6,4–7,1 yıl | %27–33 |
 | Yüksek | 0,69–0,75 | ~7,0–7,7 yıl | %18–23 |
 
+Örneğin yüksek şiddetli alanlar ortalamada yangın öncesi düzeyin %80'ine henüz ulaşmadı; bugünkü hız sürerse bu, yangından yaklaşık 7–7,7 yıl sonra olacak. Yine de bu alanların beşte biri kadarı şimdiden o düzeye geldi. Süreler kontrol düzeltmesi yapılmamış seriye dayandığı için alt sınır sayılmalıdır.
+
 Aralıklardaki iki değer iki referanstan geliyor: 2018–2020 yaz medyanı ve 20.07.2021 görüntüsü. 2021 görüntüsü kurak bir yazdan, bu yüzden yangın öncesi düzeyi biraz düşük gösteriyor ve toparlanmayı olduğundan iyi gösteriyor.
 
-**Toparlanmanın nedenleri.** Mekânsal blok doğrulamayla koşullar toparlanmadaki farkların yaklaşık üçte birini açıklıyor (R² = 0,29 doğrusal, 0,30 Random Forest). En önemli değişkenler yangın öncesi bitki örtüsü (0,69) ve yükseklik (0,19). Pikselleri rastgele ayırınca R² 0,34 ve 0,41 çıkıyor, ama bu yanıltıcı: yan yana pikseller birbirine çok benzediği için model kendini olduğundan başarılı gösteriyor.
+### Toparlanmanın nedenleri
 
-**Het.**
+Mekânsal blok doğrulamayla koşullar toparlanmadaki farkların yaklaşık üçte birini açıklıyor (R² = 0,29 doğrusal, 0,30 Random Forest). En önemli değişkenler yangın öncesi bitki örtüsü (0,69) ve yükseklik (0,19). Pikselleri rastgele ayırınca R² 0,34 ve 0,41 çıkıyor, ama bu yanıltıcı: yan yana pikseller birbirine çok benzediği için model kendini olduğundan başarılı gösteriyor.
+
+Geriye kalan yaklaşık üçte ikiyi eldeki değişkenler açıklamıyor. Toprak, mikro iklim ve ağaçlandırma gibi etkenler burada rol oynuyor olabilir. Het tam da bu açıklanamayan kısmı haritalıyor.
+
+### Het
+
 - Ham toparlanma büyük ölçüde yanık şiddetine bağlı (r = 0,89). Het ise bütün koşullardan bağımsız (|r| ≤ 0,035).
 - Aynı yazın farklı günlerinde hesaplanan Het değerleri birbirine çok yakın (r = 0,91–0,93). Yani Het gürültü değil, gerçek bir farkı ölçüyor.
 - Alanların %10'u benzerlerine göre belirgin biçimde geride (Het < −1), %11'i belirgin biçimde iyi (Het > +1). Bunlar 100 m'lik hücreler üzerinden hesaplandı.
 
+### Görseller
+
 | | |
 |---|---|
-| ![dNBR](outputs/figures/dnbr_preview.png) | ![Şiddet](outputs/figures/severity_classified.png) |
-| ![Zaman serisi](outputs/figures/recovery_timeseries.png) | ![Toparlanma eğrileri](outputs/figures/recovery_curves.png) |
-| ![Sürücüler](outputs/figures/recovery_vs_baseline_vigor.png) | ![Het haritası](outputs/figures/het_map.png) |
+| ![dNBR](outputs/figures/dnbr_preview.png)<br>dNBR haritası: yangının etkisi | ![Şiddet](outputs/figures/severity_classified.png)<br>Yanık şiddeti sınıfları |
+| ![Zaman serisi](outputs/figures/recovery_timeseries.png)<br>Sınıfların yıllık NBR seyri | ![Toparlanma eğrileri](outputs/figures/recovery_curves.png)<br>Yoğun seriye uydurulan toparlanma eğrileri |
+| ![Sürücüler](outputs/figures/recovery_vs_baseline_vigor.png)<br>Yangın öncesi bitki örtüsü ile toparlanma ilişkisi | ![Het haritası](outputs/figures/het_map.png)<br>Het haritası: beklenenden iyi ve geride kalan alanlar |
 
 > **Önemli düzeltme:** Sentinel-2 görüntülerine 2022'den itibaren +1000 değer kayması (ofset) eklendi. İlk sürümümüz bunu düzeltmediği için 2022 sonrası NBR değerleri %30–45 düşük çıkıyordu. Bütün sonuçlar düzeltilmiş kodla yeniden üretildi; ayrıntısı [docs/AYRINTILAR.md](docs/AYRINTILAR.md) içinde.
 
@@ -119,9 +168,21 @@ Bütün analizi sırayla çalıştırmak için:
 ```bash
 python scripts/run_pipeline.py                              # bütün adımlar
 python scripts/run_pipeline.py --skip build_dense_timeseries  # en uzun adımı atlayarak
+python scripts/run_pipeline.py --from het_method            # belli bir adımdan başlayarak
+python scripts/run_pipeline.py --only recovery_metrics      # yalnızca bir adım
 ```
 
-Her adımın çıktısı `outputs/logs/` klasörüne, süre ve bellek ölçümleri `outputs/tables/performance.csv` dosyasına yazılır. Yoğun zaman serisi hariç bütün analiz yaklaşık 1–1,5 saat sürer; sürenin çoğu görüntü indirmeye gider.
+| Aşama | Klasör | Ne üretir? |
+|---|---|---|
+| 1. Şiddet | `scripts/1_severity/` | dNBR haritası, şiddet sınıfları ve yanan alan |
+| 2. Zaman serisi | `scripts/2_timeseries/` | Yıllık ve yoğun NBR serileri, 2018–2020 referansı, toparlanma süresi |
+| 3. Nedenler | `scripts/3_drivers/` | Tahmin modelleri, literatür göstergeleri |
+| 4. Het | `scripts/4_het/` | Het haritası ve güvenilirlik testleri |
+| 5. Dışa aktarım | `scripts/5_export/` | `outputs/gis/manavgat_2021.gpkg` |
+
+İlk çalıştırmada aşamalar sırayla gitmelidir, çünkü sonraki adımlar öncekilerin ürettiği dosyaları kullanır.
+
+Her adımın çıktısı `outputs/logs/` klasörüne, süre ve bellek ölçümleri `outputs/tables/performance.csv` dosyasına yazılır. Yoğun zaman serisi hariç bütün analiz yaklaşık 1–1,5 saat sürer; sürenin önemli kısmı görüntü indirmeye gider. Yoğun seri tek başına 2–3 saat ekler, ama kesilirse kaldığı yerden devam eder. 8 GB bellek yeterli olmalıdır.
 
 Testler ağ gerektirmez ve birkaç saniyede biter:
 

@@ -220,7 +220,7 @@ Testlerin eski hataları yakaladığı, hatalar koda geçici olarak geri konular
 - **Darboğaz ağ.** İndirme yapan adımlarda CPU süresi duvar saatinin %7–32'si kadardır; süre büyük ölçüde görüntü okumayı bekleyerek geçer. Yoğun seride bir tarihin işlenmesinin %98'i bant okumadır (`outputs/tables/performance_dense_date.csv`: okuma 96–151 s, hizalama 1,5 s, sınıf ortalamaları 1 s).
 - **Hesaplama adımları çok çekirdekli çalışır.** Model ve Het adımlarında CPU süresi duvar saatinin 5–14 katıdır (Random Forest ve gradient boosting paralel).
 - **En yüksek bellek** 5,6 GB'tır (compute_dnbr); diğer adımlar en fazla 3,2 GB kullanır; 8 GB RAM'li bir bilgisayar yeterli olmalıdır.
-- Yoğun seri dışında bütün pipeline yaklaşık 50 dakikada biter.
+- Yoğun seri dışında bütün pipeline yaklaşık 70 dakikada biter (tablodaki sürelerin toplamı).
 - **Tekrarlanabilirlik:** Pipeline (yoğun seri hariç) Aralık 2026'da baştan yeniden çalıştırıldığında bütün tablo ve şekiller bir önceki çalıştırmayla bayt bayt aynı çıkmıştır. Veri setine 2025 NBR'si eklendikten sonra yeniden çalıştırılan model ve Het çıktıları da değişmemiştir.
 
 `build_dense_timeseries.py` kaldığı yerden devam eder; geçici ağ hatası alan tarihler yeniden çalıştırıldığında tamamlanır. Okuma hatalarında artan beklemeyle (5, 15, 45, 135, 300 s) 6 kez yeniden denenir.
