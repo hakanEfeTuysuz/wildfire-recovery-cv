@@ -57,7 +57,7 @@ Beklenen değer, komşu pikseller arasındaki benzerlikten kaynaklanan bilgi sı
 
 1. **dNBR ve şiddet:** 20.07.2021 (öncesi) ve 14.08.2021 (sonrası) görüntülerinden dNBR hesaplanır, USGS eşikleriyle sınıflandırılır.
 2. **Maskeleme:** SCL sınıflarıyla bulut, gölge, su, kar ve nodata; WorldCover ile orman/maki dışı alanlar (tarım, yerleşim vb.) dışlanır.
-3. **Doğrulama:** Yanık orman alanı resmi istatistikle (Tarım ve Orman Bakanlığı) karşılaştırılır.
+3. **Doğrulama:** Yanık orman alanı, Gebze Teknik Üniversitesi'nin aynı yangın için bildirdiği alanla karşılaştırılır.
 4. **Zaman serisi:** Her yıl için en az bulutlu Ağustos görüntüsü (yıllık seri) ve 15 Temmuz – 15 Eylül penceresindeki tüm bulutsuz görüntüler (yoğun seri) şiddet sınıfı bazında özetlenir.
 5. **Toparlanma sürücüleri:** Yangın öncesi NBR, dNBR ve arazi özelliklerinin toparlanmayla ilişkisi sınıf içi korelasyonlarla incelenir.
 6. **Tahmin modeli:** Doğrusal regresyon ve Random Forest; naif rastgele piksel ayrımı ile tamponlu mekansal blok ayrımı karşılaştırılır.
@@ -91,7 +91,8 @@ wildfire-recovery-cv/
 │   │   ├── build_timeseries.py      # Yıllık (Ağustos) NBR zaman serisi
 │   │   ├── build_dense_timeseries.py# Yoğun (tüm bulutsuz yaz görüntüleri) seri, kaldığı yerden devam eder
 │   │   ├── build_prefire_baseline.py# 2018–2020 yaz medyanı: alternatif yangın öncesi referans
-│   │   └── estimate_recovery_time.py# Doygunluk eğrisi ile toparlanma süresi
+│   │   ├── estimate_recovery_time.py# Doygunluk eğrisi ile toparlanma süresi
+│   │   └── compare_curves.py        # (ek) Doygunluk ve lojistik eğri: AICc / BIC
 │   ├── 3_drivers/
 │   │   ├── analyze_recovery_drivers.py # Toparlanma sürücüleri + model veri setinin (npz) üretimi
 │   │   ├── model_recovery.py        # LR / RF, naif vs. mekansal blok doğrulama
@@ -103,7 +104,10 @@ wildfire-recovery-cv/
 │   │   ├── het_skill.py             # Model türü × blok boyutu beceri eğrisi, iç içe σ
 │   │   ├── het_reliability.py       # Aynı yazın farklı tarihleri arasında güvenilirlik
 │   │   ├── het_scales.py            # Het'in ölçek bileşenleri ve tekrarlanabilirliği
-│   │   └── het_illumination.py      # Güneş geometrisi / gölgeleme etkisinin kontrolü
+│   │   ├── het_illumination.py      # Güneş geometrisi / gölgeleme etkisinin kontrolü
+│   │   ├── het_h1_test.py           # (ek) Yalnızca şiddet ile yangın öncesi + arazi karşılaştırması
+│   │   ├── het_model_year.py        # (ek) Doğrusal modelle Het, 2025–2026 karşılaştırması
+│   │   └── het_unburned.py          # (ek) Yanmış ve yanmamış alanda sapma
 │   └── 5_export/
 │       └── export_geopackage.py     # Şiddet poligonları ve 100 m Het/gösterge hücreleri → GeoPackage
 ├── tests/                           # pytest birim testleri (ağ gerektirmez)
@@ -160,6 +164,8 @@ python scripts/run_pipeline.py                            # tüm adımlar
 python scripts/run_pipeline.py --from het_method          # bir adımdan başlayarak
 python scripts/run_pipeline.py --skip build_dense_timeseries
 ```
+
+Yukarıda "(ek)" ile işaretlenen dört betik `run_pipeline.py` içinde değildir; ana adımlar bittikten sonra ayrı çalıştırılır (`het_unburned.py` ilk seferde görüntü indirir).
 
 Her adımın konsol çıktısı `outputs/logs/<adım>.txt` dosyasına; süre, CPU süresi ve en yüksek bellek kullanımı `outputs/tables/performance.csv` dosyasına yazılır. Bir adım hata verirse çalıştırma durur.
 
@@ -243,6 +249,10 @@ Testlerin eski hataları yakaladığı, hatalar koda geçici olarak geri konular
 | `tables/het_reliability.csv` | het_reliability | Tarihler arası güvenilirlik |
 | `tables/het_scales.csv`, `logs/het_scales.txt` | het_scales | Ölçek bileşenleri |
 | `tables/het_illumination_*.csv`, `logs/het_illumination.txt` | het_illumination | Aydınlanma değişkenlerinin katkısı |
+| `tables/curve_comparison.csv` | compare_curves | Doygunluk ve lojistik eğrinin AICc, BIC ve RMSE değerleri |
+| `tables/het_h1_test.csv`, `tables/het_h1_difference.csv` | het_h1_test | Koşul gruplarının R² değerleri ve farkın blok bootstrap aralığı |
+| `tables/het_model_year.csv` | het_model_year | Modeller ve yıllar arasında Het karşılaştırması |
+| `tables/het_unburned.csv` | het_unburned | Yanmış ve yanmamış alanda beklenen NBR'den sapma |
 | `gis/manavgat_2021.gpkg` | export_geopackage | `siddet_poligonlari` ve `toparlanma_100m` katmanları (EPSG:32636) |
 
 Tüm yollar `outputs/` altındadır. `data/interim/` içindeki dNBR GeoTIFF, `recovery_dataset.npz` ve `nbr_cache_*.npy` dosyaları büyük oldukları için depoya eklenmez (`.gitignore`).
@@ -251,7 +261,7 @@ Tüm yollar `outputs/` altındadır. `data/interim/` içindeki dNBR GeoTIFF, `re
 
 Sayılar Aralık 2026 tarihli yeniden çalıştırmaya aittir. Yoğun seride 78 aday tarihten 73'ü kullanılmış; 5 tarih (2022-08-04, 2022-08-09, 2024-08-23, 2024-09-07, 2025-08-03) sınıf kapsaması %50'nin altında kaldığı için çıkarılmıştır.
 
-**Yanık alanı.** Tahmini yanık orman alanı ≈ **40.656 ha** olup resmi olarak bildirilen rakamın (56.663 ha) yaklaşık **%72**'sine karşılık gelir. Fark büyük ölçüde maskelemeden kaynaklanır: yalnızca orman/maki pikselleri sayılır, bulutlu/gölgeli pikseller ve tarım alanları dışlanır. Bu sonuç yalnızca 2021 görüntülerine dayandığı için düzeltmeden etkilenmemiştir.
+**Yanık alanı.** Tahmini yanık orman alanı ≈ **40.656 ha** olup Gebze Teknik Üniversitesi'nin bildirdiği alanın (56.663 ha) yaklaşık **%72**'sine karşılık gelir. Farkın maskelemeden kaynaklandığı düşünülmektedir, ancak bu ölçülmemiştir ve kaynak, rakamın yalnızca ormanı mı bütün araziyi mi kapsadığını belirtmez: yalnızca orman/maki pikselleri sayılır, bulutlu/gölgeli pikseller ve tarım alanları dışlanır. Bu sonuç yalnızca 2021 görüntülerine dayandığı için düzeltmeden etkilenmemiştir.
 
 **Toparlanma seyri.** Yıllık Ağustos görüntülerinde sınıf ortalaması NBR:
 
@@ -310,6 +320,13 @@ Yangın öncesi referans olarak 2018–2020 yaz medyanı kullanıldığında (`t
 - Artık varyansın %47'si 50 m – 1 km ölçeğindedir ve bu bileşen tarihler arasında en tekrarlanabilir olanlardandır (r = 0,94).
 - Koşullu ölçek kullanan Het-σ, yayılımı koşul grupları arasında eşitler (σ max/min = 1,02–1,13; Het-z için 1,14–1,51).
 - Beklenen değer modelinin mekansal CV R²'si 0,31'dir. Ham %10–%90 aralığı %71 kapsar (hedef %80); konformal düzeltmeyle rastgele bloklarda %79'a, batıdan doğuya aktarımda %75'e çıkar.
+
+**Ek analizler** (konsol çıktıları `outputs/logs/` içinde):
+- **Şiddet mi, yangın öncesi durum mu?** 2026 NBR düzeyinde yangın öncesi NBR ve arazi, yalnızca şiddetten daha başarılıdır (1 km bloklarda doğrusal model: R² 0,32 ve 0,08; farkın %95 aralığı 0,23–0,27). 3 km bloklarda sığ ağaç modelinde ise aralık sıfırı içerir (−0,04–0,14). NBR artışında sonuç tersine döner (0,14 ve 0,79); bunun bir bölümü, dNBR ile artışın aynı yangın sonrası NBR'yi içermesinden gelir.
+- **Ardışık yıllar:** 28.08.2025 ve 20.08.2026 Het haritaları arasında r = 0,88 (piksel) ve 0,91 (100 m). 2025'te Het < −1 olan 100 m hücrelerin %73'ü 2026'da da öyledir (rastgele beklenen %10). NBR düzeyinin kendisi de iki yıl arasında benzerdir (r = 0,92) ve iki hesap aynı yangın öncesi görüntüyü kullanır.
+- **Doğrusal model:** Ağaç modeliyle hesaplanan Het ile r = 0,91 (piksel) ve 0,92 (100 m); geride görünen hücrelerin yaklaşık dörtte biri değişir. 1 km bloklarda R² 0,33 (ağaç: 0,30).
+- **Yanmamış alan:** Aynı dört koşulla (dNBR hariç) sapmanın standart sapması yanmış alanda 1,24 kat (ağaç, %95 aralık 1,21–1,29) ve 1,18 kat (doğrusal, 1,14–1,21) daha büyüktür. İki alanın bitki örtüsü farklı olabileceği için farkın tamamı yangına bağlanamaz.
+- **Lojistik eğri:** Düşük şiddette doygunluk eğrisinden iyi uyar (ΔAICc = 48), ama tavanı (0,20) yangın öncesi düzeyin (0,29) altındadır. Orta-düşük şiddette fark yoktur, diğer iki sınıfta doygunluk eğrisi daha iyidir. Hiçbir eğri güvenilir bir süre vermez. Kalıntılar bağımsız olmadığından (r = 0,30–0,62) bu farklar olduğundan büyük görünebilir.
 
 | | |
 |---|---|

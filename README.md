@@ -20,11 +20,12 @@
 
 ## Kısaca sonuçlar
 
-- Yanan orman ve maki alanı yaklaşık **40.656 ha**. Bu, resmî rakamın (56.663 ha) %72'si; tarım ve yerleşim alanlarını saymadığımız için daha düşük.
+- Yanan orman ve maki alanı yaklaşık **40.656 ha**. Bu, Gebze Teknik Üniversitesi'nin aynı yangın için bildirdiği 56.663 hektarın %72'si. Fark, tarım ve yerleşim alanlarını saymamamızdan kaynaklanıyor olabilir.
 - Beş yıl sonra (2026) hiçbir yanık sınıfı yangın öncesi düzeye dönmedi. Bölge genelindeki iklim etkisi çıkarıldığında bitki örtüsü yangın öncesinin yalnızca **%38–46**'sında.
 - Yangın öncesi düzeyin %80'ine dönüş (T80) bugünkü hızla yaklaşık **6,4–7,7 yıl** sürüyor.
-- Toparlanmayı en çok belirleyen şey, yangından önce orada ne kadar yoğun bitki örtüsü olduğu.
-- **Het** yangın şiddeti ve araziden bağımsız (|r| ≤ 0,035) ve tekrarlanabilir (aynı yazın farklı günlerinde r = 0,91–0,93). Yani gerçekten "beklenenden farklı" toparlanan alanları gösteriyor.
+- Bir alanın **bugün ne kadar yeşil olduğunu** en çok yangından önceki bitki örtüsü, **yangından beri ne kadar yeşerdiğini** ise yanık şiddeti açıklıyor.
+- **Het** yangın şiddeti ve araziden neredeyse bağımsız (|r| ≤ 0,035) ve tutarlı: aynı yazın farklı günlerinde r = 0,91–0,93, 2025 ile 2026 arasında r = 0,88–0,91.
+- Bu sonuçlar tek bir yangına ait ve sahada doğrulanmadı. Het "buraya bakmaya değer" der, nedenini söylemez.
 
 ## Ne soruyoruz?
 
@@ -111,8 +112,9 @@ Her yıl Ağustos görüntülerinde şiddet sınıflarının ortalama NBR'si:
 | 2026 | 0,356 | 0,178 | 0,183 | 0,213 | 0,265 |
 
 - 2026'da yanık sınıfları yangın öncesi düzeyin %58–63'ünde.
-- Yanmamış orman da bu sürede 0,292'den 0,356'ya çıktı. Bu artış yangınla ilgisiz; yıllar arası iklim ve görüntü tarihi farkından geliyor. Bu etki çıkarılınca yanık alanlar yangın öncesinin yalnızca %38–46'sında.
-- Bitki örtüsü her yıl yaklaşık +0,03–0,05 NBR artıyor. Bu hızla yangın öncesi düzeye dönüş en az 8–9 yıl sürer. Daha önce bulduğumuz "toparlanma yangın öncesinin altında duruyor" sonucu veriyle desteklenmiyor.
+- Yanmamış orman da bu sürede 0,292'den 0,356'ya çıktı. Bu artış yangınla ilgisiz; yıllar arası iklim ve görüntü tarihi farkından gelebilir. Bu etki çıkarılınca yanık alanlar yangın öncesinin yalnızca %38–46'sında.
+- Bitki örtüsü her yıl yaklaşık +0,03–0,05 NBR artıyor. Bu hızla yangın öncesi düzeye dönüş en az 8–9 yıl sürer.
+- Seriye iki farklı eğri uydurduk (doygunluk ve S biçimli lojistik eğri). İkisi de güvenilir bir toparlanma süresi vermedi; beş yıllık veri bunun için henüz kısa.
 
 ### Toparlanma göstergeleri
 
@@ -127,18 +129,30 @@ Her yıl Ağustos görüntülerinde şiddet sınıflarının ortalama NBR'si:
 
 Örneğin yüksek şiddetli alanlar ortalamada yangın öncesi düzeyin %80'ine henüz ulaşmadı; bugünkü hız sürerse bu, yangından yaklaşık 7–7,7 yıl sonra olacak. Yine de bu alanların beşte biri kadarı şimdiden o düzeye geldi. Süreler kontrol düzeltmesi yapılmamış seriye dayandığı için alt sınır sayılmalıdır.
 
-Aralıklardaki iki değer iki referanstan geliyor: 2018–2020 yaz medyanı ve 20.07.2021 görüntüsü. 2021 görüntüsü kurak bir yazdan, bu yüzden yangın öncesi düzeyi biraz düşük gösteriyor ve toparlanmayı olduğundan iyi gösteriyor.
+Aralıklardaki iki değer iki referanstan geliyor: 2018–2020 yaz medyanı ve 20.07.2021 görüntüsü. 2021 görüntüsündeki NBR üç yıllık medyandan biraz düşük, bu yüzden toparlanmayı daha ileride gösteriyor.
 
 ### Toparlanmanın nedenleri
 
-Mekânsal blok doğrulamayla koşullar toparlanmadaki farkların yaklaşık üçte birini açıklıyor (R² = 0,29 doğrusal, 0,30 Random Forest). En önemli değişkenler yangın öncesi bitki örtüsü (0,69) ve yükseklik (0,19). Pikselleri rastgele ayırınca R² 0,34 ve 0,41 çıkıyor, ama bu yanıltıcı: yan yana pikseller birbirine çok benzediği için model kendini olduğundan başarılı gösteriyor.
+Mekânsal blok doğrulamayla koşullar, bugünkü (2026) NBR düzeyindeki farkların yaklaşık üçte birini açıklıyor (R² = 0,29 doğrusal, 0,30 Random Forest). En önemli değişkenler yangın öncesi bitki örtüsü (0,69) ve yükseklik (0,19). Pikselleri rastgele ayırınca R² 0,34 ve 0,41 çıkıyor, ama bu yanıltıcı: yan yana pikseller birbirine çok benzediği için model kendini olduğundan başarılı gösteriyor.
 
-Geriye kalan yaklaşık üçte ikiyi eldeki değişkenler açıklamıyor. Toprak, mikro iklim ve ağaçlandırma gibi etkenler burada rol oynuyor olabilir. Het tam da bu açıklanamayan kısmı haritalıyor.
+"Şiddet mi, yangın öncesi durum mu?" sorusunun cevabı neyi ölçtüğümüze bağlı (R², 1 km bloklar, doğrusal model):
+
+| Tahmin edilen | Yalnızca şiddet | Yangın öncesi bitki örtüsü + arazi |
+|---|---|---|
+| 2026 NBR düzeyi | 0,08 | **0,32** |
+| 2021'den bu yana NBR artışı | **0,79** | 0,14 |
+
+İkinci satırdaki yüksek değerin bir bölümü hesaptan geliyor: hem şiddet hem artış, yangın sonrası NBR'yi içeriyor.
+
+Bugünkü düzeyde geriye kalan yaklaşık üçte ikiyi eldeki değişkenler açıklamıyor. Toprak, mikro iklim ve ağaçlandırma gibi etkenler burada rol oynuyor olabilir. Het tam da bu açıklanamayan kısmı haritalıyor.
 
 ### Het
 
-- Ham toparlanma büyük ölçüde yanık şiddetine bağlı (r = 0,89). Het ise bütün koşullardan bağımsız (|r| ≤ 0,035).
-- Aynı yazın farklı günlerinde hesaplanan Het değerleri birbirine çok yakın (r = 0,91–0,93). Yani Het gürültü değil, gerçek bir farkı ölçüyor.
+- Ham toparlanma büyük ölçüde yanık şiddetine bağlı (r = 0,89). Het ise koşullardan neredeyse bağımsız (|r| ≤ 0,035). Bu beklenen bir sonuç, çünkü Het koşulların etkisi çıkarılarak hesaplanıyor.
+- Aynı yazın farklı günlerinde hesaplanan Het değerleri birbirine çok yakın (r = 0,91–0,93). Yani ölçüm gürültüsünden ibaret değil.
+- **Ardışık yıllar:** 2025 ve 2026 haritaları birbirine benziyor (r = 0,88–0,91). 2025'te geride kalan 100 m'lik hücrelerin %73'ü 2026'da da geride; rastgele olsaydı bu oran %10 olurdu.
+- **Yanmamış alan:** Beklenen değerden sapma, yanmış alanda yanmamış alana göre %18–24 daha geniş.
+- **Model seçimi:** Het'i ağaç modeli yerine doğrusal modelle hesaplayınca harita çok benzer çıkıyor (r = 0,91–0,92). Doğrusal model uzak bölgelere daha iyi taşındığı için sonraki yangınlarda onu kullanmayı planlıyoruz. 5 km'lik bloklarda ise hiçbir model iyi tahmin yapamıyor (R² < 0).
 - Alanların %10'u benzerlerine göre belirgin biçimde geride (Het < −1), %11'i belirgin biçimde iyi (Het > +1). Bunlar 100 m'lik hücreler üzerinden hesaplandı.
 
 ### Görseller
@@ -163,7 +177,7 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Bütün analizi sırayla çalıştırmak için:
+Ana analizi sırayla çalıştırmak için:
 
 ```bash
 python scripts/run_pipeline.py                              # bütün adımlar
@@ -182,7 +196,16 @@ python scripts/run_pipeline.py --only recovery_metrics      # yalnızca bir adı
 
 İlk çalıştırmada aşamalar sırayla gitmelidir, çünkü sonraki adımlar öncekilerin ürettiği dosyaları kullanır.
 
-Her adımın çıktısı `outputs/logs/` klasörüne, süre ve bellek ölçümleri `outputs/tables/performance.csv` dosyasına yazılır. Yoğun zaman serisi hariç bütün analiz yaklaşık 1–1,5 saat sürer; sürenin önemli kısmı görüntü indirmeye gider. Yoğun seri tek başına 2–3 saat ekler, ama kesilirse kaldığı yerden devam eder. 8 GB bellek yeterli olmalıdır.
+Dört ek analiz `run_pipeline.py` içinde yer almaz; ana analiz bittikten sonra ayrı ayrı çalıştırılır:
+
+```bash
+python scripts/2_timeseries/compare_curves.py   # doygunluk ve lojistik eğrinin karşılaştırılması
+python scripts/4_het/het_h1_test.py             # şiddet mi, yangın öncesi durum mu?
+python scripts/4_het/het_model_year.py          # doğrusal model ve 2025–2026 karşılaştırması
+python scripts/4_het/het_unburned.py            # yanmamış alanla karşılaştırma (görüntü indirir)
+```
+
+Ana analizin her adımının çıktısı `outputs/logs/` klasörüne, süre ve bellek ölçümleri `outputs/tables/performance.csv` dosyasına yazılır. Yoğun zaman serisi hariç ana analiz yaklaşık 1–1,5 saat sürer; sürenin önemli kısmı görüntü indirmeye gider. Yoğun seri tek başına 2–3 saat ekler, ama kesilirse kaldığı yerden devam eder. 8 GB bellek yeterli olmalıdır.
 
 Testler ağ gerektirmez ve birkaç saniyede biter:
 
@@ -199,7 +222,7 @@ wildfire-recovery-cv/
 ├── scripts/           # Analiz adımları (1 şiddet → 2 zaman serisi → 3 nedenler → 4 Het → 5 dışa aktarım)
 ├── tests/             # Birim testleri
 ├── docs/              # Ayrıntılar ve şemalar (mimari, veri akışı, UML)
-├── outputs/           # Sonuçlar: figures/ (grafikler), tables/ (CSV), logs/ (kayıtlar), gis/ (GeoPackage)
+├── outputs/           # Sonuçlar: figures/ (grafikler), tables/ (CSV), logs/ (kayıtlar), gis/ (GeoPackage; depoda değil, kodla üretilir)
 └── data/interim/      # Büyük ara dosyalar (depoda değil, kodla yeniden üretilir)
 ```
 
@@ -215,11 +238,12 @@ Her betiğin ne yaptığı ve hangi dosyayı ürettiği [docs/AYRINTILAR.md](doc
 
 **Sıradaki işler**
 - Yöntemi 2021'in diğer büyük yangınlarına (Marmaris, Bodrum, Köyceğiz) uygulamak.
-- Lojistik toparlanma eğrisi ve etkileşimli harita paneli.
+- Sonuçları tarayıcıda gösteren etkileşimli harita (qgis2web ile hazırlanıyor).
 - Tarih ve bölgeyi komut satırından seçebilmek.
 
 ## Kaynaklar
 
+- Gebze Teknik Üniversitesi, Harita Mühendisliği Bölümü (12 Ağustos 2021). Akdeniz ve Ege'deki orman yangınlarının etkilediği alanlar (kurum açıklaması, aktaran: [bianet](https://bianet.org/haber/yanan-alanlarin-buyuklugu-istanbul-un-yuzde-15-ine-esit-248654)).
 - Key, C. H., & Benson, N. C. (2006). *Landscape Assessment (LA): Sampling and Analysis Methods.* USDA Forest Service, RMRS-GTR-164-CD.
 - Miller, J. D., & Thode, A. E. (2007). Quantifying burn severity in a heterogeneous landscape with a relative version of the delta Normalized Burn Ratio (dNBR). *Remote Sensing of Environment*, 109(1), 66–80.
 - Kennedy, R. E. et al. (2012). Spatial and temporal patterns of forest disturbance and regrowth within the area of the Northwest Forest Plan. *Remote Sensing of Environment*, 122, 117–133.
