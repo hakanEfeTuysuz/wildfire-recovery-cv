@@ -6,6 +6,7 @@
 
 > Teknik ayrıntılar (yöntem adımları, bütün komutlar, testler, performans ölçümleri, bulguların tam hâli, düzeltilen hatalar) **[docs/AYRINTILAR.md](docs/AYRINTILAR.md)** dosyasındadır.
 > 🗺️ **Canlı etkileşimli harita:** [hakanefetuysuz.github.io/wildfire-recovery-cv](https://hakanefetuysuz.github.io/wildfire-recovery-cv/)
+> Etkileşimli haritaya dair kılavuz, teknik detaylar, yapılacak iyileştirmeler ve geliştiriciler için önbilgilendirmeler **[docs/WEB_HARITASI.md](docs/WEB_HARITASI.md)** dosyasındadır.
 
 ## İçindekiler
 
