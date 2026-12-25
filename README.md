@@ -1,9 +1,11 @@
 # 🔥🌲 Uydu Görüntüleriyle Orman Yangını Sonrası Toparlanma Takibi
+
 ### Satellite-Based Post-Wildfire Vegetation Recovery Tracking — Manavgat 2021
 
 2021 Manavgat yangınında yanan ormanların sonraki beş yılda nasıl toparlandığını Sentinel-2 uydu görüntüleriyle inceleyen bir Python projesi. Projenin yeni önerisi **Het (Koşullu Toparlanma Sapması)** göstergesi: Het, her alanı kendisine benzeyen alanlarla karşılaştırır ve "bu alan benzerlerine göre beklenenden iyi mi, kötü mü toparlanıyor?" sorusuna cevap verir.
 
 > Teknik ayrıntılar (yöntem adımları, bütün komutlar, testler, performans ölçümleri, bulguların tam hâli, düzeltilen hatalar) **[docs/AYRINTILAR.md](docs/AYRINTILAR.md)** dosyasındadır.
+> 🗺️ **Canlı etkileşimli harita:** [hakanefetuysuz.github.io/wildfire-recovery-cv](https://hakanefetuysuz.github.io/wildfire-recovery-cv/)
 
 ## İçindekiler
 
@@ -11,6 +13,7 @@
 - [Ne soruyoruz?](#ne-soruyoruz)
 - [Nasıl çalışıyor?](#nasıl-çalışıyor)
 - [Bulgular](#bulgular)
+- [Etkileşimli web haritası](#etkileşimli-web-haritası)
 - [Kurulum ve kullanım](#kurulum-ve-kullanım)
 - [Proje yapısı](#proje-yapısı)
 - [Sınırlılıklar ve sıradaki işler](#sınırlılıklar-ve-sıradaki-işler)
@@ -42,11 +45,11 @@ Ama yalnızca "ne kadar yeşerdi?" diye bakmak yanıltıcı olabilir. Ağır yan
 
 Hazır bir veri seti kullanılmıyor. Bütün veriler **Microsoft Planetary Computer** üzerinden kodla çekiliyor:
 
-| Veri | Ne için |
-|---|---|
+| Veri                                     | Ne için                                                  |
+| ---------------------------------------- | --------------------------------------------------------- |
 | Sentinel-2 L2A görüntüleri (10–20 m) | Bitki örtüsü ölçümü (NBR), bulut ve gölge maskesi |
-| ESA WorldCover 2020 (10 m) | Yalnızca orman ve maki alanlarını seçmek |
-| Copernicus DEM (30 m) | Yükseklik, eğim ve yamaç yönü |
+| ESA WorldCover 2020 (10 m)               | Yalnızca orman ve maki alanlarını seçmek              |
+| Copernicus DEM (30 m)                    | Yükseklik, eğim ve yamaç yönü                        |
 
 ### Üç temel ölçü
 
@@ -58,13 +61,13 @@ NBR = (NIR − SWIR2) / (NIR + SWIR2)
 
 **dNBR: ne kadar şiddetli yandı?** Yangın öncesi NBR'den yangın sonrası NBR çıkarılır. Fark büyüdükçe yangın şiddeti artar. Sınıflar USGS eşikleriyle belirlenir:
 
-| dNBR | Sınıf | Manavgat'taki alan |
-|---|---|---|
-| −0,10 – 0,10 | Yanmamış (kontrol grubu) | – |
-| 0,10 – 0,27 | Düşük şiddet | 9.190 ha |
-| 0,27 – 0,44 | Orta-düşük şiddet | 9.748 ha |
-| 0,44 – 0,66 | Orta-yüksek şiddet | 9.051 ha |
-| > 0,66 | Yüksek şiddet | 12.666 ha |
+| dNBR           | Sınıf                    | Manavgat'taki alan |
+| -------------- | -------------------------- | ------------------ |
+| −0,10 – 0,10 | Yanmamış (kontrol grubu) | –                 |
+| 0,10 – 0,27   | Düşük şiddet           | 9.190 ha           |
+| 0,27 – 0,44   | Orta-düşük şiddet      | 9.748 ha           |
+| 0,44 – 0,66   | Orta-yüksek şiddet       | 9.051 ha           |
+| > 0,66         | Yüksek şiddet            | 12.666 ha          |
 
 **Het: benzerlerine göre nasıl toparlanıyor?** Önce bir model, her alan için "bu koşullardaki bir yerin NBR'si bugün kaç olmalı?" sorusunu cevaplar. Koşullar yangın öncesi bitki örtüsü, yükseklik, eğim, yamaç yönü ve yanık şiddetidir. Sonra gerçek değerin bu beklentiden ne kadar saptığına bakılır:
 
@@ -87,13 +90,13 @@ Het = (gözlenen NBR − beklenen NBR) / σ        (σ: sapmaların tipik büyü
 5. **Het.** Beklenen NBR, *mekânsal blok çapraz doğrulama* ile tahmin edilir: harita bloklara bölünür, bir blok tahmin edilirken o blok ve komşuları eğitimde kullanılmaz. Böylece model cevabı yandaki pikselden kopyalayamaz. Het'in güvenilirliği ayrıca birçok testle sınanır.
 6. **Çıktılar.** Tablolar, grafikler ve QGIS'te açılabilen bir GeoPackage dosyası üretilir.
 
-| Gösterge | Neyi söyler? |
-|---|---|
-| RdNBR | Yanık şiddeti, yangın öncesi bitki örtüsüne göre ölçeklenmiş hâliyle |
-| RRI | Yangında kaybedilen NBR'nin ne kadarı geri geldi? |
-| R80P | Yangın öncesi düzeyin %80'ine ne kadar yaklaşıldı? (1 ve üstü: ulaşıldı) |
-| YrYr | İlk beş yılda NBR yılda ortalama ne kadar arttı? |
-| T80 | Yangın öncesi düzeyin %80'ine dönmek kaç yıl sürer? |
+| Gösterge | Neyi söyler?                                                                       |
+| --------- | ----------------------------------------------------------------------------------- |
+| RdNBR     | Yanık şiddeti, yangın öncesi bitki örtüsüne göre ölçeklenmiş hâliyle    |
+| RRI       | Yangında kaybedilen NBR'nin ne kadarı geri geldi?                                 |
+| R80P      | Yangın öncesi düzeyin %80'ine ne kadar yaklaşıldı? (1 ve üstü: ulaşıldı) |
+| YrYr      | İlk beş yılda NBR yılda ortalama ne kadar arttı?                               |
+| T80       | Yangın öncesi düzeyin %80'ine dönmek kaç yıl sürer?                          |
 
 ## Bulgular
 
@@ -101,15 +104,15 @@ Het = (gözlenen NBR − beklenen NBR) / σ        (σ: sapmaların tipik büyü
 
 Her yıl Ağustos görüntülerinde şiddet sınıflarının ortalama NBR'si:
 
-| | Yanmamış (kontrol) | Düşük | Orta-düşük | Orta-yüksek | Yüksek |
-|---|---|---|---|---|---|
-| Yangın öncesi (07/2021) | 0,292 | 0,288 | 0,316 | 0,337 | 0,440 |
-| Yangın sonrası (08/2021) | 0,313 | 0,099 | −0,035 | −0,207 | −0,424 |
-| 2022 | 0,320 | 0,067 | 0,004 | −0,016 | −0,032 |
-| 2023 | 0,322 | 0,094 | 0,077 | 0,099 | 0,137 |
-| 2024 | 0,317 | 0,090 | 0,082 | 0,108 | 0,154 |
-| 2025 | 0,334 | 0,124 | 0,125 | 0,151 | 0,202 |
-| 2026 | 0,356 | 0,178 | 0,183 | 0,213 | 0,265 |
+|                            | Yanmamış (kontrol) | Düşük | Orta-düşük | Orta-yüksek | Yüksek |
+| -------------------------- | -------------------- | -------- | ------------- | ------------ | ------- |
+| Yangın öncesi (07/2021)  | 0,292                | 0,288    | 0,316         | 0,337        | 0,440   |
+| Yangın sonrası (08/2021) | 0,313                | 0,099    | −0,035       | −0,207      | −0,424 |
+| 2022                       | 0,320                | 0,067    | 0,004         | −0,016      | −0,032 |
+| 2023                       | 0,322                | 0,094    | 0,077         | 0,099        | 0,137   |
+| 2024                       | 0,317                | 0,090    | 0,082         | 0,108        | 0,154   |
+| 2025                       | 0,334                | 0,124    | 0,125         | 0,151        | 0,202   |
+| 2026                       | 0,356                | 0,178    | 0,183         | 0,213        | 0,265   |
 
 - 2026'da yanık sınıfları yangın öncesi düzeyin %58–63'ünde.
 - Yanmamış orman da bu sürede 0,292'den 0,356'ya çıktı. Bu artış yangınla ilgisiz; yıllar arası iklim ve görüntü tarihi farkından gelebilir. Bu etki çıkarılınca yanık alanlar yangın öncesinin yalnızca %38–46'sında.
@@ -120,12 +123,12 @@ Her yıl Ağustos görüntülerinde şiddet sınıflarının ortalama NBR'si:
 
 2026 itibarıyla sınıf ortalamaları; son sütun ise tek tek piksellerin payı:
 
-| Şiddet | R80P (≥ 1: %80'e dönüldü) | T80 (tahmini) | %80'e dönen alan |
-|---|---|---|---|
-| Düşük | 0,72–0,77 | ~6,7–7,3 yıl | %33–36 |
-| Orta-düşük | 0,66–0,72 | ~6,8–7,4 yıl | %26–29 |
-| Orta-yüksek | 0,71–0,79 | ~6,4–7,1 yıl | %27–33 |
-| Yüksek | 0,69–0,75 | ~7,0–7,7 yıl | %18–23 |
+| Şiddet       | R80P (≥ 1: %80'e dönüldü) | T80 (tahmini)  | %80'e dönen alan |
+| ------------- | ----------------------------- | -------------- | ----------------- |
+| Düşük      | 0,72–0,77                    | ~6,7–7,3 yıl | %33–36           |
+| Orta-düşük | 0,66–0,72                    | ~6,8–7,4 yıl | %26–29           |
+| Orta-yüksek  | 0,71–0,79                    | ~6,4–7,1 yıl | %27–33           |
+| Yüksek       | 0,69–0,75                    | ~7,0–7,7 yıl | %18–23           |
 
 Örneğin yüksek şiddetli alanlar ortalamada yangın öncesi düzeyin %80'ine henüz ulaşmadı; bugünkü hız sürerse bu, yangından yaklaşık 7–7,7 yıl sonra olacak. Yine de bu alanların beşte biri kadarı şimdiden o düzeye geldi. Süreler kontrol düzeltmesi yapılmamış seriye dayandığı için alt sınır sayılmalıdır.
 
@@ -137,10 +140,10 @@ Mekânsal blok doğrulamayla koşullar, bugünkü (2026) NBR düzeyindeki farkla
 
 "Şiddet mi, yangın öncesi durum mu?" sorusunun cevabı neyi ölçtüğümüze bağlı (R², 1 km bloklar, doğrusal model):
 
-| Tahmin edilen | Yalnızca şiddet | Yangın öncesi bitki örtüsü + arazi |
-|---|---|---|
-| 2026 NBR düzeyi | 0,08 | **0,32** |
-| 2021'den bu yana NBR artışı | **0,79** | 0,14 |
+| Tahmin edilen                  | Yalnızca şiddet | Yangın öncesi bitki örtüsü + arazi |
+| ------------------------------ | ----------------- | --------------------------------------- |
+| 2026 NBR düzeyi               | 0,08              | **0,32**                          |
+| 2021'den bu yana NBR artışı | **0,79**    | 0,14                                    |
 
 İkinci satırdaki yüksek değerin bir bölümü hesaptan geliyor: hem şiddet hem artış, yangın sonrası NBR'yi içeriyor.
 
@@ -157,13 +160,33 @@ Bugünkü düzeyde geriye kalan yaklaşık üçte ikiyi eldeki değişkenler aç
 
 ### Görseller
 
-| | |
-|---|---|
-| ![dNBR](outputs/figures/dnbr_preview.png)<br>dNBR haritası: yangının etkisi | ![Şiddet](outputs/figures/severity_classified.png)<br>Yanık şiddeti sınıfları |
-| ![Zaman serisi](outputs/figures/recovery_timeseries.png)<br>Sınıfların yıllık NBR seyri | ![Toparlanma eğrileri](outputs/figures/recovery_curves.png)<br>Yoğun seriye uydurulan toparlanma eğrileri |
-| ![Sürücüler](outputs/figures/recovery_vs_baseline_vigor.png)<br>Yangın öncesi bitki örtüsü ile toparlanma ilişkisi | ![Het haritası](outputs/figures/het_map.png)<br>Het haritası: beklenenden iyi ve geride kalan alanlar |
+|                                                                                                                         |                                                                                                          |
+| ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| ![dNBR](outputs/figures/dnbr_preview.png)dNBR haritası: yangının etkisi                                              | ![Şiddet](outputs/figures/severity_classified.png)Yanık şiddeti sınıfları                          |
+| ![Zaman serisi](outputs/figures/recovery_timeseries.png)Sınıfların yıllık NBR seyri                                | ![Toparlanma eğrileri](outputs/figures/recovery_curves.png)Yoğun seriye uydurulan toparlanma eğrileri |
+| ![Sürücüler](outputs/figures/recovery_vs_baseline_vigor.png)Yangın öncesi bitki örtüsü ile toparlanma ilişkisi | ![Het haritası](outputs/figures/het_map.png)Het haritası: beklenenden iyi ve geride kalan alanlar      |
 
 > **Önemli düzeltme:** Sentinel-2 görüntülerine 2022'den itibaren +1000 değer kayması (ofset) eklendi. İlk sürümümüz bunu düzeltmediği için 2022 sonrası NBR değerleri %30–45 düşük çıkıyordu. Bütün sonuçlar düzeltilmiş kodla yeniden üretildi; ayrıntısı [docs/AYRINTILAR.md](docs/AYRINTILAR.md) içinde.
+
+## Etkileşimli web haritası
+
+Sonuçlar kurulum gerektirmeden tarayıcıda incelenebilir: **[hakanefetuysuz.github.io/wildfire-recovery-cv/](https://hakanefetuysuz.github.io/wildfire-recovery-cv/)**
+
+- **Katmanlar:** `Yanma Şiddeti (30 m)` (45.324 poligon, sınıf `3–6`) ve `Toparlanma — Het (100 m)` (`< −1` geride, `−1..+1` beklendiği gibi, `> +1` beklenenden iyi) arasında radyo düğmesiyle geçiş yapılır.
+- **Araçlar:** Aktif katmana göre değişen lejant, senkron saydamlık kaydırıcısı, yangın alanına dönüş (`⌂`), ölçüm aracı, metrik ölçek çubuğu ve canlı koordinat göstergesi.
+- **Analiz paneli (`Chart.js v4`):** `web/data/` altındaki 5 CSV dosyasından (~27,7 KB) tarayıcıda beslenir:
+  - *Zaman Serisi:* 2021–2026 ortalama NBR seyri (`recovery_timeseries_dense.csv`, 75 tarih) ve doğrusal toparlanma süresi (`recovery_time.csv`).
+  - *Metrikler:* Ham ve kontrol düzeltmeli `RRI`, `R80P`, `YrYr` ve `T80` (`recovery_metrics.csv`).
+  - *Het & H1:* Koşul bağımlılığı (`het_comparison.csv`) ve H1 testi `R²` sonuçları (`het_h1_test.csv`).
+
+Ham vektör JS çıktısı (~8,96 MB) tarayıcıda tek seferde ayrıştırıldığı için ağır kalıyordu. Bunun yerine `manavgat_2021.gpkg` (`EPSG:32636`) kaynağından GDAL `3.13.3` (`gdal_rasterize` → `gdaldem color-relief` → `gdalwarp` → `gdal2tiles --xyz -z 9-14 --exclude --tiledriver=WEBP --webp-quality=85`) ile toplam **~6,40 MB** boyutunda **WebP XYZ döşemeleri** üretildi. Altlık olarak anahtarsız **OpenFreeMap (`Positron`)** vektör karoları, UMD uyumluluğu nedeniyle **MapLibre GL JS v5** ve **`@maplibre/maplibre-gl-leaflet@0.1.4`** üzerinden Leaflet'e bağlanmıştır.
+
+Haritayı yerelde açmak için (doğrudan `index.html`'e tıklamak yerine HTTP sunucusu gerekir):
+
+```bash
+cd web
+python -m http.server 8000   # http://localhost:8000
+```
 
 ## Kurulum ve kullanım
 
@@ -186,13 +209,13 @@ python scripts/run_pipeline.py --from het_method            # belli bir adımdan
 python scripts/run_pipeline.py --only recovery_metrics      # yalnızca bir adım
 ```
 
-| Aşama | Klasör | Ne üretir? |
-|---|---|---|
-| 1. Şiddet | `scripts/1_severity/` | dNBR haritası, şiddet sınıfları ve yanan alan |
-| 2. Zaman serisi | `scripts/2_timeseries/` | Yıllık ve yoğun NBR serileri, 2018–2020 referansı, toparlanma süresi |
-| 3. Nedenler | `scripts/3_drivers/` | Tahmin modelleri, literatür göstergeleri |
-| 4. Het | `scripts/4_het/` | Het haritası ve güvenilirlik testleri |
-| 5. Dışa aktarım | `scripts/5_export/` | `outputs/gis/manavgat_2021.gpkg` |
+| Aşama             | Klasör                   | Ne üretir?                                                                |
+| ------------------ | ------------------------- | -------------------------------------------------------------------------- |
+| 1. Şiddet         | `scripts/1_severity/`   | dNBR haritası, şiddet sınıfları ve yanan alan                         |
+| 2. Zaman serisi    | `scripts/2_timeseries/` | Yıllık ve yoğun NBR serileri, 2018–2020 referansı, toparlanma süresi |
+| 3. Nedenler        | `scripts/3_drivers/`    | Tahmin modelleri, literatür göstergeleri                                 |
+| 4. Het             | `scripts/4_het/`        | Het haritası ve güvenilirlik testleri                                    |
+| 5. Dışa aktarım | `scripts/5_export/`     | `outputs/gis/manavgat_2021.gpkg`                                         |
 
 İlk çalıştırmada aşamalar sırayla gitmelidir, çünkü sonraki adımlar öncekilerin ürettiği dosyaları kullanır.
 
@@ -223,7 +246,10 @@ wildfire-recovery-cv/
 ├── tests/             # Birim testleri
 ├── docs/              # Ayrıntılar ve şemalar (mimari, veri akışı, UML)
 ├── outputs/           # Sonuçlar: figures/ (grafikler), tables/ (CSV), logs/ (kayıtlar), gis/ (GeoPackage; depoda değil, kodla üretilir)
-└── data/interim/      # Büyük ara dosyalar (depoda değil, kodla yeniden üretilir)
+├── data/interim/      # Büyük ara dosyalar (depoda değil, kodla yeniden üretilir)
+├── .github/workflows/ # deploy-webmap.yml (web/ klasörünü GitHub Pages'e yayınlar)
+├── ramps/             # Harita renk tabloları (siddet.txt, het.txt)
+└── web/               # Canlı harita: index.html, custom_code/, data/ (5 CSV), tiles/ (WebP), css/, js/, webfonts/
 ```
 
 Her betiğin ne yaptığı ve hangi dosyayı ürettiği [docs/AYRINTILAR.md](docs/AYRINTILAR.md) içinde.
@@ -231,15 +257,17 @@ Her betiğin ne yaptığı ve hangi dosyayı ürettiği [docs/AYRINTILAR.md](doc
 ## Sınırlılıklar ve sıradaki işler
 
 **Sınırlılıklar**
+
 - Şimdilik tek bir yangın inceleniyor; sonuçların başka yangınlarda geçerli olup olmadığını bilmiyoruz.
 - NBR dolaylı bir ölçü: ağaç türünü ya da biyokütleyi doğrudan ölçmüyor. Hızlı yeşeren çalılık, orman geri gelmeden NBR'yi yükseltebilir.
 - Ağaçlandırma, toprak ve mikro iklim gibi önemli etkenler modelde yok.
 - Sahada ya da bağımsız bir veriyle doğrulama yapılmadı.
 
 **Sıradaki işler**
-- Yöntemi 2021'in diğer büyük yangınlarına (Marmaris, Bodrum, Köyceğiz) uygulamak.
-- Sonuçları tarayıcıda gösteren etkileşimli harita (qgis2web ile hazırlanıyor).
-- Tarih ve bölgeyi komut satırından seçebilmek.
+
+- [ ] Yöntemi 2021'in diğer büyük yangınlarına (Marmaris, Bodrum, Köyceğiz) uygulamak.
+- [X] Sonuçları tarayıcıda gösteren etkileşimli harita (qgis2web ile ~~hazırlanıyor~~ tamamlandı).
+- [ ] Tarih ve bölgeyi komut satırından seçebilmek.
 
 ## Kaynaklar
 
@@ -254,5 +282,7 @@ Her betiğin ne yaptığı ve hangi dosyayı ürettiği [docs/AYRINTILAR.md](doc
 ## Veri atfı ve lisans
 
 Copernicus Sentinel verisi içerir (Microsoft Planetary Computer üzerinden işlenmiştir). ESA WorldCover © ESA WorldCover project ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Copernicus DEM © DLR/Airbus.
+
+Web haritası altlığı: OpenFreeMap © OpenMapTiles, Data from OpenStreetMap. Görselleştirme: QGIS / qgis2web, Leaflet, MapLibre GL, Chart.js.
 
 Kod MIT lisansı ile sunulmaktadır.
