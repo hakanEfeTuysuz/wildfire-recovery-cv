@@ -1,0 +1,49 @@
+name: Deploy Web Map
+
+on:
+  push:
+    branches: [master] # Varsayılan dal 'main' ise güncelle
+    paths:
+      - "web/**"
+      - ".github/workflows/deploy-webmap.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Yayın öncesi hızlı kontrol
+        run: |
+          SIZE=$(du -sb web | awk '{print $1}')
+          echo "web/ boyutu: $SIZE bayt"
+          test "$SIZE" -lt 900000000
+          if grep -rn "file:///" web/index.html web/custom_code/; then
+            echo "Hata: yerel file:/// yolu bulundu."
+            exit 1
+          fi
+          test "$(find web/tiles -type f -size 0 | wc -l)" -eq 0
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

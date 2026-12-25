@@ -1,0 +1,159 @@
+/* qgis2web custom CSS. Loaded after the generated map styles. */
+/* Ortak kart görünümü */
+.wf-panel {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(6px);
+    padding: 10px 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: #1f2937;
+    width: 244px;
+    box-sizing: border-box;
+    line-height: 1.4;
+}
+
+.wf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.wf-panel.is-collapsed .wf-header {
+    margin-bottom: 0;
+}
+
+.wf-panel.is-collapsed .wf-body {
+    display: none;
+}
+
+.wf-toggle {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #374151;
+    border-radius: 4px;
+    width: 22px;
+    height: 22px;
+    line-height: 1;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+}
+
+.wf-toggle:hover {
+    background: #f3f4f6;
+}
+
+/* Kategorik şiddet satırları */
+.wf-legend-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+}
+
+.wf-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+}
+
+/* Sürekli Het renk çubuğu (-5.5 -> 4.26 aralığına orantılı duraklar) */
+.wf-gradient-bar {
+    height: 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: linear-gradient(
+        to right,
+        rgb(165, 0, 38) 0%,
+        rgb(215, 48, 39) 35.86%,
+        rgb(252, 141, 89) 46.11%,
+        rgb(245, 245, 220) 56.35%,
+        rgb(145, 207, 96) 66.60%,
+        rgb(26, 152, 80) 76.84%,
+        rgb(0, 104, 55) 100%
+    );
+}
+
+.wf-ticks {
+    position: relative;
+    height: 16px;
+    font-size: 10px;
+    color: #4b5563;
+    margin-top: 3px;
+}
+
+.wf-ticks span {
+    position: absolute;
+    top: 0;
+    white-space: nowrap;
+}
+
+.wf-hint {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #6b7280;
+    margin-top: 2px;
+}
+
+/* Saydamlık alanı */
+.wf-opacity {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 10px;
+    padding-top: 8px;
+}
+
+.wf-opacity label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.wf-opacity input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+    accent-color: #15803d;
+}
+
+/* Sol alt koordinat göstergesi */
+.wf-coords {
+    background: rgba(255, 255, 255, 0.88);
+    padding: 3px 8px;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 11px;
+    color: #1f2937;
+    margin-bottom: 2px;
+}
+
+/* Yangın alanına dön butonu */
+.wf-reset-btn {
+    font-size: 17px;
+    line-height: 28px;
+    text-align: center;
+    text-decoration: none;
+    color: #1f2937;
+    display: block;
+    width: 30px;
+    height: 30px;
+}
+
+@media (max-width: 600px) {
+    .wf-panel {
+        width: 210px;
+        font-size: 11px;
+        padding: 8px 10px;
+    }
+    .wf-coords {
+        display: none;
+    }
+}

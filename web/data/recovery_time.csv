@@ -1,0 +1,5 @@
+siddet_sinifi,n_tarih,yangin_oncesi_nbr,A,tau_yil,N0,model_guvenilir,sorunlar,model_toparlanma_yil,gec_donem_egim_yil,gec_donem_p,dogrusal_toparlanma_yil
+Düşük şiddet,74,0.2879,1.0,37.99,0.0497,hayır,tavan A (1.000) sınırına dayandı — gözlem aralığında doygunluk yok,,0.03132,1.3990595351815863e-22,8.6
+Orta-düşük şiddet,73,0.3164,1.0,20.769,-0.0382,hayır,tavan A (1.000) sınırına dayandı — gözlem aralığında doygunluk yok,,0.03917,5.394596825138867e-26,8.4
+Orta-yüksek şiddet,73,0.3369,0.241,2.04,-0.1968,belirsiz,tavan yangın öncesinin altında ama artış sürüyor: plato veriyle belirlenemiyor,,0.04098,8.344831080967144e-27,8.1
+Yüksek şiddet,71,0.4399,0.2599,1.277,-0.4177,belirsiz,tavan yangın öncesinin altında ama artış sürüyor: plato veriyle belirlenemiyor,,0.04539,7.5574140661604115e-31,8.9

@@ -16,3 +16,8 @@ data/interim/
 
 # GeoPackage çıktısı büyük (~40 MB); export_geopackage.py ile yeniden üretilir
 outputs/gis/
+
+# Büyük ham CBS dosyaları ve geçici çıktılar
+*.gpkg
+*.tif
+*.tiff
