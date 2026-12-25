@@ -5,8 +5,10 @@
 2021 Manavgat yangınında yanan ormanların sonraki beş yılda nasıl toparlandığını Sentinel-2 uydu görüntüleriyle inceleyen bir Python projesi. Projenin yeni önerisi **Het (Koşullu Toparlanma Sapması)** göstergesi: Het, her alanı kendisine benzeyen alanlarla karşılaştırır ve "bu alan benzerlerine göre beklenenden iyi mi, kötü mü toparlanıyor?" sorusuna cevap verir.
 
 > Teknik ayrıntılar (yöntem adımları, bütün komutlar, testler, performans ölçümleri, bulguların tam hâli, düzeltilen hatalar) **[docs/AYRINTILAR.md](docs/AYRINTILAR.md)** dosyasındadır.
+>
 > 🗺️ **Canlı etkileşimli harita:** [hakanefetuysuz.github.io/wildfire-recovery-cv](https://hakanefetuysuz.github.io/wildfire-recovery-cv/)
-> Etkileşimli haritaya dair kılavuz, teknik detaylar, yapılacak iyileştirmeler ve geliştiriciler için önbilgilendirmeler **[docs/WEB_HARITASI.md](docs/WEB_HARITASI.md)** dosyasındadır.
+>
+> Haritanın kullanım kılavuzu, teknik ayrıntıları ve planlanan iyileştirmeleri **[docs/WEB_HARITASI.md](docs/WEB_HARITASI.md)** dosyasındadır.
 
 ## İçindekiler
 
@@ -19,14 +21,15 @@
 - [Proje yapısı](#proje-yapısı)
 - [Sınırlılıklar ve sıradaki işler](#sınırlılıklar-ve-sıradaki-işler)
 - [Kaynaklar](#kaynaklar)
+- [Veri atfı ve lisans](#veri-atfı-ve-lisans)
 
 ---
 
 ## Kısaca sonuçlar
 
 - Yanan orman ve maki alanı yaklaşık **40.656 ha**. Bu, Gebze Teknik Üniversitesi'nin aynı yangın için bildirdiği 56.663 hektarın %72'si. Fark, tarım ve yerleşim alanlarını saymamamızdan kaynaklanıyor olabilir.
-- Beş yıl sonra (2026) hiçbir yanık sınıfı yangın öncesi düzeye dönmedi. Bölge genelindeki iklim etkisi çıkarıldığında bitki örtüsü yangın öncesinin yalnızca **%38–46**'sında.
-- Yangın öncesi düzeyin %80'ine dönüş (T80) bugünkü hızla yaklaşık **6,4–7,7 yıl** sürüyor.
+- Beş yıl sonra (2026) hiçbir yanık sınıfı yangın öncesi düzeye dönmedi. Yanmamış ormanda da görülen genel artış çıkarıldığında bitki örtüsü yangın öncesinin yalnızca **%38–46**'sında.
+- Yangın öncesi düzeyin %80'ine dönüş (T80) bugünkü hız korunursa yangından yaklaşık **6,4–7,7 yıl** sonra gerçekleşecek.
 - Bir alanın **bugün ne kadar yeşil olduğunu** en çok yangından önceki bitki örtüsü, **yangından beri ne kadar yeşerdiğini** ise yanık şiddeti açıklıyor.
 - **Het** yangın şiddeti ve araziden neredeyse bağımsız (|r| ≤ 0,035) ve tutarlı: aynı yazın farklı günlerinde r = 0,91–0,93, 2025 ile 2026 arasında r = 0,88–0,91.
 - Bu sonuçlar tek bir yangına ait ve sahada doğrulanmadı. Het "buraya bakmaya değer" der, nedenini söylemez.
@@ -116,7 +119,7 @@ Her yıl Ağustos görüntülerinde şiddet sınıflarının ortalama NBR'si:
 | 2026                       | 0,356                | 0,178    | 0,183         | 0,213        | 0,265   |
 
 - 2026'da yanık sınıfları yangın öncesi düzeyin %58–63'ünde.
-- Yanmamış orman da bu sürede 0,292'den 0,356'ya çıktı. Bu artış yangınla ilgisiz; yıllar arası iklim ve görüntü tarihi farkından gelebilir. Bu etki çıkarılınca yanık alanlar yangın öncesinin yalnızca %38–46'sında.
+- Yanmamış orman da bu sürede 0,292'den 0,356'ya çıktı. Bu artış yangınla ilgisiz; yıllar arası iklim ya da görüntü tarihi farkından kaynaklanıyor olabilir. Bu artış çıkarılınca yanık alanlar yangın öncesinin yalnızca %38–46'sında.
 - Bitki örtüsü her yıl yaklaşık +0,03–0,05 NBR artıyor. Bu hızla yangın öncesi düzeye dönüş en az 8–9 yıl sürer.
 - Seriye iki farklı eğri uydurduk (doygunluk ve S biçimli lojistik eğri). İkisi de güvenilir bir toparlanma süresi vermedi; beş yıllık veri bunun için henüz kısa.
 
@@ -163,9 +166,9 @@ Bugünkü düzeyde geriye kalan yaklaşık üçte ikiyi eldeki değişkenler aç
 
 |                                                                                                                         |                                                                                                          |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| ![dNBR](outputs/figures/dnbr_preview.png)dNBR haritası: yangının etkisi                                              | ![Şiddet](outputs/figures/severity_classified.png)Yanık şiddeti sınıfları                          |
-| ![Zaman serisi](outputs/figures/recovery_timeseries.png)Sınıfların yıllık NBR seyri                                | ![Toparlanma eğrileri](outputs/figures/recovery_curves.png)Yoğun seriye uydurulan toparlanma eğrileri |
-| ![Sürücüler](outputs/figures/recovery_vs_baseline_vigor.png)Yangın öncesi bitki örtüsü ile toparlanma ilişkisi | ![Het haritası](outputs/figures/het_map.png)Het haritası: beklenenden iyi ve geride kalan alanlar      |
+| ![dNBR](outputs/figures/dnbr_preview.png)<br>dNBR haritası: yangının etkisi                                              | ![Şiddet](outputs/figures/severity_classified.png)<br>Yanık şiddeti sınıfları                          |
+| ![Zaman serisi](outputs/figures/recovery_timeseries.png)<br>Sınıfların yıllık NBR seyri                                | ![Toparlanma eğrileri](outputs/figures/recovery_curves.png)<br>Yoğun seriye uydurulan toparlanma eğrileri |
+| ![Sürücüler](outputs/figures/recovery_vs_baseline_vigor.png)<br>Yangın öncesi bitki örtüsü ile toparlanma ilişkisi | ![Het haritası](outputs/figures/het_map.png)<br>Het haritası: beklenenden iyi ve geride kalan alanlar      |
 
 > **Önemli düzeltme:** Sentinel-2 görüntülerine 2022'den itibaren +1000 değer kayması (ofset) eklendi. İlk sürümümüz bunu düzeltmediği için 2022 sonrası NBR değerleri %30–45 düşük çıkıyordu. Bütün sonuçlar düzeltilmiş kodla yeniden üretildi; ayrıntısı [docs/AYRINTILAR.md](docs/AYRINTILAR.md) içinde.
 
@@ -245,7 +248,7 @@ wildfire-recovery-cv/
 ├── src/wildfire/      # Ortak kod: görüntü okuma, şiddet sınıfları, Het, toparlanma eğrisi, göstergeler
 ├── scripts/           # Analiz adımları (1 şiddet → 2 zaman serisi → 3 nedenler → 4 Het → 5 dışa aktarım)
 ├── tests/             # Birim testleri
-├── docs/              # Ayrıntılar ve şemalar (mimari, veri akışı, UML)
+├── docs/              # Ayrıntılar, web haritası belgesi ve şemalar (mimari, veri akışı, UML)
 ├── outputs/           # Sonuçlar: figures/ (grafikler), tables/ (CSV), logs/ (kayıtlar), gis/ (GeoPackage; depoda değil, kodla üretilir)
 ├── data/interim/      # Büyük ara dosyalar (depoda değil, kodla yeniden üretilir)
 ├── .github/workflows/ # deploy-webmap.yml (web/ klasörünü GitHub Pages'e yayınlar)
@@ -267,7 +270,7 @@ Her betiğin ne yaptığı ve hangi dosyayı ürettiği [docs/AYRINTILAR.md](doc
 **Sıradaki işler**
 
 - [ ] Yöntemi 2021'in diğer büyük yangınlarına (Marmaris, Bodrum, Köyceğiz) uygulamak.
-- [X] Sonuçları tarayıcıda gösteren etkileşimli harita (qgis2web ile ~~hazırlanıyor~~ tamamlandı).
+- [X] Sonuçları tarayıcıda gösteren etkileşimli harita (tamamlandı).
 - [ ] Tarih ve bölgeyi komut satırından seçebilmek.
 
 ## Kaynaklar
