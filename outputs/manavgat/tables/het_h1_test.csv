@@ -1,0 +1,25 @@
+blok (m),hedef,model,koşullar,R²
+1000,2026 NBR düzeyi,Doğrusal,yalnızca şiddet,0.078
+1000,2026 NBR düzeyi,Doğrusal,yangın öncesi NBR + arazi,0.323
+1000,2026 NBR düzeyi,Doğrusal,beş koşul,0.321
+1000,2026 NBR düzeyi,Sığ ağaç,yalnızca şiddet,0.087
+1000,2026 NBR düzeyi,Sığ ağaç,yangın öncesi NBR + arazi,0.319
+1000,2026 NBR düzeyi,Sığ ağaç,beş koşul,0.335
+1000,NBR artışı,Doğrusal,yalnızca şiddet,0.785
+1000,NBR artışı,Doğrusal,yangın öncesi NBR + arazi,0.143
+1000,NBR artışı,Doğrusal,beş koşul,0.851
+1000,NBR artışı,Sığ ağaç,yalnızca şiddet,0.788
+1000,NBR artışı,Sığ ağaç,yangın öncesi NBR + arazi,0.144
+1000,NBR artışı,Sığ ağaç,beş koşul,0.852
+3000,2026 NBR düzeyi,Doğrusal,yalnızca şiddet,0.058
+3000,2026 NBR düzeyi,Doğrusal,yangın öncesi NBR + arazi,0.309
+3000,2026 NBR düzeyi,Doğrusal,beş koşul,0.302
+3000,2026 NBR düzeyi,Sığ ağaç,yalnızca şiddet,0.065
+3000,2026 NBR düzeyi,Sığ ağaç,yangın öncesi NBR + arazi,0.127
+3000,2026 NBR düzeyi,Sığ ağaç,beş koşul,0.171
+3000,NBR artışı,Doğrusal,yalnızca şiddet,0.775
+3000,NBR artışı,Doğrusal,yangın öncesi NBR + arazi,0.101
+3000,NBR artışı,Doğrusal,beş koşul,0.847
+3000,NBR artışı,Sığ ağaç,yalnızca şiddet,0.778
+3000,NBR artışı,Sığ ağaç,yangın öncesi NBR + arazi,0.056
+3000,NBR artışı,Sığ ağaç,beş koşul,0.822

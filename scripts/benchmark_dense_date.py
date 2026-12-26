@@ -1,11 +1,6 @@
-"""Yoğun zaman serisinin tarih başına maliyetini ölçer (build_dense_timeseries.py'nin
-tamamlanmış bir seride iş yapmadan bitmesi nedeniyle ayrı ölçülür).
+"""Yoğun zaman serisinin tarih başına maliyetini ölçer.
 
-    python scripts/benchmark_dense_date.py --year 2025 --n 3
-
-Her tarih için: STAC araması, bant okuma + NBR/maske, referans ızgaraya hizalama ve
-sınıf ortalamaları ayrı ayrı zamanlanır. Sonuç outputs/tables/performance_dense_date.csv.
-Çıktı CSV'leri (yoğun seri) değiştirilmez.
+    WILDFIRE_EVENT=manavgat python scripts/benchmark_dense_date.py --year 2025 --n 3
 """
 import argparse
 import gc
@@ -14,7 +9,7 @@ import time
 
 import pandas as pd
 
-from wildfire.config import TABLES_DIR
+from wildfire.config import BBOX_4326, EVENT, POST_FIRE_DATE, PRE_FIRE_DATE, TABLES_DIR, TARGET_YEAR
 from wildfire.imagery import align_to_reference, compute_nbr_and_mask, get_dates_in_window, load_fire_reference
 from wildfire.severity import class_means
 
@@ -25,17 +20,20 @@ def rss_peak_mb():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--year", type=int, default=2025)
+    ap.add_argument("--year", type=int, default=TARGET_YEAR - 1)
     ap.add_argument("--n", type=int, default=3, help="ölçülecek tarih sayısı")
     args = ap.parse_args()
 
     t = time.perf_counter()
-    ref = load_fire_reference()
+    ref = load_fire_reference(pre_date=PRE_FIRE_DATE, post_date=POST_FIRE_DATE, bbox=BBOX_4326)
     t_ref = time.perf_counter() - t
-    print(f"Referans (2021 öncesi/sonrası + WorldCover): {t_ref:.1f} s, tepe bellek {rss_peak_mb():.0f} MB")
+    print(f"Referans ({EVENT.title}: {PRE_FIRE_DATE}/{POST_FIRE_DATE} + WorldCover): "
+          f"{t_ref:.1f} s, tepe bellek {rss_peak_mb():.0f} MB")
 
     t = time.perf_counter()
-    dates = get_dates_in_window(args.year)
+    dates = get_dates_in_window(
+        args.year, start_mmdd=EVENT.season_start, end_mmdd=EVENT.season_end, bbox=BBOX_4326
+    )
     t_search = time.perf_counter() - t
     print(f"{args.year} yaz penceresi araması: {len(dates)} tarih, {t_search:.1f} s")
 
@@ -44,7 +42,7 @@ def main():
     for date, items in dates[:args.n]:
         timings = {}
         t = time.perf_counter()
-        nbr, mask = compute_nbr_and_mask(items)
+        nbr, mask = compute_nbr_and_mask(items, bbox=BBOX_4326)
         timings["okuma_nbr_maske"] = time.perf_counter() - t
         t = time.perf_counter()
         nbr, mask = align_to_reference(nbr, mask, ref.nbr_pre)

@@ -20,16 +20,16 @@ def test_rdnbr_small_pre_is_floored():
 
 
 def test_rri_full_and_partial_recovery():
-    # Kayıp 0,4 (0,3 → −0,1); 2026'da 0,1'e çıkılmış: 0,2 / 0,4 = 0,5
+    # Kayıp 0,4 (0,3 → −0,1); hedef yılda 0,1'e çıkılmış: 0,2 / 0,4 = 0,5
     assert rri(0.3, -0.1, 0.05, 0.1) == pytest.approx(0.5)
     # Tam dönüş: RRI = 1
     assert rri(0.3, -0.1, 0.3, 0.2) == pytest.approx(1.0)
 
 
 def test_rri_uses_larger_of_years_and_tolerates_missing():
-    assert rri(0.3, -0.1, 0.1, 0.05) == pytest.approx(0.5)          # y+4 daha büyük
-    assert rri(0.3, -0.1, np.nan, 0.1) == pytest.approx(0.5)        # y+4 eksik
-    assert rri(0.3, -0.1, 0.1, np.nan) == pytest.approx(0.5)        # y+5 eksik
+    assert rri(0.3, -0.1, 0.1, 0.05) == pytest.approx(0.5)          # önceki yıl daha büyük
+    assert rri(0.3, -0.1, np.nan, 0.1) == pytest.approx(0.5)        # önceki yıl eksik
+    assert rri(0.3, -0.1, 0.1, np.nan) == pytest.approx(0.5)        # hedef yıl eksik
     assert np.isnan(rri(0.3, -0.1, np.nan, np.nan))
 
 
@@ -54,6 +54,11 @@ def test_r80p_vectorized():
 
 def test_yryr():
     assert yryr(-0.1, 0.15) == pytest.approx(0.05)
+
+
+def test_yryr_custom_years():
+    assert yryr(-0.1, 0.15, years=3) == pytest.approx(0.25 / 3)
+    assert yryr(-0.1, 0.15, years=4) == pytest.approx(0.0625)
 
 
 def test_first_crossing_interpolates():

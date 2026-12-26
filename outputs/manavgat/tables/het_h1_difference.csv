@@ -1,0 +1,9 @@
+blok (m),hedef,model,R² farkı (öncesi+arazi − şiddet),%95 alt,%95 üst
+1000,2026 NBR düzeyi,Doğrusal,0.246,0.225,0.265
+1000,2026 NBR düzeyi,Sığ ağaç,0.232,0.208,0.256
+1000,NBR artışı,Doğrusal,-0.642,-0.666,-0.621
+1000,NBR artışı,Sığ ağaç,-0.644,-0.677,-0.612
+3000,2026 NBR düzeyi,Doğrusal,0.251,0.202,0.301
+3000,2026 NBR düzeyi,Sığ ağaç,0.062,-0.039,0.143
+3000,NBR artışı,Doğrusal,-0.674,-0.732,-0.621
+3000,NBR artışı,Sığ ağaç,-0.722,-0.798,-0.652

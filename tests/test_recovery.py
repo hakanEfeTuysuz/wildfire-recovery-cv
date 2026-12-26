@@ -42,7 +42,7 @@ def test_reliable_fit_recovers_parameters_and_time():
 
 
 def test_linear_rise_is_not_reported_as_model_time():
-    # İlk yılda sıçrama, sonra süren doğrusal artış (Manavgat verisine benzer biçim).
+    # İlk yılda sıçrama, sonra süren doğrusal artış.
     rng = np.random.default_rng(1)
     t = summers()
     y = np.where(t < 0.5, -0.4, 0.0 + 0.045 * t) + rng.normal(0, 0.01, t.size)

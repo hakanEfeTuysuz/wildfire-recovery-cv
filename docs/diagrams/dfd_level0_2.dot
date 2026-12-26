@@ -1,0 +1,19 @@
+// Şekil 3.3 - Düzey 0 veri akış şeması (bağlam şeması)
+digraph dfd0 {
+  graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.8, ranksep=0.9];
+  node  [fontname="DejaVu Sans", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#333333"];
+
+  pc   [shape=box, label="Microsoft\nPlanetary Computer", style=filled, fillcolor="#e8f1fb"];
+  user [shape=box, label="Araştırmacı", style=filled, fillcolor="#e8f1fb"];
+  sys  [shape=circle, label="0\nYangın sonrası\ntoparlanma\nanaliz sistemi", style=filled, fillcolor="#eef7ee", width=1.8, fixedsize=true];
+  dec  [shape=box, label="Orman ve afet birimleri\n(çıktı kullanıcısı)", style=filled, fillcolor="#e8f1fb"];
+
+  {rank=same; pc; user;}
+
+  pc -> sys   [label="görüntü bantları,\narazi örtüsü, DEM"];
+  sys -> pc   [label="arama sorgusu\n(alan, tarih, bulut)", constraint=false];
+  user -> sys [label="çalışma alanı,\ntarih, komut"];
+  sys -> user [label="tablo, grafik,\nkayıt dosyası", constraint=false];
+  sys -> dec  [label="şiddet poligonları, Het hücreleri (GeoPackage)\nve etkileşimli web haritası"];
+}

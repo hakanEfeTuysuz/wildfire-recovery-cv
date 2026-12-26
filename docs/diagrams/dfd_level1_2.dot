@@ -1,0 +1,73 @@
+// Şekil 3.4 - Düzey 1 veri akış şeması (6.0 Web yayını eklendi)
+digraph dfd1 {
+  graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.35, ranksep=0.55];
+  node  [fontname="DejaVu Sans", fontsize=10];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#444444"];
+
+  pc   [shape=box, label="Planetary Computer", style=filled, fillcolor="#e8f1fb"];
+  user [shape=box, label="Araştırmacı", style=filled, fillcolor="#e8f1fb"];
+  dec  [shape=box, label="Orman ve afet\nbirimleri", style=filled, fillcolor="#e8f1fb"];
+
+  node [shape=circle, style=filled, fillcolor="#eef7ee", width=1.25, fixedsize=true];
+  p1  [label="1.0\nŞiddet"];
+  p3  [label="3.0\nPiksel\ntablosu"];
+  p2  [label="2.0\nZaman\nserisi"];
+  p21 [label="2.1\nMedyan\nreferans"];
+  p4  [label="4.0\nHet"];
+  p41 [label="4.1\nHet\nsınamaları"];
+  p22 [label="2.2\nToparlanma\nsüresi"];
+  p31 [label="3.1\nGöster-\ngeler"];
+  p5  [label="5.0\nCBS\naktarımı"];
+  p6  [label="6.0\nWeb\nyayını"];
+
+  node [shape=record, style=filled, fillcolor="#f3eefa", width=0, fixedsize=false];
+  d1 [label="{D1 | dNBR rasteri}"];
+  d3 [label="{D3 | piksel tablosu (npz)}"];
+  d2 [label="{D2 | zaman serisi CSV}"];
+  d4 [label="{D4 | medyan NBR rasteri}"];
+  d5 [label="{D5 | piksel Het (npz)}"];
+  d6 [label="{D6 | tablo ve şekiller}"];
+  d7 [label="{D7 | GeoPackage}"];
+  d8 [label="{D8 | web/ (WebP, 5 CSV)}"];
+
+  {rank=same; p1; p3; p2; p21;}
+  {rank=same; d1; d3; d2; d4;}
+  {rank=same; p4; p41; p22; p31;}
+  {rank=same; d5; d6;}
+  {rank=same; user; dec;}
+
+  pc -> p1  [label="2021 çifti"];
+  pc -> p3  [label="2025, 2026,\nDEM"];
+  pc -> p2  [label="2021-2026"];
+  pc -> p21 [label="2018-2020"];
+
+  p1 -> d1;
+  p3 -> d3;
+  p2 -> d2;
+  p21 -> d4;
+
+  d1 -> p5;
+  d3 -> p4;
+  d3 -> p41;
+  d3 -> p31;
+  d2 -> p22;
+  d2 -> p31;
+  d4 -> p31;
+
+  p4 -> d5;
+  p4 -> d6;
+  p41 -> d6;
+  p22 -> d6;
+  p31 -> d6;
+
+  d5 -> p5;
+  p5 -> d7;
+  d7 -> user;
+
+  d7 -> p6 [label="GeoPackage"];
+  d6 -> p6 [label="5 özet CSV"];
+  d6 -> user;
+  p6 -> d8;
+  d8 -> user;
+  d8 -> dec;
+}

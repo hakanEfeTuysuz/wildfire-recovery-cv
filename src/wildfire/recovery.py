@@ -143,7 +143,7 @@ def assess_recovery(t_vals, y_vals, nbr_pre=None):
     elif A > nbr_pre:
         t_model, verdict = model_recovery_time(result, nbr_pre, len(t_vals))
     elif late_rising:
-        # Model 5 yıllık veriye uyabilir ama tavanı esasen ilk yılın sıçramasından belirlenir;
+        # Model mevcut çok yıllık veriye uyabilir ama tavanı esasen ilk yılın sıçramasından belirlenir;
         # artış sürerken "yangın öncesinin altında plato" sonucu veriden değil model biçiminden gelir.
         problems.append("tavan yangın öncesinin altında ama artış sürüyor: plato veriyle belirlenemiyor")
         status = "belirsiz"
