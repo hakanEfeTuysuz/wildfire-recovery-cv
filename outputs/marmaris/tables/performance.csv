@@ -1,0 +1,3 @@
+adim,betik,ag_erisimi,sure_s,cpu_s,cpu_orani,tepe_bellek_mb,cikis_kodu,tarih
+compute_dnbr,scripts/1_severity/compute_dnbr.py,evet,85.4,11.6,0.14,1318,0,2026-12-26 22:16
+classify_severity,scripts/1_severity/classify_severity.py,evet,7.8,4.3,0.55,644,0,2026-12-26 22:16

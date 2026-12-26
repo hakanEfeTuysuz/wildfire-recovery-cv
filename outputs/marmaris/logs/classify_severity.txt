@@ -1,0 +1,11 @@
+Sınıf bazlı alan (Marmaris 2021, sadece orman pikselleri):
+  Yüksek yeniden büyüme    :          1 ha
+  Düşük yeniden büyüme     :         19 ha
+  Yanmamış                 :     43,864 ha
+  Düşük şiddet             :      2,100 ha
+  Orta-düşük şiddet        :      2,182 ha
+  Orta-yüksek şiddet       :      2,005 ha
+  Yüksek şiddet            :      2,181 ha
+
+Toplam yanan orman alanı (düşük şiddet ve üzeri): 8,469 ha
+Kaydedildi: /mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/outputs/marmaris/figures/severity_classified.png

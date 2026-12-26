@@ -33,6 +33,7 @@ class EventConfig:
     extra_dates: tuple[str, ...] = ()
     sun_azimuth_deg: float | None = None
     sun_elevation_deg: float | None = None
+    relative_orbit: int | None = None
     
     @property
     def fire_year(self) -> int:
@@ -88,6 +89,21 @@ EVENTS: dict[str, EventConfig] = {
         extra_dates=("2026-07-24", "2026-08-03"),
         sun_azimuth_deg=131.0,
         sun_elevation_deg=63.0,
+    ),
+    
+    "marmaris": EventConfig(
+        name="marmaris",
+        title="Marmaris 2021",
+        bbox_4326=(28.05, 36.66, 28.38, 36.93),
+        utm_crs="EPSG:32635",
+        pre_fire_date="2021-07-18",
+        post_fire_date="2021-08-17",
+        baseline_years=(2018, 2019, 2020),
+        target_year=2026,
+        season_start="07-15",
+        season_end="09-15",
+        min_tiles=2,
+        relative_orbit=107,
     ),
 }
 

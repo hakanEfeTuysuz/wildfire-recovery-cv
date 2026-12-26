@@ -110,7 +110,12 @@ def test_smooth_grid_ignores_nan_and_masks_low_coverage():
 
 def test_main_date_and_extra_dates():
     ev = config.EVENT
-    assert het.main_date({}) == ev.default_main_date
+    if ev.default_main_date is not None:
+        assert het.main_date({}) == ev.default_main_date
+    else:
+        with pytest.raises(KeyError):
+            het.main_date({})
+
     assert het.main_date({"nbr_target_date": np.array("2026-08-03")}) == "2026-08-03"
     assert het.main_date({"nbr_2026_date": np.array("2026-08-05")}) == "2026-08-05"
     assert het.main_date({
@@ -118,13 +123,13 @@ def test_main_date_and_extra_dates():
         "nbr_2026_date": np.array("2026-08-05"),
     }) == "2026-08-03"
 
-    expected_default = [dt for dt in ev.extra_dates if dt != ev.default_main_date]
-    assert het.extra_dates({"nbr_target_date": np.array(ev.default_main_date)}) == expected_default
+    sample_main = ev.default_main_date or "2026-08-20" # Bu kısımdan emin değilim, beklenmedik tarihlerin sebebi olabilir.
+    expected_default = [dt for dt in ev.extra_dates if dt != sample_main]
+    assert het.extra_dates({"nbr_target_date": np.array(sample_main)}) == expected_default
     if ev.extra_dates:
         picked = ev.extra_dates[0]
         assert picked not in het.extra_dates({"nbr_target_date": np.array(picked)})
         assert picked not in het.extra_dates({"nbr_2026_date": np.array(picked)})
-
 
 def test_target_and_prev_nbr_keys_and_legacy_fallback():
     new_ds = {
