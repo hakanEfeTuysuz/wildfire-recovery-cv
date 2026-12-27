@@ -1,0 +1,21 @@
+Düşük şiddet  (n=76, yangın öncesi NBR=0.418, son gözlem t=5.1 yıl)
+  model: A=1.000  tau=30.18 yıl  N0=0.143
+  → doygunluk modeli GÜVENİLİR DEĞİL: tavan A (1.000) sınırına dayandı — gözlem aralığında doygunluk yok
+  └─ ilk yıldan sonra (t ≥ 1.5) doğrusal artış +0.0377 NBR/yıl (p=1.6e-33); bu hızla yangın öncesine ~8. yılda ulaşılır (artış yavaşlarsa daha geç)
+
+Orta-düşük şiddet  (n=77, yangın öncesi NBR=0.428, son gözlem t=5.1 yıl)
+  model: A=1.000  tau=18.94 yıl  N0=-0.012
+  → doygunluk modeli GÜVENİLİR DEĞİL: tavan A (1.000) sınırına dayandı — gözlem aralığında doygunluk yok
+  └─ ilk yıldan sonra (t ≥ 1.5) doğrusal artış +0.0497 NBR/yıl (p=1.2e-40); bu hızla yangın öncesine ~9. yılda ulaşılır (artış yavaşlarsa daha geç)
+
+Orta-yüksek şiddet  (n=77, yangın öncesi NBR=0.391, son gözlem t=5.1 yıl)
+  model: A=0.296  tau=3.28 yıl  N0=-0.166
+  → BELİRSİZ: model tavanı (A=0.296) yangın öncesinin (0.391) altında buluyor, ancak ilk yıldan sonra artış anlamlı biçimde sürüyor; mevcut veri doygunluk düzeyini belirlemeye yetmiyor — plato bulgusu desteklenmiyor
+  └─ ilk yıldan sonra (t ≥ 1.5) doğrusal artış +0.0464 NBR/yıl (p=9.2e-39); bu hızla yangın öncesine ~9. yılda ulaşılır (artış yavaşlarsa daha geç)
+
+Yüksek şiddet  (n=77, yangın öncesi NBR=0.502, son gözlem t=5.1 yıl)
+  model: A=0.285  tau=1.81 yıl  N0=-0.345
+  → BELİRSİZ: model tavanı (A=0.285) yangın öncesinin (0.502) altında buluyor, ancak ilk yıldan sonra artış anlamlı biçimde sürüyor; mevcut veri doygunluk düzeyini belirlemeye yetmiyor — plato bulgusu desteklenmiyor
+  └─ ilk yıldan sonra (t ≥ 1.5) doğrusal artış +0.0528 NBR/yıl (p=1.3e-38); bu hızla yangın öncesine ~10. yılda ulaşılır (artış yavaşlarsa daha geç)
+
+Kaydedildi: /mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/outputs/marmaris/tables/recovery_time.csv ve /mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/outputs/marmaris/figures/recovery_curves.png

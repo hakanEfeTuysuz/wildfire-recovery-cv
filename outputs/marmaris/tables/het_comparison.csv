@@ -1,0 +1,5 @@
+gösterge,r(yangın öncesi NBR),r(yükseklik),r(eğim),r(kuzey-güney eğim),r(dNBR (şiddet)),max |r|,koşullarla açıklanan varyans (mekansal CV R²)
+Het (koşullu sapma),0.028,0.009,0.017,-0.016,-0.045,0.045,-0.756
+Ham toparlanma (NBR artışı),-0.036,-0.01,0.024,-0.08,0.886,0.886,0.836
+Göreli toparlanma oranı,-0.386,-0.145,0.043,0.022,0.328,0.386,0.22
+2026 NBR (ham düzey),0.674,-0.071,-0.05,-0.284,-0.048,0.674,0.473

@@ -12,8 +12,9 @@ authors = [{ name = "Hakan Efe Tüysüz" }]
 requires-python = ">=3.10"
 dependencies = [
     # Veri erişimi (Microsoft Planetary Computer STAC API)
+    # wsl tarafında hata alırsanız uv kullanmayı düşünebilirsiniz.
     "pystac-client>=0.7",
-    "planetary-computer>=1.0", # Buradan itibaren yükleme sırasında hata alıyorum.
+    "planetary-computer>=1.0",
     # Coğrafi raster işleme
     "rasterio>=1.3",
     "rioxarray>=0.15",

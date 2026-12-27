@@ -104,6 +104,10 @@ EVENTS: dict[str, EventConfig] = {
         season_end="09-15",
         min_tiles=2,
         relative_orbit=107,
+        default_main_date="2026-08-31",
+        extra_dates=("2026-08-01", "2026-08-23"),
+        sun_azimuth_deg=147.1,
+        sun_elevation_deg=58.1,
     ),
 }
 

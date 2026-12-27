@@ -1,0 +1,13 @@
+blok (m),model,R² (genel ortalamaya göre),beceri skoru (eğitim ortalamasına göre)
+1000,Doğrusal,0.482,0.497
+1000,Sığ ağaç (derinlik 3),0.521,0.535
+1000,Derin ağaç (Het'te kullanılan),0.473,0.488
+2000,Doğrusal,0.418,0.539
+2000,Sığ ağaç (derinlik 3),0.466,0.577
+2000,Derin ağaç (Het'te kullanılan),0.398,0.524
+3000,Doğrusal,0.371,0.381
+3000,Sığ ağaç (derinlik 3),0.37,0.38
+3000,Derin ağaç (Het'te kullanılan),0.299,0.31
+5000,Doğrusal,-0.874,-0.555
+5000,Sığ ağaç (derinlik 3),0.214,0.348
+5000,Derin ağaç (Het'te kullanılan),0.243,0.372

@@ -1,0 +1,35 @@
+--- Copernicus DEM (yükseklik/eğim/bakı) ---
+  1 DEM karosu bulundu
+  data okunuyor: Copernicus_DSM_COG_10_N36_00_E028_00_DEM
+Hizalama kontrolü (Marmaris 2021): DEM farkı medyan 0.00 m, en büyük 0.0 m (medyan ~0 olmalı)
+  blok 1000 m, Doğrusal, 5 koşul ...
+  blok 1000 m, Doğrusal, 5 koşul + doğu-batı eğim + gölgeleme ...
+  blok 1000 m, Sığ ağaç, 5 koşul ...
+  blok 1000 m, Sığ ağaç, 5 koşul + doğu-batı eğim + gölgeleme ...
+  blok 3000 m, Doğrusal, 5 koşul ...
+  blok 3000 m, Doğrusal, 5 koşul + doğu-batı eğim + gölgeleme ...
+  blok 3000 m, Sığ ağaç, 5 koşul ...
+  blok 3000 m, Sığ ağaç, 5 koşul + doğu-batı eğim + gölgeleme ...
+
+=== 1) Aydınlanma değişkenleri modele katkı sağlıyor mu? ===
+ blok (m)    model                         koşul kümesi    R²  beceri skoru
+     1000 Doğrusal                              5 koşul 0.482         0.497
+     1000 Doğrusal 5 koşul + doğu-batı eğim + gölgeleme 0.485         0.500
+     1000 Sığ ağaç                              5 koşul 0.521         0.535
+     1000 Sığ ağaç 5 koşul + doğu-batı eğim + gölgeleme 0.523         0.536
+     3000 Doğrusal                              5 koşul 0.371         0.381
+     3000 Doğrusal 5 koşul + doğu-batı eğim + gölgeleme 0.378         0.388
+     3000 Sığ ağaç                              5 koşul 0.370         0.380
+     3000 Sığ ağaç 5 koşul + doğu-batı eğim + gölgeleme 0.379         0.388
+
+=== 2) Mevcut artığın (5 koşulu, doğrusal, 1 km) aydınlanma değişkenleriyle ilişkisi ===
+  r(artık, doğu-batı eğim) = +0.076
+  r(artık, gölgeleme)      = -0.054
+
+=== 3) Artık varyansının ölçek payları: aydınlanma değişkenleri eklenmeden / eklendikten sonra ===
+(birim: 1e-4 NBR²; sütunlar mutlak varyans katkısıdır, doğrudan karşılaştırılabilir)
+      ölçek  payı x toplam artık varyansı (önce)  payı x toplam artık varyansı (sonra)
+     < 50 m                                17.01                                 17.05
+50 m - 1 km                                43.07                                 42.89
+   1 - 3 km                                 8.95                                  9.05
+     > 3 km                                 9.06                                  8.45

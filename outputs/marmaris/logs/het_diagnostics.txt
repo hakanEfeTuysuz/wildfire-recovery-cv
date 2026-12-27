@@ -1,0 +1,60 @@
+843,965 piksel yüklendi (Marmaris 2021)
+1/4 beklenen NBR (ortalama model)...
+    mekansal CV R² = 0.473
+2/4 koşullu ölçek (|artık| modeli)...
+3/4 koşullu kantiller (7 model x 5 kat, birkaç dakika sürer)...
+    kantil 0.05
+    kantil 0.1
+    kantil 0.25
+    kantil 0.5
+    kantil 0.75
+    kantil 0.9
+    kantil 0.95
+
+=== Kantil kalibrasyonu (mekansal CV; ideal: ikisi eşit) ===
+  hedef %   5  gerçekleşen % 11.5
+  hedef %  10  gerçekleşen % 17.3
+  hedef %  25  gerçekleşen % 30.3
+  hedef %  50  gerçekleşen % 49.0
+  hedef %  75  gerçekleşen % 67.8
+  hedef %  90  gerçekleşen % 81.8
+  hedef %  95  gerçekleşen % 88.3
+  %10-%90 aralığı kapsama: %64.5 (hedef %80)
+
+=== Koşul gruplarına göre yayılım eşitliği (1,00 ideal) ===
+                  varyant  σ max/min (yangın öncesi NBR)  σ max/min (yükseklik)  σ max/min (dNBR)
+          Het-z (genel σ)                           1.63                   1.21              1.23
+        Het-σ (koşullu σ)                           1.18                   1.14              1.07
+Het-P (koşullu persentil)                           1.07                   1.08              1.06
+
+4/4 mekansal yapı (varyogram) ve yamalar...
+
+Normalleştirilmiş yarı-varyans (gamma / varyans):
+       Het-z (genel σ)  Het-σ (koşullu σ)  Het-P (koşullu persentil)
+10 m             0.146              0.174                      0.173
+20 m             0.248              0.291                      0.283
+30 m             0.315              0.365                      0.351
+50 m             0.416              0.472                      0.450
+80 m             0.513              0.569                      0.545
+120 m            0.584              0.637                      0.610
+200 m            0.671              0.716                      0.691
+300 m            0.737              0.776                      0.750
+500 m            0.808              0.841                      0.818
+800 m            0.858              0.895                      0.866
+
+Het-z (genel σ): 10 m altı pay (gürültü + alt-piksel) ≈ %15, mekansal yapılı pay ≈ %85, yaklaşık menzil ≈ 800 m
+
+Het-σ (koşullu σ): 10 m altı pay (gürültü + alt-piksel) ≈ %17, mekansal yapılı pay ≈ %83, yaklaşık menzil ≈ 800 m
+
+Het-P (koşullu persentil): 10 m altı pay (gürültü + alt-piksel) ≈ %17, mekansal yapılı pay ≈ %83, yaklaşık menzil ≈ 800 m
+
+=== Varyans bütçesi (2026 NBR'sinin toplam varyansı) ===
+  koşullarla açıklanan            %47
+  mekansal yapılı sapma (Het)     %45
+  10 m altı değişkenlik/gürültü   %8
+
+=== Geride kalan yamalar (Het-σ, 50 m ortalama < -1) ===
+  gerçek: >=1 ha yama sayısı=168, >=5 ha=28, toplam alan=710 ha (geçerli alanın %8.41'i), en büyük=51.2 ha
+  karıştırılmış (gürültü referansı): >=1 ha yama sayısı=0, >=5 ha=0, toplam alan=0 ha (geçerli alanın %0.00'i), en büyük=0.2 ha
+
+Kaydedildi: /mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/outputs/marmaris/tables/het_diagnostics.csv, /mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/outputs/marmaris/figures/het_variogram.png

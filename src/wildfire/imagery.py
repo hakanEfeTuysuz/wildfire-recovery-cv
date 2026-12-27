@@ -216,7 +216,11 @@ def read_mosaic_band(items, band, bbox=None, max_retries=6, retry_delay=5):
         last_exc = None
         for attempt in range(1, max_retries + 1):
             try:
-                href = planetary_computer.sign(it.assets[band].href)  # TAZE imza, her okumadan hemen önce
+                # sign_inplace'in eklediği eski SAS parametrelerini at;
+                # yoksa sign() sürenin dolduğuna bakmadan aynı URL'yi döndürür.
+                raw_href = it.assets[band].href.split("?", 1)[0]
+                href = planetary_computer.sign(raw_href)
+                # href = planetary_computer.sign(it.assets[band].href)  # TAZE imza, her okumadan hemen önce
                 # cache=False: açılan uzak dosyalar xarray'in dosya önbelleğinde birikmesin
                 da = rioxarray.open_rasterio(href, masked=True, cache=False).squeeze()
                 da = clip_to_bbox(da, bbox)
