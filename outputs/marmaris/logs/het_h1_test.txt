@@ -1,0 +1,21 @@
+koşullar                           beş koşul  yalnızca şiddet  yangın öncesi NBR + arazi
+hedef           blok (m) model                                                          
+2026 NBR düzeyi 1000     Doğrusal      0.482           -0.038                      0.456
+                         Sığ ağaç      0.521            0.054                      0.436
+                3000     Doğrusal      0.371           -0.039                      0.226
+                         Sığ ağaç      0.370           -0.050                      0.225
+NBR artışı      1000     Doğrusal      0.840            0.772                     -0.122
+                         Sığ ağaç      0.851            0.776                     -0.116
+                3000     Doğrusal      0.806            0.758                     -0.295
+                         Sığ ağaç      0.712            0.708                     -0.376
+
+R² farkı ve blok bootstrap aralığı
+ blok (m)           hedef    model  R² farkı (öncesi+arazi − şiddet)  %95 alt  %95 üst
+     1000 2026 NBR düzeyi Doğrusal                             0.494    0.433    0.549
+     1000 2026 NBR düzeyi Sığ ağaç                             0.382    0.331    0.426
+     1000      NBR artışı Doğrusal                            -0.893   -0.942   -0.845
+     1000      NBR artışı Sığ ağaç                            -0.892   -0.949   -0.836
+     3000 2026 NBR düzeyi Doğrusal                             0.265    0.029    0.455
+     3000 2026 NBR düzeyi Sığ ağaç                             0.276    0.155    0.392
+     3000      NBR artışı Doğrusal                            -1.052   -1.276   -0.895
+     3000      NBR artışı Sığ ağaç                            -1.084   -1.275   -0.935
