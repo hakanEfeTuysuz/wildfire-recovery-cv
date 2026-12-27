@@ -1,0 +1,2 @@
+# Satır sonları her bilgisayarda aynı kalsın (Windows/WSL dahil)
+* text=auto eol=lf

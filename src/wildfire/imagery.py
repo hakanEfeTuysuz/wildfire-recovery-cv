@@ -54,7 +54,6 @@ def get_catalog():
     return _catalog
 
 
-
 def clip_to_bbox(da, bbox=None):
     if bbox is None:
         bbox = config.BBOX_4326
@@ -93,16 +92,6 @@ def _build_query(base=None):
         query["sat:relative_orbit"] = {"eq": config.EVENT.relative_orbit}
     return query or None
 
-# def get_sentinel2_items(date_str, bbox=None):
-#     if bbox is None:
-#         bbox = config.BBOX_4326
-#     search = get_catalog().search(
-#         collections=["sentinel-2-l2a"],
-#         bbox=bbox,
-#         datetime=f"{date_str}T00:00:00Z/{date_str}T23:59:59Z",
-#     )
-#     items = list(search.items())
-#     return deduplicate_items_by_tile(items)
 def get_sentinel2_items(date_str, bbox=None):
     if bbox is None:
         bbox = config.BBOX_4326
@@ -115,24 +104,6 @@ def get_sentinel2_items(date_str, bbox=None):
     items = list(search.items())
     return deduplicate_items_by_tile(items)
 
-# def get_dates_in_window(year, start_mmdd=None, end_mmdd=None, bbox=None, cloud_thresh=20):
-#     if start_mmdd is None:
-#         start_mmdd = config.EVENT.season_start
-#     if end_mmdd is None:
-#         end_mmdd = config.EVENT.season_end
-#     if bbox is None:
-#         bbox = config.BBOX_4326
-#     search = get_catalog().search(
-#         collections=["sentinel-2-l2a"],
-#         bbox=bbox,
-#         datetime=f"{year}-{start_mmdd}/{year}-{end_mmdd}",
-#         query={"eo:cloud_cover": {"lt": cloud_thresh}},
-#     )
-#     items = list(search.items())
-#     by_date = defaultdict(list)
-#     for it in items:
-#         by_date[it.datetime.date()].append(it)
-#     return sorted((d, deduplicate_items_by_tile(its)) for d, its in by_date.items())
 
 def get_dates_in_window(year, start_mmdd=None, end_mmdd=None, bbox=None, cloud_thresh=20):
     if start_mmdd is None:
@@ -153,24 +124,6 @@ def get_dates_in_window(year, start_mmdd=None, end_mmdd=None, bbox=None, cloud_t
         by_date[it.datetime.date()].append(it)
     return sorted((d, deduplicate_items_by_tile(its)) for d, its in by_date.items())
 
-
-# def find_best_august_date(year, cloud_thresh=20, bbox=None):
-#     if bbox is None:
-#         bbox = config.BBOX_4326
-#     search = get_catalog().search(
-#         collections=["sentinel-2-l2a"],
-#         bbox=bbox,
-#         datetime=f"{year}-08-01/{year}-08-31",
-#         query={"eo:cloud_cover": {"lt": cloud_thresh}},
-#     )
-#     items = list(search.items())
-#     if not items:
-#         return None, []
-#     by_date = defaultdict(list)
-#     for it in items:
-#         by_date[it.datetime.date()].append(it)
-#     best_date = min(by_date, key=lambda d: min(i.properties["eo:cloud_cover"] for i in by_date[d]))
-#     return best_date, deduplicate_items_by_tile(by_date[best_date])
 
 def find_best_august_date(year, cloud_thresh=20, bbox=None):
     if bbox is None:
@@ -220,8 +173,6 @@ def read_mosaic_band(items, band, bbox=None, max_retries=6, retry_delay=5):
                 # yoksa sign() sürenin dolduğuna bakmadan aynı URL'yi döndürür.
                 raw_href = it.assets[band].href.split("?", 1)[0]
                 href = planetary_computer.sign(raw_href)
-                # href = planetary_computer.sign(it.assets[band].href)  # TAZE imza, her okumadan hemen önce
-                # cache=False: açılan uzak dosyalar xarray'in dosya önbelleğinde birikmesin
                 da = rioxarray.open_rasterio(href, masked=True, cache=False).squeeze()
                 da = clip_to_bbox(da, bbox)
                 da = da.load()

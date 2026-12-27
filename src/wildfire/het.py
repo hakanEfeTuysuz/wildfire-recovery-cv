@@ -4,7 +4,6 @@ import numpy as np
 from scipy import ndimage
 from sklearn.ensemble import HistGradientBoostingRegressor
 
-# from wildfire.config import RECOVERY_DATASET, PIPELINE_VERSION
 from wildfire import config
 from wildfire.config import PIPELINE_VERSION
 
@@ -13,20 +12,8 @@ K = 5
 MAX_TRAIN = 400_000
 SEED = 42
 
-# het_reliability.py / het_scales.py: veri setindeki ana tarihle aynı yazdan ek tarihler
-# EXTRA_DATES = ["2026-07-24", "2026-08-03"]
 EXTRA_DATES = list(config.EVENT.extra_dates)
 
-# def load_dataset(path=RECOVERY_DATASET):
-#     d = np.load(path)
-#     d = {k: d[k] for k in d.files}
-#     version = int(d["pipeline_version"]) if "pipeline_version" in d else None
-#     if version != PIPELINE_VERSION:
-#         print(f"⚠ UYARI: {path} güncel işleme sürümüyle (v{PIPELINE_VERSION}) üretilmemiş "
-#               f"(dosyadaki: {'yok' if version is None else f'v{version}'}); sonuçlar eski "
-#               "(ör. ofset düzeltmesi öncesi) veriye dayanıyor olabilir. "
-#               "Önce analyze_recovery_drivers.py'yi çalıştırın.\n")
-#     return d
 
 def load_dataset(path=None):
     if path is None:
@@ -41,22 +28,6 @@ def load_dataset(path=None):
               "Önce analyze_recovery_drivers.py'yi çalıştırın.\n")
     return d
 
-# def main_date(d):
-#     """Veri setindeki hedef (2026) görüntünün tarihi; eski npz dosyalarında yoksa varsayılan."""
-#     return str(d["nbr_2026_date"]) if "nbr_2026_date" in d else "2026-08-20"
-
-# def main_date(d):
-#     """Veri setindeki hedef yıl görüntüsünün tarihi; eski npz dosyalarında olay varsayılanı."""
-#     key = f"nbr_{config.EVENT.target_year}_date"
-#     if key in d:
-#         return str(d[key])
-#     if "nbr_2026_date" in d:   # eski npz uyumluluğu
-#         return str(d["nbr_2026_date"])
-#     if config.EVENT.default_main_date is not None:
-#         return config.EVENT.default_main_date
-#     raise KeyError(
-#         f"Veri setinde '{key}' yok ve {config.EVENT.name} için default_main_date tanımlanmamış."
-#     )
 
 def _pick_array(d, canonical, year_key, legacy_key):
     for k in (canonical, year_key, legacy_key):
@@ -96,10 +67,6 @@ def prev_date(d):
             return str(d[k])
     return "?"
 
-# def extra_dates(d):
-#     """Güvenilirlik analizi için ek tarihler; ana tarihle çakışan atılır (aksi halde aynı
-#     görüntü kendisiyle karşılaştırılır ve r = 1 güvenilirliği yapay olarak şişirir)."""
-#     return [dt for dt in EXTRA_DATES if dt != main_date(d)]
 
 def extra_dates(d):
     """Güvenilirlik analizi için ek tarihler; ana tarihle çakışan atılır."""
