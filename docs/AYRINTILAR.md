@@ -74,14 +74,17 @@ Beklenen değer, komşu pikseller arasındaki benzerlikten kaynaklanan bilgi sı
 ```
 wildfire-recovery-cv/
 ├── src/wildfire/                    # Ortak kod (kurulabilir paket)
-│   ├── config.py                    # Dosya yolları, çalışma alanı (BBOX), referans tarihler, PIPELINE_VERSION
+│   ├── cli.py                       # `wildfire <yangın>` komutu: adımları sırayla çalıştırır, süre/CPU/bellek ölçer
+│   ├── events.py                    # Yangın tanımları: tarihler, sınırlar, kontrolden çıkarılan bölgeler, PIPELINE_VERSION
+│   ├── config.py                    # Seçilen yangının dosya yolları ve tarihleri (WILDFIRE_EVENT)
+│   ├── console.py                   # Renkli konsol iletileri
 │   ├── severity.py                  # USGS dNBR şiddet eşikleri, etiketleri, renkleri
 │   ├── imagery.py                   # STAC erişimi, ofset düzeltmesi, maskeleme, mozaikleme, DEM, load_fire_reference()
 │   ├── het.py                       # Het için mekansal katlar, OOF tahmin, persentil ve tanılama yardımcıları
 │   ├── recovery.py                  # Doygunluk eğrisi, toparlanma süresi ve model yeterlilik kontrolleri
 │   └── metrics.py                   # RdNBR, RRI, R80P, YrYr ve T80 yardımcıları
 ├── scripts/                         # Çalıştırılan betikler (aşama sırasıyla)
-│   ├── run_pipeline.py              # Bütün adımları sırayla çalıştırır, süre/CPU/bellek ölçer
+│   ├── run_pipeline.py              # `wildfire` komutunun eski biçimi (cli.py'yi çağırır)
 │   ├── benchmark_dense_date.py      # Yoğun serinin tarih başına maliyetini ölçer
 │   ├── list_scenes.py               # (keşif) bölgedeki uygun görüntüleri listeler
 │   ├── 1_severity/
@@ -113,7 +116,7 @@ wildfire-recovery-cv/
 ├── tests/                           # pytest birim testleri (ağ gerektirmez)
 ├── docs/diagrams/                   # Mimari, veri akış ve UML şemaları (.dot kaynak, .png/.svg)
 ├── data/interim/                    # Büyük ara veriler: dNBR ve medyan referans GeoTIFF'leri, npz'ler, NBR önbellekleri (git'e eklenmez)
-├── outputs/
+├── outputs/<yangın>/                # manavgat/, marmaris/
 │   ├── figures/                     # Haritalar ve grafikler (.png)
 │   ├── tables/                      # Sonuç tabloları (.csv)
 │   ├── logs/                        # Uzun süren analizlerin konsol çıktıları (.txt)
@@ -126,11 +129,11 @@ wildfire-recovery-cv/
 
 ## Kullanım
 
-Paket kurulduktan sonra betikler **herhangi bir dizinden** çalıştırılabilir; tüm okuma/yazma yolları `src/wildfire/config.py` içinde depo köküne göre tanımlıdır. Önerilen sıra ve bağımlılıklar:
+Paket kurulduktan sonra betikler **herhangi bir dizinden** çalıştırılabilir; tüm okuma/yazma yolları `src/wildfire/config.py` içinde depo köküne göre tanımlıdır. Betikler tek tek çalıştırıldığında yangın `WILDFIRE_EVENT` ortam değişkeniyle seçilir (ör. `WILDFIRE_EVENT=marmaris python ...`); yazılmazsa Manavgat kullanılır. Önerilen sıra ve bağımlılıklar:
 
 ```bash
 # 1) Yanık alanı ve şiddet
-python scripts/1_severity/compute_dnbr.py               # → data/interim/dnbr_manavgat_2021.tif
+python scripts/1_severity/compute_dnbr.py               # → data/interim/<yangın>/dnbr_<yangın>_2021.tif
 python scripts/1_severity/classify_severity.py          # dnbr .tif dosyasını kullanır
 
 # 2) Zaman serileri ve toparlanma süresi
@@ -140,7 +143,7 @@ python scripts/2_timeseries/build_prefire_baseline.py   # 12 görüntü (~22 dk)
 python scripts/2_timeseries/estimate_recovery_time.py   # yoğun seriyi kullanır
 
 # 3) Toparlanma sürücüleri ve tahmin modeli
-python scripts/3_drivers/analyze_recovery_drivers.py    # → data/interim/recovery_dataset.npz
+python scripts/3_drivers/analyze_recovery_drivers.py    # → data/interim/<yangın>/recovery_dataset.npz
 python scripts/3_drivers/model_recovery.py
 python scripts/3_drivers/recovery_metrics.py            # yıllık/yoğun seri ve npz'yi kullanır
 
@@ -154,20 +157,20 @@ python scripts/4_het/het_scales.py                      # het_reliability.py ön
 python scripts/4_het/het_illumination.py
 
 # 5) CBS çıktısı (het_method.py'nin piksel çıktısını kullanır)
-python scripts/5_export/export_geopackage.py            # → outputs/gis/manavgat_2021.gpkg
+python scripts/5_export/export_geopackage.py            # → outputs/<yangın>/gis/<yangın>_2021.gpkg
 ```
 
 Tüm adımları tek komutla, sırayla ve ölçümlü çalıştırmak için:
 
 ```bash
-python scripts/run_pipeline.py                            # tüm adımlar
-python scripts/run_pipeline.py --from het_method          # bir adımdan başlayarak
-python scripts/run_pipeline.py --skip build_dense_timeseries
+wildfire manavgat                                # tüm adımlar
+wildfire manavgat --from het_method              # bir adımdan başlayarak
+wildfire marmaris --skip build_dense_timeseries
 ```
 
-Yukarıda "(ek)" ile işaretlenen dört betik `run_pipeline.py` içinde değildir; ana adımlar bittikten sonra ayrı çalıştırılır (`het_unburned.py` ilk seferde görüntü indirir).
+Yukarıda "(ek)" ile işaretlenen dört betik `wildfire` komutunun içinde değildir; ana adımlar bittikten sonra ayrı çalıştırılır (`het_unburned.py` ilk seferde görüntü indirir).
 
-Her adımın konsol çıktısı `outputs/logs/<adım>.txt` dosyasına; süre, CPU süresi ve en yüksek bellek kullanımı `outputs/tables/performance.csv` dosyasına yazılır. Bir adım hata verirse çalıştırma durur.
+Her adımın konsol çıktısı `outputs/<yangın>/logs/<adım>.txt` dosyasına; süre, CPU süresi ve en yüksek bellek kullanımı `outputs/<yangın>/tables/performance.csv` dosyasına yazılır. Bir adım hata verirse çalıştırma durur.
 
 ## Testler
 
@@ -178,7 +181,7 @@ pytest
 
 Birim testleri ağ erişimi gerektirmez; uzak okuma fonksiyonları sahte verilerle değiştirilir ve paket birkaç saniyede biter. Testler şunları sınar:
 - **severity:** USGS eşikleri ve sınır değerler, NaN pikseller, kapsama eşiği, kontrol sınıfı seçimi.
-- **imagery:** işleme sürümüne ve tarihe göre ofset kararı, ofsetin uygulanıp sıfırda kırpılması, sınıflandırma bandına ofset uygulanmaması, 403 benzeri hatalarda artan beklemeyle yeniden deneme, NBR formülü, SCL nodata maskesi, kapsama dışı piksellerin hizalamadan sonra geçersiz kalması.
+- **imagery:** işleme sürümüne ve tarihe göre ofset kararı, ofsetin uygulanıp sıfırda kırpılması, sınıflandırma bandına ofset uygulanmaması, 403 benzeri hatalarda artan beklemeyle yeniden deneme, NBR formülü, SCL nodata maskesi, kapsama dışı piksellerin hizalamadan sonra geçersiz kalması, sonradan yanan bölgelerin yalnızca kontrol sınıfından çıkarılması.
 - **het:** her pikselin tek bir kata düşmesi, test bloğu ve 3×3 komşularının eğitimden çıkarılması, küçük blok hatası, OOF tahmin, beceri skoru referansı, kantilden persentil, yayılım oranı, NaN'a dayanıklı düzleştirme, sürüm uyarısı.
 - **recovery:** analitik dönüş süresi, bilinen parametrelerin geri kazanılması, doğrusal artışın model süresi olarak raporlanmaması, gerçek platonun tanınması, sınıra dayanan tavanın işaretlenmesi.
 - **metrics:** RdNBR'nin literatür ölçeği ve küçük paydanın sınırlanması, RRI/R80P'nin y+4 ve y+5'in büyüğünü kullanması ve eksik yılı tolere etmesi, kayıp yoksa tanımsız olması, YrYr, T80 için eşik geçiş zamanının ara değerlenmesi, anlamsız veya azalan trendde süre verilmemesi.
@@ -199,7 +202,7 @@ Testlerin eski hataları yakaladığı, hatalar koda geçici olarak geri konular
 
 ## Ölçülen süre ve bellek
 
-Ölçümler (`outputs/tables/performance.csv`; 16 çekirdekli CPU, 15 GB RAM, ev internet bağlantısı, Aralık 2026):
+Ölçümler (Manavgat; 16 çekirdekli CPU, 15 GB RAM, ev internet bağlantısı, Aralık 2026):
 
 | Adım | Süre | CPU süresi | Tepe bellek | Ağ |
 |---|---|---|---|---|
@@ -223,7 +226,7 @@ Testlerin eski hataları yakaladığı, hatalar koda geçici olarak geri konular
 
 \* yalnızca yerel GeoTIFF'i okur; \** ek tarihler önbellekten okundu (ilk çalıştırmada indirme süresi eklenir); \*\*\* ölçüm sırasında bağlantı kesintileri yaşandı, normal koşulda daha kısadır.
 
-- **Darboğaz ağ.** İndirme yapan adımlarda CPU süresi duvar saatinin %7–32'si kadardır; süre büyük ölçüde görüntü okumayı bekleyerek geçer. Yoğun seride bir tarihin işlenmesinin %98'i bant okumadır (`outputs/tables/performance_dense_date.csv`: okuma 96–151 s, hizalama 1,5 s, sınıf ortalamaları 1 s).
+- **Darboğaz ağ.** İndirme yapan adımlarda CPU süresi duvar saatinin %7–32'si kadardır; süre büyük ölçüde görüntü okumayı bekleyerek geçer. Yoğun seride bir tarihin işlenmesinin %98'i bant okumadır (`outputs/manavgat/tables/performance_dense_date.csv`: okuma 96–151 s, hizalama 1,5 s, sınıf ortalamaları 1 s).
 - **Hesaplama adımları çok çekirdekli çalışır.** Model ve Het adımlarında CPU süresi duvar saatinin 5–14 katıdır (Random Forest ve gradient boosting paralel).
 - **En yüksek bellek** 5,6 GB'tır (compute_dnbr); diğer adımlar en fazla 3,2 GB kullanır; 8 GB RAM'li bir bilgisayar yeterli olmalıdır.
 - Yoğun seri dışında bütün pipeline yaklaşık 70 dakikada biter (tablodaki sürelerin toplamı).
@@ -253,9 +256,9 @@ Testlerin eski hataları yakaladığı, hatalar koda geçici olarak geri konular
 | `tables/het_h1_test.csv`, `tables/het_h1_difference.csv` | het_h1_test | Koşul gruplarının R² değerleri ve farkın blok bootstrap aralığı |
 | `tables/het_model_year.csv` | het_model_year | Modeller ve yıllar arasında Het karşılaştırması |
 | `tables/het_unburned.csv` | het_unburned | Yanmış ve yanmamış alanda beklenen NBR'den sapma |
-| `gis/manavgat_2021.gpkg` | export_geopackage | `siddet_poligonlari` ve `toparlanma_100m` katmanları (EPSG:32636) |
+| `gis/<yangın>_2021.gpkg` | export_geopackage | `siddet_poligonlari` ve `toparlanma_100m` katmanları (EPSG:32636) |
 
-Tüm yollar `outputs/` altındadır. `data/interim/` içindeki dNBR GeoTIFF, `recovery_dataset.npz` ve `nbr_cache_*.npy` dosyaları büyük oldukları için depoya eklenmez (`.gitignore`).
+Tüm yollar `outputs/<yangın>/` altındadır. `data/interim/<yangın>/` içindeki dNBR GeoTIFF, `recovery_dataset.npz` ve `nbr_cache_*.npy` dosyaları büyük oldukları için depoya eklenmez (`.gitignore`).
 
 ## Bulgular (tam hâli)
 
@@ -321,7 +324,7 @@ Yangın öncesi referans olarak 2018–2020 yaz medyanı kullanıldığında (`t
 - Koşullu ölçek kullanan Het-σ, yayılımı koşul grupları arasında eşitler (σ max/min = 1,02–1,13; Het-z için 1,14–1,51).
 - Beklenen değer modelinin mekansal CV R²'si 0,31'dir. Ham %10–%90 aralığı %71 kapsar (hedef %80); konformal düzeltmeyle rastgele bloklarda %79'a, batıdan doğuya aktarımda %75'e çıkar.
 
-**Ek analizler** (konsol çıktıları `outputs/logs/` içinde):
+**Ek analizler** (konsol çıktıları `outputs/manavgat/logs/` içinde):
 - **Şiddet mi, yangın öncesi durum mu?** 2026 NBR düzeyinde yangın öncesi NBR ve arazi, yalnızca şiddetten daha başarılıdır (1 km bloklarda doğrusal model: R² 0,32 ve 0,08; farkın %95 aralığı 0,23–0,27). 3 km bloklarda sığ ağaç modelinde ise aralık sıfırı içerir (−0,04–0,14). NBR artışında sonuç tersine döner (0,14 ve 0,79); bunun bir bölümü, dNBR ile artışın aynı yangın sonrası NBR'yi içermesinden gelir.
 - **Ardışık yıllar:** 28.08.2025 ve 20.08.2026 Het haritaları arasında r = 0,88 (piksel) ve 0,91 (100 m). 2025'te Het < −1 olan 100 m hücrelerin %73'ü 2026'da da öyledir (rastgele beklenen %10). NBR düzeyinin kendisi de iki yıl arasında benzerdir (r = 0,92) ve iki hesap aynı yangın öncesi görüntüyü kullanır.
 - **Doğrusal model:** Ağaç modeliyle hesaplanan Het ile r = 0,91 (piksel) ve 0,92 (100 m); geride görünen hücrelerin yaklaşık dörtte biri değişir. 1 km bloklarda R² 0,33 (ağaç: 0,30).
@@ -330,9 +333,9 @@ Yangın öncesi referans olarak 2018–2020 yaz medyanı kullanıldığında (`t
 
 | | |
 |---|---|
-| ![dNBR](../outputs/figures/dnbr_preview.png) | ![Şiddet](../outputs/figures/severity_classified.png) |
-| ![Zaman serisi](../outputs/figures/recovery_timeseries.png) | ![Toparlanma eğrileri](../outputs/figures/recovery_curves.png) |
-| ![Sürücüler](../outputs/figures/recovery_vs_baseline_vigor.png) | ![Het haritası](../outputs/figures/het_map.png) |
+| ![dNBR](../outputs/manavgat/figures/dnbr_preview.png) | ![Şiddet](../outputs/manavgat/figures/severity_classified.png) |
+| ![Zaman serisi](../outputs/manavgat/figures/recovery_timeseries.png) | ![Toparlanma eğrileri](../outputs/manavgat/figures/recovery_curves.png) |
+| ![Sürücüler](../outputs/manavgat/figures/recovery_vs_baseline_vigor.png) | ![Het haritası](../outputs/manavgat/figures/het_map.png) |
 
 ## Sentinel-2 radyometrik ofset düzeltmesi ve diğer düzeltmeler
 

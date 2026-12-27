@@ -230,7 +230,7 @@ Haritanın mekânsal çıktısını zaman boyutu ve istatistiksel tanı özetler
 
 ### Kullanılan CSV dosyaları
 
-`outputs/tables/` altındaki 20 CSV'nin tamamı yerine ilk sürüm için çekirdek **5 dosya** (`28.377` bayt ≈ **`27,71 KB`**) `web/data/` içine kopyalandı:
+`outputs/manavgat/tables/` altındaki 20 CSV'nin tamamı yerine ilk sürüm için çekirdek **5 dosya** (`28.377` bayt ≈ **`27,71 KB`**) `web/data/` içine kopyalandı:
 
 | Dosya | Boyut | Satır | Paneldeki görevi |
 | :--- | :---: | :---: | :--- |
@@ -261,7 +261,7 @@ Sekme veya filtre her değiştiğinde `mountChart` önceki grafik örneğini `.d
 
 ### Hariç tutulan CSV dosyaları
 
-İlk sürümü sade tutmak için `outputs/tables/` altındaki diğer 15 dosya web paketine alınmamıştır:
+İlk sürümü sade tutmak için `outputs/manavgat/tables/` altındaki diğer 15 dosya web paketine alınmamıştır:
 - **İleride "Tanı / Detay" sekmesine eklenebilir (11 dosya):** `curve_comparison.csv`, `prefire_baseline.csv`, `het_skill_curve.csv`, `het_reliability.csv`, `het_unburned.csv`, `het_scales.csv`, `het_model_year.csv`, `het_diagnostics.csv`, `het_h1_difference.csv`, `het_illumination_scales.csv`, `het_illumination_skill.csv`.
 - **Dahil edilmeyecek (4 dosya):** `recovery_timeseries.csv` (`_dense` dosyasının tekrarı), `performance.csv` ve `performance_dense_date.csv` (yalnızca kod çalışma süresi/bellek ölçümleri), `recovery_metrics_pixels.csv` (web arayüzü için gerekli olmayan küçük yardımcı çıktı).
 
@@ -271,7 +271,7 @@ Sekme veya filtre her değiştiğinde `mountChart` önceki grafik örneğini `.d
 
 Üretilen WebP döşemelerinin tersleme, kayma veya renk eşleme hatası içermediğini doğrulamak için 4 adımlı kontrol uygulanır:
 
-1. **Referans görsel karşılaştırması:** `outputs/figures/het_map.png` ile web haritasındaki `Het` katmanının kızıl/yeşil yoğunluk kümelerinin (ör. kuzeydeki kızıl yamalar ile merkez ve doğudaki koyu yeşil kümeler) konumca örtüşmesi kontrol edilir.
+1. **Referans görsel karşılaştırması:** `outputs/manavgat/figures/het_map.png` ile web haritasındaki `Het` katmanının kızıl/yeşil yoğunluk kümelerinin (ör. kuzeydeki kızıl yamalar ile merkez ve doğudaki koyu yeşil kümeler) konumca örtüşmesi kontrol edilir.
 2. **Noktasal koordinat – QGIS eşleşmesi:** Tarayıcı konsolunda (F12) `map.on('click', e => console.log(e.latlng.lng.toFixed(5) + ', ' + e.latlng.lat.toFixed(5)));` çalıştırılarak koyu kızıl ve koyu yeşil birer nokta alınır. QGIS'te `toparlanma_100m` katmanı `EPSG:4326` görünümünde açılıp **Kimlik Göster (Identify)** ile aynı noktada kızıl için `het < −1`, yeşil için `het > +1` olduğu doğrulanır.
 3. **İstatistiksel tutarlılık:** Öznitelik tablosunda `het < −2` ve `het > +2` filtreleriyle iki uç grubun `nbr_2026` dağılımlarının beklenen yönde ayrıştığı gözlenir.
 4. **Uydu görüntüsü bağlam kontrolü:** Aynı uç noktaların güncel uydu görüntüsünde kayaç, yol, tarla veya yapılaşma gibi doğal olmayan yüzey değişimlerinden kaynaklanıp kaynaklanmadığı incelenir.
@@ -343,8 +343,8 @@ Ardından tarayıcıda `http://localhost:8000` adresini açın. Stil veya betik 
 
 ### Analiz ve bilimsel görselleştirme
 
-- [ ] `outputs/tables/` altındaki 11 ek tanı CSV'si (`curve_comparison.csv`, `prefire_baseline.csv`, `het_skill_curve.csv`, `het_reliability.csv`, `het_unburned.csv`, `het_scales.csv`, `het_model_year.csv`, `het_diagnostics.csv`, `het_h1_difference.csv`, `het_illumination_scales.csv`, `het_illumination_skill.csv`) için ayrı bir **Tanı / Doğrulama** sekmesi eklemek.
-- [ ] `outputs/figures/` içindeki statik şekilleri (ör. `het_variogram.png`, `recovery_vs_baseline_vigor.png`) panel içinde açılabilir önizleme (modal) ile bağlamak.
+- [ ] `outputs/manavgat/tables/` altındaki 11 ek tanı CSV'si (`curve_comparison.csv`, `prefire_baseline.csv`, `het_skill_curve.csv`, `het_reliability.csv`, `het_unburned.csv`, `het_scales.csv`, `het_model_year.csv`, `het_diagnostics.csv`, `het_h1_difference.csv`, `het_illumination_scales.csv`, `het_illumination_skill.csv`) için ayrı bir **Tanı / Doğrulama** sekmesi eklemek.
+- [ ] `outputs/manavgat/figures/` içindeki statik şekilleri (ör. `het_variogram.png`, `recovery_vs_baseline_vigor.png`) panel içinde açılabilir önizleme (modal) ile bağlamak.
 - [ ] `toparlanma_100m` katmanında `het < −1` / `het > +1` uç noktalar için QGIS + uydu görüntüsü doğrulama örneklerini bu belgeye eklemek.
 - [ ] Yöntem ve sınırlılıklar (su/bulut maskeleme, +1000 Sentinel-2 ofset düzeltmesi, saha doğrulama eksikliği) için panel içine kısa bir "Hakkında / Yöntem" sekmesi koymak.
 - [ ] Ziyaretçilerin haritada incelenen istatistik özetlerini ve aktif katmanın renk tablosunu doğrudan CSV/PNG olarak indirebilmesini sağlamak.
