@@ -1,0 +1,27 @@
+Olay: Marmaris 2021 — tarihler: 2025-08-31 ve 2026-08-31; iki yılda da geçerli piksel: 840,230 / 843,965
+2025 ağaç      R²=0.395  yayılım oranı (yangın öncesi NBR / yükseklik / dNBR): 2.00 / 1.19 / 1.31  en büyük |r|=0.051
+2025 doğrusal  R²=0.426  yayılım oranı (yangın öncesi NBR / yükseklik / dNBR): 1.89 / 1.19 / 1.26  en büyük |r|=0.042
+2026 ağaç      R²=0.411  yayılım oranı (yangın öncesi NBR / yükseklik / dNBR): 1.74 / 1.13 / 1.23  en büyük |r|=0.065
+2026 doğrusal  R²=0.468  yayılım oranı (yangın öncesi NBR / yükseklik / dNBR): 1.57 / 1.17 / 1.22  en büyük |r|=0.070
+
+              karşılaştırma  ölçek (m)     r  ikincide de geride (%)  rastgele beklenen (%)
+ağaç ve doğrusal Het (2026)         10 0.867                    72.7                   16.4
+ağaç ve doğrusal Het (2026)         50 0.881                    72.2                   13.4
+ağaç ve doğrusal Het (2026)        100 0.893                    70.3                   11.4
+ağaç ve doğrusal Het (2026)        250 0.919                    78.3                    9.1
+    2025 ve 2026 Het (ağaç)         10 0.921                    79.1                   16.3
+    2025 ve 2026 Het (ağaç)         50 0.946                    82.7                   13.2
+    2025 ve 2026 Het (ağaç)        100 0.954                    83.2                   11.5
+    2025 ve 2026 Het (ağaç)        250 0.962                    82.9                    8.7
+2025 ve 2026 Het (doğrusal)         10 0.926                    79.6                   16.4
+2025 ve 2026 Het (doğrusal)         50 0.946                    82.6                   13.4
+2025 ve 2026 Het (doğrusal)        100 0.952                    81.0                   11.4
+2025 ve 2026 Het (doğrusal)        250 0.957                    89.8                    9.1
+    2025 ve 2026 NBR düzeyi         10 0.956                     NaN                    NaN
+    2025 ve 2026 NBR düzeyi         50 0.969                     NaN                    NaN
+    2025 ve 2026 NBR düzeyi        100 0.972                     NaN                    NaN
+    2025 ve 2026 NBR düzeyi        250 0.974                     NaN                    NaN
+    2025 ve 2026 NBR artışı         10 0.987                     NaN                    NaN
+    2025 ve 2026 NBR artışı         50 0.990                     NaN                    NaN
+    2025 ve 2026 NBR artışı        100 0.991                     NaN                    NaN
+    2025 ve 2026 NBR artışı        250 0.991                     NaN                    NaN

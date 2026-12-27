@@ -8,4 +8,4 @@ Sınıf bazlı alan (Marmaris 2021, sadece orman pikselleri):
   Yüksek şiddet            :      2,181 ha
 
 Toplam yanan orman alanı (düşük şiddet ve üzeri): 8,469 ha
-Kaydedildi: /mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/outputs/marmaris/figures/severity_classified.png
+Kaydedildi: outputs/marmaris/figures/severity_classified.png

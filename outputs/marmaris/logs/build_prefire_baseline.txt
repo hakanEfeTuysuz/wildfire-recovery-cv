@@ -102,10 +102,10 @@ Referans ızgara (Marmaris 2021): 2907 × 3034 piksel, geçerli 5,235,278
 Gözlem sayısı (piksel başına): medyan 12, en az 3 gözlemi olan piksel oranı %100.0
 
 Sınıf ortalaması: tek görüntü (2021-07-18) ve 2018-2020 yaz medyanı
-  Yanmamış            : medyan 0.320  tek görüntü 0.320  fark +0.000  (kapsama %100.0)
+  Yanmamış            : medyan 0.322  tek görüntü 0.323  fark -0.001  (kapsama %100.0)
   Düşük şiddet        : medyan 0.432  tek görüntü 0.418  fark +0.014  (kapsama %100.0)
   Orta-düşük şiddet   : medyan 0.442  tek görüntü 0.428  fark +0.014  (kapsama %100.0)
   Orta-yüksek şiddet  : medyan 0.401  tek görüntü 0.391  fark +0.010  (kapsama %100.0)
   Yüksek şiddet       : medyan 0.517  tek görüntü 0.502  fark +0.015  (kapsama %100.0)
 
-Kaydedildi: /mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/data/interim/marmaris/nbr_pre_median_2018_2020.tif ve /mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/outputs/marmaris/tables/prefire_baseline.csv
+Kaydedildi: data/interim/marmaris/nbr_pre_median_2018_2020.tif ve outputs/marmaris/tables/prefire_baseline.csv

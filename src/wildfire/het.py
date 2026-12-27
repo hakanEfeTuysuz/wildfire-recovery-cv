@@ -12,6 +12,7 @@ K = 5
 MAX_TRAIN = 400_000
 SEED = 42
 
+# het_reliability.py / het_scales.py: veri setindeki ana tarihle aynı yazdan ek tarihler
 EXTRA_DATES = list(config.EVENT.extra_dates)
 
 
@@ -75,7 +76,6 @@ def extra_dates(d):
     md = main_date(d)
     return [dt for dt in config.EVENT.extra_dates if dt != md]
 
-# öncesi değişir
 def condition_matrix(d):
     """Koşullar: yangın öncesi NBR, yükseklik, eğim, kuzey-güney eğim, dNBR."""
     return np.column_stack([

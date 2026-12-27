@@ -22,10 +22,11 @@ from pyproj import Transformer
 from rasterio.enums import Resampling
 import pystac_client
 import planetary_computer
+from rasterio.features import geometry_mask
 from planetary_computer import sas as pc_sas
 
 from wildfire import config
-from wildfire.severity import classify_severity
+from wildfire.severity import CONTROL_CLASS, classify_severity
 
 CATALOG_URL = "https://planetarycomputer.microsoft.com/api/stac/v1"
 
@@ -173,6 +174,7 @@ def read_mosaic_band(items, band, bbox=None, max_retries=6, retry_delay=5):
                 # yoksa sign() sürenin dolduğuna bakmadan aynı URL'yi döndürür.
                 raw_href = it.assets[band].href.split("?", 1)[0]
                 href = planetary_computer.sign(raw_href)
+                # cache=False: açılan uzak dosyalar xarray'in dosya önbelleğinde birikmesin
                 da = rioxarray.open_rasterio(href, masked=True, cache=False).squeeze()
                 da = clip_to_bbox(da, bbox)
                 da = da.load()
@@ -208,6 +210,8 @@ def compute_nbr_and_mask(items, bbox=None):
     scl = read_mosaic_band(items, "SCL", bbox)
     scl = scl.rio.reproject_match(nir)
     nbr = (nir - swir2) / (nir + swir2 + 1e-6)
+    # SCL'nin nodata (0) değeri masked=True ile NaN'a döner; isin(NaN) False olduğu
+    # için bu pikseller aksi halde "iyi" sayılırdı. Kapsama dışı/NaN pikselleri dışla.
     good_mask = ~scl.isin(BAD_SCL_CLASSES) & scl.notnull() & nbr.notnull()
     return nbr, good_mask
 
@@ -258,6 +262,23 @@ def get_terrain_features(target_grid, bbox=None):
     return elevation, slope_deg, dz_dy
 
 
+def exclude_from_control(severity_class, target_grid, polygons=None):
+    """Kontrol sınıfının ``polygons`` içinde kalan piksellerini -1 (geçersiz) yapar.
+
+    Poligonlar (boylam, enlem) köşelidir; varsayılan, olayın ``control_exclusions`` alanıdır.
+    Yanmış sınıflar değişmez.
+    """
+    if polygons is None:
+        polygons = config.EVENT.control_exclusions
+    if not polygons:
+        return severity_class
+    to_grid = Transformer.from_crs("EPSG:4326", target_grid.rio.crs, always_xy=True)
+    geoms = [{"type": "Polygon", "coordinates": [[to_grid.transform(*p) for p in (*poly, poly[0])]]}
+             for poly in polygons]
+    inside = geometry_mask(geoms, severity_class.shape, target_grid.rio.transform(), invert=True)
+    return np.where(inside & (severity_class == CONTROL_CLASS), np.int8(-1), severity_class)
+
+
 @dataclass
 class FireReference:
     """Yangın öncesi/sonrası referans görüntüler ve bunlardan türetilenler.
@@ -271,7 +292,7 @@ class FireReference:
     forest_mask: xr.DataArray
     valid: xr.DataArray            # öncesi & sonrası geçerli & orman/maki
     dnbr: xr.DataArray             # öncesi - sonrası, geçersiz pikseller NaN
-    severity_class: np.ndarray     # USGS sınıfı, geçersiz pikseller -1
+    severity_class: np.ndarray     # USGS sınıfı, geçersiz ve kontrolden çıkarılan pikseller -1
 
 
 def load_fire_reference(pre_date=None, post_date=None, bbox=None):
@@ -294,5 +315,5 @@ def load_fire_reference(pre_date=None, post_date=None, bbox=None):
     return FireReference(
         nbr_pre=nbr_pre, mask_pre=mask_pre, nbr_post=nbr_post, mask_post=mask_post,
         forest_mask=forest_mask, valid=valid, dnbr=dnbr,
-        severity_class=classify_severity(dnbr.values),
+        severity_class=exclude_from_control(classify_severity(dnbr.values), nbr_pre),
     )

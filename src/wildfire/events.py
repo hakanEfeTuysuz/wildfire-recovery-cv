@@ -34,7 +34,10 @@ class EventConfig:
     sun_azimuth_deg: float | None = None
     sun_elevation_deg: float | None = None
     relative_orbit: int | None = None
-    
+    # Kontrol (yanmamış) alanından çıkarılacak bölgeler: (boylam, enlem) köşeli poligonlar.
+    # İncelenen yangından sonra yanan yerler kontrol grubunda kalırsa NBR ortalamasını düşürür.
+    control_exclusions: tuple[tuple[tuple[float, float], ...], ...] = ()
+
     @property
     def fire_year(self) -> int:
         return date.fromisoformat(self.post_fire_date).year
@@ -72,6 +75,21 @@ class EventPaths:
             d.mkdir(parents=True, exist_ok=True)
 
 
+# 21 Haziran 2022 Bördübet (Marmaris) yangını. Sınır, 2021-07-18 ile 2022-08-17 arasındaki NBR
+# düşüşünden çıkarıldı ve 200 m genişletildi; resmî bir yangın sınırı değildir.
+BORDUBET_2022 = (
+    (28.0538, 36.87), (28.0579, 36.8746), (28.0666, 36.8734), (28.0715, 36.8764), (28.0784, 36.8761),
+    (28.0864, 36.8726), (28.0902, 36.8754), (28.096, 36.8756), (28.1069, 36.8855), (28.1168, 36.8852),
+    (28.1215, 36.8817), (28.1254, 36.8816), (28.1344, 36.8855), (28.1393, 36.8832), (28.1523, 36.8862),
+    (28.1599, 36.8852), (28.1781, 36.8793), (28.1875, 36.8797), (28.199, 36.8722), (28.2001, 36.8694),
+    (28.1978, 36.8655), (28.1914, 36.8625), (28.1988, 36.8557), (28.1953, 36.8514), (28.2045, 36.8494),
+    (28.2078, 36.845), (28.2009, 36.8372), (28.1926, 36.8355), (28.1851, 36.8372), (28.1767, 36.8337),
+    (28.1698, 36.8383), (28.1665, 36.8439), (28.1579, 36.8418), (28.1471, 36.8468), (28.145, 36.8451),
+    (28.1461, 36.8349), (28.1399, 36.8322), (28.1417, 36.8299), (28.1394, 36.8254), (28.135, 36.823),
+    (28.1259, 36.8235), (28.1159, 36.8294), (28.1099, 36.827), (28.0993, 36.8312), (28.0885, 36.8423),
+    (28.0874, 36.8481), (28.0583, 36.861),
+)
+
 EVENTS: dict[str, EventConfig] = {
     "manavgat": EventConfig(
         name="manavgat",
@@ -90,7 +108,6 @@ EVENTS: dict[str, EventConfig] = {
         sun_azimuth_deg=131.0,
         sun_elevation_deg=63.0,
     ),
-    
     "marmaris": EventConfig(
         name="marmaris",
         title="Marmaris 2021",
@@ -108,6 +125,7 @@ EVENTS: dict[str, EventConfig] = {
         extra_dates=("2026-08-01", "2026-08-23"),
         sun_azimuth_deg=147.1,
         sun_elevation_deg=58.1,
+        control_exclusions=(BORDUBET_2022,),
     ),
 }
 

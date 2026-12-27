@@ -10,7 +10,7 @@ from wildfire.config import (
     BASELINE_YEARS, BBOX_4326, DNBR_TIF, EVENT, INTERIM_DIR, PIPELINE_VERSION,
     PRE_FIRE_BASELINE_TIF, PRE_FIRE_DATE, PRE_PERIOD_LABEL, TABLES_DIR,
 )
-from wildfire.imagery import align_to_reference, compute_nbr_and_mask, get_dates_in_window
+from wildfire.imagery import align_to_reference, exclude_from_control, compute_nbr_and_mask, get_dates_in_window
 from wildfire.severity import BURNED_CLASSES, CONTROL_CLASS, SEVERITY_LABELS, class_means, classify_severity
 
 DATES_PER_YEAR = 4
@@ -25,7 +25,7 @@ def tiles(items):
 def main():
     ref = rioxarray.open_rasterio(DNBR_TIF, masked=True).squeeze(drop=True)
     valid = np.isfinite(ref.values)
-    severity_class = classify_severity(ref.values)
+    severity_class = exclude_from_control(classify_severity(ref.values), ref)
     n_valid = int(valid.sum())
     print(f"Referans ızgara ({EVENT.title}): {ref.shape[1]} × {ref.shape[0]} piksel, geçerli {n_valid:,}")
 
