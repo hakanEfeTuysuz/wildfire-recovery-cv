@@ -1,0 +1,51 @@
+// Şekil 3.2 - Sistemin mimari blok şeması (web sunum katmanı eklendi)
+digraph architecture {
+  graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.5, ranksep=0.45];
+  node  [shape=plain, fontname="DejaVu Sans", fontsize=10];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#444444", penwidth=1.2];
+
+  src [label=<<table border="1" cellborder="1" cellspacing="4" cellpadding="6" bgcolor="#e8f1fb" style="rounded">
+    <tr><td colspan="3" border="0"><b>Dış veri kaynakları: Microsoft Planetary Computer (STAC)</b></td></tr>
+    <tr><td bgcolor="white">Sentinel-2 L2A<br/>B08, B12, SCL</td>
+        <td bgcolor="white">ESA WorldCover 2020<br/>arazi örtüsü</td>
+        <td bgcolor="white">Copernicus DEM<br/>yükseklik</td></tr></table>>];
+
+  tests [label=<<table border="1" cellborder="0" cellpadding="6" bgcolor="#fce4ec" style="rounded">
+    <tr><td><b>tests</b><br/>85 birim testi</td></tr></table>>];
+
+  pkg [label=<<table border="1" cellborder="1" cellspacing="4" cellpadding="6" bgcolor="#eef7ee" style="rounded">
+    <tr><td colspan="3" border="0"><b>Ortak kod katmanı: wildfire paketi</b></td></tr>
+    <tr><td bgcolor="white"><b>imagery</b><br/>arama, okuma, ofset,<br/>NBR, maske, hizalama</td>
+        <td bgcolor="white"><b>severity</b><br/>şiddet sınıfları,<br/>sınıf ortalamaları</td>
+        <td bgcolor="white"><b>het</b><br/>mekansal katlar,<br/>beklenen NBR</td></tr>
+    <tr><td bgcolor="white"><b>recovery</b><br/>doygunluk eğrisi,<br/>yeterlilik kontrolü</td>
+        <td bgcolor="white"><b>metrics</b><br/>RdNBR, RRI,<br/>R80P, YrYr, T80</td>
+        <td bgcolor="white"><b>config</b><br/>yollar, alan,<br/>tarihler, sürüm</td></tr></table>>];
+
+  scripts [label=<<table border="1" cellborder="1" cellspacing="4" cellpadding="6" bgcolor="#fdf3e6" style="rounded">
+    <tr><td colspan="5" border="0"><b>Analiz katmanı: 17 adım (run_pipeline.py ile)</b></td></tr>
+    <tr><td bgcolor="white"><b>1 Şiddet</b><br/>2 adım</td>
+        <td bgcolor="white"><b>2 Zaman serisi</b><br/>4 adım</td>
+        <td bgcolor="white"><b>3 Sürücüler</b><br/>3 adım</td>
+        <td bgcolor="white"><b>4 Het</b><br/>7 adım</td>
+        <td bgcolor="white"><b>5 Dışa aktarım</b><br/>1 adım</td></tr></table>>];
+
+  store [label=<<table border="1" cellborder="1" cellspacing="4" cellpadding="6" bgcolor="#f3eefa" style="rounded">
+    <tr><td colspan="2" border="0"><b>Depolama katmanı</b></td></tr>
+    <tr><td bgcolor="white"><b>data/interim</b><br/>GeoTIFF, npz, npy (Git dışı)</td>
+        <td bgcolor="white"><b>outputs</b><br/>şekil, tablo, kayıt, GeoPackage</td></tr></table>>];
+
+  web [label=<<table border="1" cellborder="1" cellspacing="4" cellpadding="6" bgcolor="#e6f4f7" style="rounded">
+    <tr><td colspan="3" border="0"><b>Sunum katmanı: etkileşimli web haritası (web/)</b></td></tr>
+    <tr><td bgcolor="white"><b>Döşeme ve veri</b><br/>WebP XYZ (z 9–14),<br/>5 özet CSV</td>
+        <td bgcolor="white"><b>Arayüz</b><br/>Leaflet, MapLibre GL v5,<br/>OpenFreeMap, Chart.js v4</td>
+        <td bgcolor="white"><b>Yayın</b><br/>GitHub Actions,<br/>GitHub Pages</td></tr></table>>];
+
+  {rank=same; tests; pkg;}
+
+  src -> pkg       [label="  HTTPS, imzalı bağlantı"];
+  tests -> pkg     [style=dashed, label=" sınar"];
+  pkg -> scripts   [label="  import"];
+  scripts -> store [dir=both, label="  yazar / okur"];
+  store -> web     [label="  GDAL WebP + 5 özet CSV"];
+}

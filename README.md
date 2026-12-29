@@ -1,8 +1,8 @@
 # 🔥🌲 Uydu Görüntüleriyle Orman Yangını Sonrası Toparlanma Takibi
 
-### Satellite-Based Post-Wildfire Vegetation Recovery Tracking — Manavgat 2021
+### Satellite-Based Post-Wildfire Vegetation Recovery Tracking — Manavgat and Marmaris 2021
 
-2021 Manavgat yangınında yanan ormanların sonraki beş yılda nasıl toparlandığını Sentinel-2 uydu görüntüleriyle inceleyen bir Python projesi. Projenin yeni önerisi **Het (Koşullu Toparlanma Sapması)** göstergesi: Het, her alanı kendisine benzeyen alanlarla karşılaştırır ve "bu alan benzerlerine göre beklenenden iyi mi, kötü mü toparlanıyor?" sorusuna cevap verir.
+2021 Manavgat ve Marmaris yangınlarında yanan ormanların sonraki beş yılda nasıl toparlandığını Sentinel-2 uydu görüntüleriyle inceleyen bir Python projesi. Projenin yeni önerisi **Het (Koşullu Toparlanma Sapması)** göstergesi: Het, her alanı kendisine benzeyen alanlarla karşılaştırır ve "bu alan benzerlerine göre beklenenden iyi mi, kötü mü toparlanıyor?" sorusuna cevap verir.
 
 > Teknik ayrıntılar (yöntem adımları, bütün komutlar, testler, performans ölçümleri, bulguların tam hâli, düzeltilen hatalar) **[docs/AYRINTILAR.md](docs/AYRINTILAR.md)** dosyasındadır.
 >
@@ -27,12 +27,15 @@
 
 ## Kısaca sonuçlar
 
+Aksi yazılmadıkça sayılar Manavgat'a ait; Marmaris'in sonuçları [ayrı bir bölümde](#marmaris).
+
 - Yanan orman ve maki alanı yaklaşık **40.656 ha**. Bu, Gebze Teknik Üniversitesi'nin aynı yangın için bildirdiği 56.663 hektarın %72'si. Fark, tarım ve yerleşim alanlarını saymamamızdan kaynaklanıyor olabilir.
 - Beş yıl sonra (2026) hiçbir yanık sınıfı yangın öncesi düzeye dönmedi. Yanmamış ormanda da görülen genel artış çıkarıldığında bitki örtüsü yangın öncesinin yalnızca **%38–46**'sında.
 - Yangın öncesi düzeyin %80'ine dönüş (T80) bugünkü hız korunursa yangından yaklaşık **6,4–7,7 yıl** sonra gerçekleşecek.
 - Bir alanın **bugün ne kadar yeşil olduğunu** en çok yangından önceki bitki örtüsü, **yangından beri ne kadar yeşerdiğini** ise yanık şiddeti açıklıyor.
 - **Het** yangın şiddeti ve araziden neredeyse bağımsız (|r| ≤ 0,035) ve tutarlı: aynı yazın farklı günlerinde r = 0,91–0,93, 2025 ile 2026 arasında r = 0,88–0,91.
-- Bu sonuçlar tek bir yangına ait ve sahada doğrulanmadı. Het "buraya bakmaya değer" der, nedenini söylemez.
+- **Marmaris:** Het, ikinci yangında da koşullardan neredeyse bağımsız (|r| ≤ 0,045) ve yıldan yıla tutarlı (r = 0,92–0,96).
+- Sonuçlar iki yangına ait ve sahada doğrulanmadı. Het "buraya bakmaya değer" der, nedenini söylemez.
 
 ## Ne soruyoruz?
 
@@ -162,13 +165,32 @@ Bugünkü düzeyde geriye kalan yaklaşık üçte ikiyi eldeki değişkenler aç
 - **Model seçimi:** Het'i ağaç modeli yerine doğrusal modelle hesaplayınca harita çok benzer çıkıyor (r = 0,91–0,92). Doğrusal model uzak bölgelere daha iyi taşındığı için sonraki yangınlarda onu kullanmayı planlıyoruz. 5 km'lik bloklarda ise hiçbir model iyi tahmin yapamıyor (R² < 0).
 - Alanların %10'u benzerlerine göre belirgin biçimde geride (Het < −1), %11'i belirgin biçimde iyi (Het > +1). Bunlar 100 m'lik hücreler üzerinden hesaplandı.
 
+### Marmaris
+
+Aynı yöntemi 2021 Marmaris yangınına da uyguladık. Orada **8.469 ha** orman ve maki yandı.
+
+| | Manavgat | Marmaris |
+| --- | --- | --- |
+| Yanan orman ve maki alanı | 40.656 ha | 8.469 ha |
+| 2026 NBR'si, yangın öncesine göre | %58–63 | %54–73 |
+| Aynı oran, yanmamış ormandaki değişim çıkarılınca | %38–46 | %46–65 |
+| Beklenen NBR modelinin R²'si (1 km blok) | 0,31 | 0,47 |
+| Het'in koşullarla en büyük korelasyonu | 0,035 | 0,045 |
+| Het, aynı yazın farklı günleri (r) | 0,91–0,93 | 0,96–0,99 |
+| Het, 2025 ile 2026 (r) | 0,88–0,91 | 0,92–0,96 |
+| Sapma, yanmamış alana göre | %18–24 daha geniş | %41–49 daha geniş |
+
+- "Şiddet mi, yangın öncesi durum mu?" sorusunun cevabı burada da aynı: bugünkü düzeyi yangın öncesi durum ve arazi, NBR artışını şiddet daha iyi açıklıyor.
+- **2022 yangını:** Marmaris'te yanmamış saydığımız alanın bir bölümü Haziran 2022'de Bördübet yangınında yandı. Bu bölgeyi (5.725 ha, sınırın çevresindeki pay dahil) kontrol grubundan çıkardık; çıkarmasaydık toparlanma olduğundan iyi görünecekti. Yanmış alanın pikselleri ve Het bundan etkilenmiyor.
+- Her yangının modeli kendi verisiyle kuruldu. Bir yangında kurulan modelin ötekinde işe yarayıp yaramadığını henüz denemedik.
+
 ### Görseller
 
 |                                                                                                                         |                                                                                                          |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| ![dNBR](outputs/figures/dnbr_preview.png)<br>dNBR haritası: yangının etkisi                                              | ![Şiddet](outputs/figures/severity_classified.png)<br>Yanık şiddeti sınıfları                          |
-| ![Zaman serisi](outputs/figures/recovery_timeseries.png)<br>Sınıfların yıllık NBR seyri                                | ![Toparlanma eğrileri](outputs/figures/recovery_curves.png)<br>Yoğun seriye uydurulan toparlanma eğrileri |
-| ![Sürücüler](outputs/figures/recovery_vs_baseline_vigor.png)<br>Yangın öncesi bitki örtüsü ile toparlanma ilişkisi | ![Het haritası](outputs/figures/het_map.png)<br>Het haritası: beklenenden iyi ve geride kalan alanlar      |
+| ![dNBR](outputs/manavgat/figures/dnbr_preview.png)<br>dNBR haritası: yangının etkisi                                              | ![Şiddet](outputs/manavgat/figures/severity_classified.png)<br>Yanık şiddeti sınıfları                          |
+| ![Zaman serisi](outputs/manavgat/figures/recovery_timeseries.png)<br>Sınıfların yıllık NBR seyri                                | ![Toparlanma eğrileri](outputs/manavgat/figures/recovery_curves.png)<br>Yoğun seriye uydurulan toparlanma eğrileri |
+| ![Sürücüler](outputs/manavgat/figures/recovery_vs_baseline_vigor.png)<br>Yangın öncesi bitki örtüsü ile toparlanma ilişkisi | ![Het haritası](outputs/manavgat/figures/het_map.png)<br>Het haritası: beklenenden iyi ve geride kalan alanlar      |
 
 > **Önemli düzeltme:** Sentinel-2 görüntülerine 2022'den itibaren +1000 değer kayması (ofset) eklendi. İlk sürümümüz bunu düzeltmediği için 2022 sonrası NBR değerleri %30–45 düşük çıkıyordu. Bütün sonuçlar düzeltilmiş kodla yeniden üretildi; ayrıntısı [docs/AYRINTILAR.md](docs/AYRINTILAR.md) içinde.
 
@@ -207,11 +229,15 @@ pip install -r requirements.txt
 Ana analizi sırayla çalıştırmak için:
 
 ```bash
-python scripts/run_pipeline.py                              # bütün adımlar
-python scripts/run_pipeline.py --skip build_dense_timeseries  # en uzun adımı atlayarak
-python scripts/run_pipeline.py --from het_method            # belli bir adımdan başlayarak
-python scripts/run_pipeline.py --only recovery_metrics      # yalnızca bir adım
+wildfire manavgat                                # bütün adımlar
+wildfire marmaris --skip build_dense_timeseries  # en uzun adımı atlayarak
+wildfire manavgat --from het_method              # belli bir adımdan başlayarak
+wildfire marmaris --only recovery_metrics        # yalnızca bir adım
 ```
+
+Önce yangının adı yazılır: `manavgat` ya da `marmaris`. Yangınların tarihleri ve sınırları `src/wildfire/events.py` içindedir. `python scripts/run_pipeline.py manavgat ...` biçimi de çalışır.
+
+> **Depoyu daha önce indirdiyseniz:** `wildfire` komutu için `pip install -r requirements.txt` satırını yeniden çalıştırın. Eski ara dosyaları tekrar indirmemek için `data/interim/` içindekileri `data/interim/manavgat/` klasörüne taşıyın.
 
 | Aşama             | Klasör                   | Ne üretir?                                                                |
 | ------------------ | ------------------------- | -------------------------------------------------------------------------- |
@@ -219,20 +245,25 @@ python scripts/run_pipeline.py --only recovery_metrics      # yalnızca bir adı
 | 2. Zaman serisi    | `scripts/2_timeseries/` | Yıllık ve yoğun NBR serileri, 2018–2020 referansı, toparlanma süresi |
 | 3. Nedenler        | `scripts/3_drivers/`    | Tahmin modelleri, literatür göstergeleri                                 |
 | 4. Het             | `scripts/4_het/`        | Het haritası ve güvenilirlik testleri                                    |
-| 5. Dışa aktarım | `scripts/5_export/`     | `outputs/gis/manavgat_2021.gpkg`                                         |
+| 5. Dışa aktarım | `scripts/5_export/`     | `outputs/<yangın>/gis/` (GeoPackage)                                      |
 
 İlk çalıştırmada aşamalar sırayla gitmelidir, çünkü sonraki adımlar öncekilerin ürettiği dosyaları kullanır.
 
-Dört ek analiz `run_pipeline.py` içinde yer almaz; ana analiz bittikten sonra ayrı ayrı çalıştırılır:
+Dört ek analiz ana akışın içinde değildir; ana analiz bittikten sonra `--extras` ile çalıştırılır:
 
 ```bash
-python scripts/2_timeseries/compare_curves.py   # doygunluk ve lojistik eğrinin karşılaştırılması
-python scripts/4_het/het_h1_test.py             # şiddet mi, yangın öncesi durum mu?
-python scripts/4_het/het_model_year.py          # doğrusal model ve 2025–2026 karşılaştırması
-python scripts/4_het/het_unburned.py            # yanmamış alanla karşılaştırma (görüntü indirir)
+wildfire manavgat --extras                       # dört ek analizin hepsi
+wildfire marmaris --only het_h1_test             # yalnızca biri
 ```
 
-Ana analizin her adımının çıktısı `outputs/logs/` klasörüne, süre ve bellek ölçümleri `outputs/tables/performance.csv` dosyasına yazılır. Yoğun zaman serisi hariç ana analiz yaklaşık 1–1,5 saat sürer; sürenin önemli kısmı görüntü indirmeye gider. Yoğun seri tek başına 2–3 saat ekler, ama kesilirse kaldığı yerden devam eder. 8 GB bellek yeterli olmalıdır.
+| Ek analiz          | Ne yapar?                                                    |
+| ------------------ | ------------------------------------------------------------ |
+| `compare_curves` | Doygunluk ve lojistik eğriyi karşılaştırır                   |
+| `het_h1_test`    | Şiddet mi, yangın öncesi durum mu daha belirleyici, sınar     |
+| `het_model_year` | Doğrusal modeli ve 2025–2026 haritalarını karşılaştırır       |
+| `het_unburned`   | Yanmamış alanla karşılaştırır (görüntü indirir)               |
+
+Ana analizin her adımının çıktısı `outputs/<yangın>/logs/` klasörüne, süre ve bellek ölçümleri `outputs/<yangın>/tables/performance.csv` dosyasına yazılır. Yoğun zaman serisi hariç ana analiz yaklaşık 1–1,5 saat sürer; sürenin önemli kısmı görüntü indirmeye gider. Yoğun seri tek başına 2–3 saat ekler, ama kesilirse kaldığı yerden devam eder. 8 GB bellek yeterli olmalıdır.
 
 Testler ağ gerektirmez ve birkaç saniyede biter:
 
@@ -249,7 +280,7 @@ wildfire-recovery-cv/
 ├── scripts/           # Analiz adımları (1 şiddet → 2 zaman serisi → 3 nedenler → 4 Het → 5 dışa aktarım)
 ├── tests/             # Birim testleri
 ├── docs/              # Ayrıntılar, web haritası belgesi ve şemalar (mimari, veri akışı, UML)
-├── outputs/           # Sonuçlar: figures/ (grafikler), tables/ (CSV), logs/ (kayıtlar), gis/ (GeoPackage; depoda değil, kodla üretilir)
+├── outputs/           # Yangın başına bir klasör (manavgat/, marmaris/): figures/ (grafikler), tables/ (CSV), logs/ (kayıtlar), gis/ (GeoPackage; depoda değil, kodla üretilir)
 ├── data/interim/      # Büyük ara dosyalar (depoda değil, kodla yeniden üretilir)
 ├── .github/workflows/ # deploy-webmap.yml (web/ klasörünü GitHub Pages'e yayınlar)
 ├── ramps/             # Harita renk tabloları (siddet.txt, het.txt)
@@ -262,16 +293,19 @@ Her betiğin ne yaptığı ve hangi dosyayı ürettiği [docs/AYRINTILAR.md](doc
 
 **Sınırlılıklar**
 
-- Şimdilik tek bir yangın inceleniyor; sonuçların başka yangınlarda geçerli olup olmadığını bilmiyoruz.
+- Yalnızca iki yangın inceleniyor ve ikisi de aynı yaza ait; sonuçların başka yıllarda ve bölgelerde geçerli olup olmadığını bilmiyoruz.
 - NBR dolaylı bir ölçü: ağaç türünü ya da biyokütleyi doğrudan ölçmüyor. Hızlı yeşeren çalılık, orman geri gelmeden NBR'yi yükseltebilir.
 - Ağaçlandırma, toprak ve mikro iklim gibi önemli etkenler modelde yok.
 - Sahada ya da bağımsız bir veriyle doğrulama yapılmadı.
 
 **Sıradaki işler**
 
-- [ ] Yöntemi 2021'in diğer büyük yangınlarına (Marmaris, Bodrum, Köyceğiz) uygulamak.
+- [X] Yöntemi Marmaris yangınına uygulamak.
+- [ ] Bir yangında kurulan modeli ötekinde denemek.
+- [ ] Bodrum ve Köyceğiz yangınlarını eklemek.
 - [X] Sonuçları tarayıcıda gösteren etkileşimli harita (tamamlandı).
-- [ ] Tarih ve bölgeyi komut satırından seçebilmek.
+- [X] Yangını komut satırından seçebilmek (`wildfire marmaris`).
+- [ ] Marmaris'i web haritasına eklemek.
 
 ## Kaynaklar
 

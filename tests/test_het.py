@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from wildfire import het
+from wildfire import config, het
 from wildfire.config import PIPELINE_VERSION
 
 
@@ -108,10 +108,59 @@ def test_smooth_grid_ignores_nan_and_masks_low_coverage():
     assert np.nanmax(np.abs(s - 2.0)) < 1e-5
 
 
-def test_extra_dates_drops_main_date():
-    assert het.extra_dates({"nbr_2026_date": np.array("2026-08-03")}) == ["2026-07-24"]
-    assert het.extra_dates({"nbr_2026_date": np.array("2026-08-20")}) == het.EXTRA_DATES
-    assert het.main_date({}) == "2026-08-20"
+def test_main_date_and_extra_dates():
+    ev = config.EVENT
+    if ev.default_main_date is not None:
+        assert het.main_date({}) == ev.default_main_date
+    else:
+        with pytest.raises(KeyError):
+            het.main_date({})
+
+    assert het.main_date({"nbr_target_date": np.array("2026-08-03")}) == "2026-08-03"
+    assert het.main_date({"nbr_2026_date": np.array("2026-08-05")}) == "2026-08-05"
+    assert het.main_date({
+        "nbr_target_date": np.array("2026-08-03"),
+        "nbr_2026_date": np.array("2026-08-05"),
+    }) == "2026-08-03"
+
+    sample_main = ev.default_main_date or "2026-08-20" # Bu kısımdan emin değilim, beklenmedik tarihlerin sebebi olabilir.
+    expected_default = [dt for dt in ev.extra_dates if dt != sample_main]
+    assert het.extra_dates({"nbr_target_date": np.array(sample_main)}) == expected_default
+    if ev.extra_dates:
+        picked = ev.extra_dates[0]
+        assert picked not in het.extra_dates({"nbr_target_date": np.array(picked)})
+        assert picked not in het.extra_dates({"nbr_2026_date": np.array(picked)})
+
+def test_target_and_prev_nbr_keys_and_legacy_fallback():
+    new_ds = {
+        "nbr_target": np.array([0.4, 0.5], dtype="float32"),
+        "nbr_prev": np.array([0.3, 0.35], dtype="float32"),
+    }
+    np.testing.assert_allclose(het.target_nbr(new_ds), [0.4, 0.5])
+    np.testing.assert_allclose(het.prev_nbr(new_ds), [0.3, 0.35])
+    assert het.target_nbr(new_ds).dtype == np.float64
+    assert het.prev_nbr(new_ds).dtype == np.float64
+
+    legacy_ds = {
+        "nbr_2026": np.array([0.2, 0.3], dtype="float32"),
+        "nbr_2025": np.array([0.1, 0.15], dtype="float32"),
+    }
+    np.testing.assert_allclose(het.target_nbr(legacy_ds), [0.2, 0.3])
+    np.testing.assert_allclose(het.prev_nbr(legacy_ds), [0.1, 0.15])
+
+    both_ds = {
+        "nbr_target": np.array([0.6], dtype="float32"),
+        "nbr_2026": np.array([0.1], dtype="float32"),
+        "nbr_prev": np.array([0.4], dtype="float32"),
+        "nbr_2025": np.array([0.05], dtype="float32"),
+    }
+    np.testing.assert_allclose(het.target_nbr(both_ds), [0.6])
+    np.testing.assert_allclose(het.prev_nbr(both_ds), [0.4])
+
+    with pytest.raises(KeyError):
+        het.target_nbr({})
+    with pytest.raises(KeyError):
+        het.prev_nbr({})
 
 
 def test_condition_matrix_column_order():

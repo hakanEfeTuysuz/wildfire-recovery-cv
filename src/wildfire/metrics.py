@@ -1,7 +1,9 @@
 """Literatürde kullanılan yanık şiddeti ve toparlanma göstergeleri.
 
-Bütün NBR değerleri ölçeklenmemiş (−1…1) kabul edilir. Yangın yılı y = 2021'dir:
-"yangın sonrası" y yılındaki (14.08.2021) görüntü, y+4 ve y+5 ise 2025 ve 2026 yazlarıdır.
+Bütün NBR değerleri ölçeklenmemiş (−1…1) kabul edilir. Yangın yılı ``y`` için
+"yangın sonrası" ``y`` yılındaki referans görüntü, ``y+N-1`` ve ``y+N`` ise
+sırasıyla önceki ve hedef analiz yıllarının yazlarıdır (ör. 2021 yangını ve
+2026 hedef yılı için N = 5, yani 2025 ve 2026 yazları).
 
 - RdNBR (Miller ve Thode 2007): yangın öncesi bitki yoğunluğuna göre göreli dNBR.
   Özgün tanımda NBR ve dNBR 1000 ile çarpılmış olarak kullanılır:
@@ -9,9 +11,9 @@ Bütün NBR değerleri ölçeklenmemiş (−1…1) kabul edilir. Yangın yılı 
   1000·dNBR / sqrt(|NBR_önce|) demektir; literatürdeki eşiklerle aynı birimi vermesi için
   bu biçim kullanılır. |NBR_önce| < 0,001 ise payda 0,001 alınır.
 - RRI, R80P, YrYr (Frazier vd. 2018; Kennedy vd. 2012):
-    RRI  = (max(NBR_y+4, NBR_y+5) − NBR_y) / (NBR_önce − NBR_y)   kaybın geri gelen oranı
-    R80P = max(NBR_y+4, NBR_y+5) / (0,8 · NBR_önce)                ≥ 1: önceki düzeyin %80'ine dönüldü
-    YrYr = (NBR_y+5 − NBR_y) / 5                                   yıllık ortalama artış
+    RRI  = (max(NBR_y+N-1, NBR_y+N) − NBR_y) / (NBR_önce − NBR_y)   kaybın geri gelen oranı
+    R80P = max(NBR_y+N-1, NBR_y+N) / (0,8 · NBR_önce)                ≥ 1: önceki düzeyin %80'ine dönüldü
+    YrYr = (NBR_y+N − NBR_y) / N                                     yıllık ortalama artış (çağıran betik years geçer)
 - T80: NBR'nin yangın öncesi düzeyin %80'ine ilk ulaştığı süre (yıl).
 """
 import numpy as np
@@ -29,14 +31,14 @@ def rdnbr(dnbr, nbr_pre):
 
 
 def _late_max(nbr_y4, nbr_y5):
-    """y+4 ve y+5'in büyüğü; biri eksikse (NaN) diğeri kullanılır."""
+    """Ardışık iki yılın (y+N-1 ve y+N) büyüğü; biri eksikse (NaN) diğeri kullanılır."""
     y4 = np.asarray(nbr_y4, dtype="float64")
     y5 = np.asarray(nbr_y5, dtype="float64")
     return np.where(np.isnan(y4), y5, np.where(np.isnan(y5), y4, np.maximum(y4, y5)))
 
 
 def rri(nbr_pre, nbr_post, nbr_y4, nbr_y5):
-    """Toparlanma oranı: yangınla kaybedilen NBR'nin 4–5 yılda geri gelen kesri.
+    """Toparlanma oranı: yangınla kaybedilen NBR'nin y+N-1 / y+N döneminde geri gelen kesri.
     Kayıp yoksa (NBR_önce ≤ NBR_sonra) tanımsızdır (NaN)."""
     pre = np.asarray(nbr_pre, dtype="float64")
     post = np.asarray(nbr_post, dtype="float64")
@@ -46,14 +48,14 @@ def rri(nbr_pre, nbr_post, nbr_y4, nbr_y5):
 
 
 def r80p(nbr_pre, nbr_y4, nbr_y5, target=RECOVERY_TARGET):
-    """4–5 yıl sonraki NBR'nin yangın öncesi düzeyin %80'ine oranı. NBR_önce ≤ 0 ise NaN."""
+    """Hedef dönem (y+N-1 / y+N) NBR'sinin yangın öncesi düzeyin %80'ine oranı. NBR_önce ≤ 0 ise NaN."""
     pre = np.asarray(nbr_pre, dtype="float64")
     with np.errstate(divide="ignore", invalid="ignore"):
         return np.where(pre > 0, _late_max(nbr_y4, nbr_y5) / (target * pre), np.nan)
 
 
 def yryr(nbr_post, nbr_y5, years=YRYR_YEARS):
-    """Yangından sonraki 5 yılın ortalama yıllık NBR artışı."""
+    """Yangından sonraki ``years`` yılın ortalama yıllık NBR artışı."""
     return (np.asarray(nbr_y5, dtype="float64") - np.asarray(nbr_post, dtype="float64")) / years
 
 

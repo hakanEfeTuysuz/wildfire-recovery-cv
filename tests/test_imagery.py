@@ -164,3 +164,22 @@ def test_align_to_reference_respects_invalid_source_pixels():
     nbr, mask = imagery.align_to_reference(grid(np.full((3, 3), 0.2)), grid(m), reference)
     assert not mask.values[1, 1]
     assert mask.values.sum() == 8
+
+
+# --- Kontrol alanından bölge çıkarma ------------------------------------------------
+
+def test_exclude_from_control_only_drops_control_inside_polygon():
+    target = grid(np.zeros((10, 10)))
+    cls = np.full((10, 10), 2, dtype=np.int8)
+    cls[0, 0] = 6                                    # poligon içinde ama yanmış: korunur
+    to_ll = imagery.Transformer.from_crs(CRS, "EPSG:4326", always_xy=True)
+    corners = [(500_000, 4_100_000), (500_050, 4_100_000), (500_050, 4_099_950), (500_000, 4_099_950)]
+    out = imagery.exclude_from_control(cls, target, [[to_ll.transform(*c) for c in corners]])
+    assert out[0, 0] == 6
+    assert (out[:5, :5] == -1).sum() == 24
+    assert (out[5:, :] == 2).all() and (out[:, 5:] == 2).all()
+
+
+def test_exclude_from_control_without_polygons_is_unchanged():
+    cls = np.array([[2, 3], [-1, 2]], dtype=np.int8)
+    np.testing.assert_array_equal(imagery.exclude_from_control(cls, grid(np.zeros((2, 2))), []), cls)

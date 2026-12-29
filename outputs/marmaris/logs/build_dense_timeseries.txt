@@ -1,0 +1,160 @@
+--- Yangın öncesi (2021-07-18) ---
+  B08 okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SPA_20210718T230242
+  B08 okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SNA_20210718T223052
+  B12 okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SPA_20210718T230242
+  B12 okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SNA_20210718T223052
+  SCL okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SPA_20210718T230242
+  SCL okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SNA_20210718T223052
+--- ESA WorldCover (orman + maki maskesi) ---
+  map okunuyor: ESA_WorldCover_10m_2020_v100_N36E027
+--- Yangın hemen sonrası (2021-08-17) ---
+  B08 okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SPA_20210817T175749
+  B08 okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SNA_20210817T190334
+  B12 okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SPA_20210817T175749
+  B12 okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SNA_20210817T190334
+  SCL okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SPA_20210817T175749
+  SCL okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SNA_20210817T190334
+--- 2021 yaz penceresi (08-18 - 09-15) taranıyor ---
+  5 uygun tarih bulundu
+  2021-08-22 zaten işlenmiş, atlanıyor
+  2021-08-27 zaten işlenmiş, atlanıyor
+  2021-09-01 zaten işlenmiş, atlanıyor
+  2021-09-06 zaten işlenmiş, atlanıyor
+  2021-09-11 zaten işlenmiş, atlanıyor
+--- 2022 yaz penceresi (07-15 - 09-15) taranıyor ---
+  12 uygun tarih bulundu
+  2022-07-18 zaten işlenmiş, atlanıyor
+  2022-07-23 zaten işlenmiş, atlanıyor
+  2022-07-28 zaten işlenmiş, atlanıyor
+  2022-08-02 zaten işlenmiş, atlanıyor
+  2022-08-07 zaten işlenmiş, atlanıyor
+  2022-08-12 zaten işlenmiş, atlanıyor
+  2022-08-17 zaten işlenmiş, atlanıyor
+  2022-08-22 zaten işlenmiş, atlanıyor
+  2022-08-27 zaten işlenmiş, atlanıyor
+  2022-09-01 zaten işlenmiş, atlanıyor
+  2022-09-06 zaten işlenmiş, atlanıyor
+  2022-09-11 zaten işlenmiş, atlanıyor
+--- 2023 yaz penceresi (07-15 - 09-15) taranıyor ---
+  11 uygun tarih bulundu
+  2023-07-18 zaten işlenmiş, atlanıyor
+  2023-07-23 zaten işlenmiş, atlanıyor
+  2023-07-28 zaten işlenmiş, atlanıyor
+  2023-08-02 zaten işlenmiş, atlanıyor
+  2023-08-07 zaten işlenmiş, atlanıyor
+  2023-08-12 zaten işlenmiş, atlanıyor
+  2023-08-17 zaten işlenmiş, atlanıyor
+  2023-08-22 zaten işlenmiş, atlanıyor
+  2023-08-27 zaten işlenmiş, atlanıyor
+  2023-09-01 zaten işlenmiş, atlanıyor
+  2023-09-06 işleniyor (t=2.05 yıl, 1 görüntü)
+  B08 okunuyor: S2A_MSIL2A_20230906T084601_R107_T35SPA_20240825T015213
+  B12 okunuyor: S2A_MSIL2A_20230906T084601_R107_T35SPA_20240825T015213
+  SCL okunuyor: S2A_MSIL2A_20230906T084601_R107_T35SPA_20240825T015213
+    [atlandı] 2023-09-06 Düşük şiddet: kapsama %7 (< %50)
+    [atlandı] 2023-09-06 Orta-düşük şiddet: kapsama %5 (< %50)
+    [atlandı] 2023-09-06 Orta-yüksek şiddet: kapsama %4 (< %50)
+    [atlandı] 2023-09-06 Yüksek şiddet: kapsama %3 (< %50)
+--- 2024 yaz penceresi (07-15 - 09-15) taranıyor ---
+  11 uygun tarih bulundu
+  2024-07-17 zaten işlenmiş, atlanıyor
+  2024-07-22 zaten işlenmiş, atlanıyor
+  2024-07-27 zaten işlenmiş, atlanıyor
+  2024-08-01 zaten işlenmiş, atlanıyor
+  2024-08-06 zaten işlenmiş, atlanıyor
+  2024-08-11 zaten işlenmiş, atlanıyor
+  2024-08-16 zaten işlenmiş, atlanıyor
+  2024-08-21 zaten işlenmiş, atlanıyor
+  2024-08-26 zaten işlenmiş, atlanıyor
+  2024-08-31 zaten işlenmiş, atlanıyor
+  2024-09-05 zaten işlenmiş, atlanıyor
+--- 2025 yaz penceresi (07-15 - 09-15) taranıyor ---
+  19 uygun tarih bulundu
+  2025-07-17 zaten işlenmiş, atlanıyor
+  2025-07-19 zaten işlenmiş, atlanıyor
+  2025-07-22 zaten işlenmiş, atlanıyor
+  2025-07-27 zaten işlenmiş, atlanıyor
+  2025-07-29 zaten işlenmiş, atlanıyor
+  2025-08-01 zaten işlenmiş, atlanıyor
+  2025-08-06 zaten işlenmiş, atlanıyor
+  2025-08-08 zaten işlenmiş, atlanıyor
+  2025-08-11 zaten işlenmiş, atlanıyor
+  2025-08-16 zaten işlenmiş, atlanıyor
+  2025-08-18 zaten işlenmiş, atlanıyor
+  2025-08-21 zaten işlenmiş, atlanıyor
+  2025-08-26 zaten işlenmiş, atlanıyor
+  2025-08-28 zaten işlenmiş, atlanıyor
+  2025-08-31 zaten işlenmiş, atlanıyor
+  2025-09-05 zaten işlenmiş, atlanıyor
+  2025-09-07 zaten işlenmiş, atlanıyor
+  2025-09-10 zaten işlenmiş, atlanıyor
+  2025-09-15 zaten işlenmiş, atlanıyor
+--- 2026 yaz penceresi (07-15 - 09-15) taranıyor ---
+  19 uygun tarih bulundu
+  2026-07-17 zaten işlenmiş, atlanıyor
+  2026-07-22 zaten işlenmiş, atlanıyor
+  2026-07-24 zaten işlenmiş, atlanıyor
+  2026-07-27 zaten işlenmiş, atlanıyor
+  2026-08-01 zaten işlenmiş, atlanıyor
+  2026-08-03 zaten işlenmiş, atlanıyor
+  2026-08-06 zaten işlenmiş, atlanıyor
+  2026-08-11 zaten işlenmiş, atlanıyor
+  2026-08-13 zaten işlenmiş, atlanıyor
+  2026-08-16 zaten işlenmiş, atlanıyor
+  2026-08-21 zaten işlenmiş, atlanıyor
+  2026-08-23 zaten işlenmiş, atlanıyor
+  2026-08-26 işleniyor (t=5.02 yıl, 2 görüntü)
+  B08 okunuyor: S2B_MSIL2A_20260826T084559_R107_T35SPA_20260826T124909
+  B08 okunuyor: S2B_MSIL2A_20260826T084559_R107_T35SNA_20260826T124909
+  B12 okunuyor: S2B_MSIL2A_20260826T084559_R107_T35SPA_20260826T124909
+  B12 okunuyor: S2B_MSIL2A_20260826T084559_R107_T35SNA_20260826T124909
+  SCL okunuyor: S2B_MSIL2A_20260826T084559_R107_T35SPA_20260826T124909
+  SCL okunuyor: S2B_MSIL2A_20260826T084559_R107_T35SNA_20260826T124909
+  2026-08-31 işleniyor (t=5.04 yıl, 2 görüntü)
+  B08 okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SPA_20260831T140922
+  B08 okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SNA_20260831T140922
+  B12 okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SPA_20260831T140922
+  B12 okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SNA_20260831T140922
+  SCL okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SPA_20260831T140922
+  SCL okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SNA_20260831T140922
+  2026-09-02 işleniyor (t=5.04 yıl, 2 görüntü)
+  B08 okunuyor: S2A_MSIL2A_20260902T085431_R107_T35SPA_20260902T135253
+  B08 okunuyor: S2A_MSIL2A_20260902T085431_R107_T35SNA_20260902T135253
+  B12 okunuyor: S2A_MSIL2A_20260902T085431_R107_T35SPA_20260902T135253
+  B12 okunuyor: S2A_MSIL2A_20260902T085431_R107_T35SNA_20260902T135253
+  SCL okunuyor: S2A_MSIL2A_20260902T085431_R107_T35SPA_20260902T135253
+  SCL okunuyor: S2A_MSIL2A_20260902T085431_R107_T35SNA_20260902T135253
+  2026-09-05 işleniyor (t=5.05 yıl, 1 görüntü)
+  B08 okunuyor: S2B_MSIL2A_20260905T084559_R107_T35SNA_20260905T124708
+  B12 okunuyor: S2B_MSIL2A_20260905T084559_R107_T35SNA_20260905T124708
+  SCL okunuyor: S2B_MSIL2A_20260905T084559_R107_T35SNA_20260905T124708
+    [atlandı] 2026-09-05 Düşük şiddet: kapsama %49 (< %50)
+  2026-09-10 işleniyor (t=5.07 yıl, 2 görüntü)
+  B08 okunuyor: S2C_MSIL2A_20260910T084601_R107_T35SPA_20260910T153114
+  B08 okunuyor: S2C_MSIL2A_20260910T084601_R107_T35SNA_20260910T153114
+  B12 okunuyor: S2C_MSIL2A_20260910T084601_R107_T35SPA_20260910T153114
+  B12 okunuyor: S2C_MSIL2A_20260910T084601_R107_T35SNA_20260910T153114
+  SCL okunuyor: S2C_MSIL2A_20260910T084601_R107_T35SPA_20260910T153114
+  SCL okunuyor: S2C_MSIL2A_20260910T084601_R107_T35SNA_20260910T153114
+  2026-09-12 işleniyor (t=5.07 yıl, 2 görüntü)
+  B08 okunuyor: S2A_MSIL2A_20260912T084731_R107_T35SPA_20260912T141609
+  B08 okunuyor: S2A_MSIL2A_20260912T084731_R107_T35SNA_20260912T141609
+  B12 okunuyor: S2A_MSIL2A_20260912T084731_R107_T35SPA_20260912T141609
+  B12 okunuyor: S2A_MSIL2A_20260912T084731_R107_T35SNA_20260912T141609
+  SCL okunuyor: S2A_MSIL2A_20260912T084731_R107_T35SPA_20260912T141609
+  SCL okunuyor: S2A_MSIL2A_20260912T084731_R107_T35SNA_20260912T141609
+  2026-09-15 işleniyor (t=5.08 yıl, 2 görüntü)
+  B08 okunuyor: S2B_MSIL2A_20260915T084559_R107_T35SPA_20260915T124524
+  B08 okunuyor: S2B_MSIL2A_20260915T084559_R107_T35SNA_20260915T124524
+  B12 okunuyor: S2B_MSIL2A_20260915T084559_R107_T35SPA_20260915T124524
+  B12 okunuyor: S2B_MSIL2A_20260915T084559_R107_T35SNA_20260915T124524
+  SCL okunuyor: S2B_MSIL2A_20260915T084559_R107_T35SPA_20260915T124524
+  SCL okunuyor: S2B_MSIL2A_20260915T084559_R107_T35SNA_20260915T124524
+
+Bitti. Tüm sonuçlar /mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/outputs/marmaris/tables/recovery_timeseries_dense.csv dosyasında birikti.
+siddet_sinifi
+Düşük şiddet          76
+Orta-düşük şiddet     77
+Orta-yüksek şiddet    77
+Yüksek şiddet         77
+Name: t_yil, dtype: int64

@@ -4,7 +4,8 @@ import numpy as np
 from scipy import ndimage
 from sklearn.ensemble import HistGradientBoostingRegressor
 
-from wildfire.config import RECOVERY_DATASET, PIPELINE_VERSION
+from wildfire import config
+from wildfire.config import PIPELINE_VERSION
 
 BLOCK = 1000
 K = 5
@@ -12,10 +13,12 @@ MAX_TRAIN = 400_000
 SEED = 42
 
 # het_reliability.py / het_scales.py: veri setindeki ana tarihle aynı yazdan ek tarihler
-EXTRA_DATES = ["2026-07-24", "2026-08-03"]
+EXTRA_DATES = list(config.EVENT.extra_dates)
 
 
-def load_dataset(path=RECOVERY_DATASET):
+def load_dataset(path=None):
+    if path is None:
+        path = config.RECOVERY_DATASET
     d = np.load(path)
     d = {k: d[k] for k in d.files}
     version = int(d["pipeline_version"]) if "pipeline_version" in d else None
@@ -27,16 +30,51 @@ def load_dataset(path=RECOVERY_DATASET):
     return d
 
 
+def _pick_array(d, canonical, year_key, legacy_key):
+    for k in (canonical, year_key, legacy_key):
+        if k in d:
+            return d[k]
+    raise KeyError(
+        f"Veri setinde '{canonical}' (veya '{year_key}', '{legacy_key}') bulunamadı."
+    )
+
+
+def target_nbr(d):
+    """Hedef yıl (y+N) NBR dizisi; eski sürüm anahtarlarıyla geriye dönük uyumlu."""
+    return _pick_array(d, "nbr_target", f"nbr_{config.EVENT.target_year}", "nbr_2026").astype("float64")
+
+
+def prev_nbr(d):
+    """Bir önceki yıl (y+N-1) NBR dizisi; eski sürüm anahtarlarıyla geriye dönük uyumlu."""
+    return _pick_array(d, "nbr_prev", f"nbr_{config.EVENT.target_year - 1}", "nbr_2025").astype("float64")
+
+
 def main_date(d):
-    """Veri setindeki hedef (2026) görüntünün tarihi; eski npz dosyalarında yoksa varsayılan."""
-    return str(d["nbr_2026_date"]) if "nbr_2026_date" in d else "2026-08-20"
+    """Veri setindeki hedef yıl görüntüsünün tarihi."""
+    for k in ("nbr_target_date", f"nbr_{config.EVENT.target_year}_date", "nbr_2026_date"):
+        if k in d:
+            return str(d[k])
+    if config.EVENT.default_main_date is not None:
+        return config.EVENT.default_main_date
+    raise KeyError(
+        f"Veri setinde hedef tarih alanı yok ve {config.EVENT.name} için default_main_date tanımlanmamış."
+    )
+
+
+def prev_date(d):
+    """Veri setindeki bir önceki yıl görüntüsünün tarihi."""
+    for k in ("nbr_prev_date", f"nbr_{config.EVENT.target_year - 1}_date", "nbr_2025_date"):
+        if k in d:
+            return str(d[k])
+    return "?"
 
 
 def extra_dates(d):
-    """Güvenilirlik analizi için ek tarihler; ana tarihle çakışan atılır (aksi halde aynı
-    görüntü kendisiyle karşılaştırılır ve r = 1 güvenilirliği yapay olarak şişirir)."""
-    return [dt for dt in EXTRA_DATES if dt != main_date(d)]
-
+    """Güvenilirlik analizi için ek tarihler; ana tarihle çakışan atılır."""
+    if not config.EVENT.extra_dates:
+        return []
+    md = main_date(d)
+    return [dt for dt in config.EVENT.extra_dates if dt != md]
 
 def condition_matrix(d):
     """Koşullar: yangın öncesi NBR, yükseklik, eğim, kuzey-güney eğim, dNBR."""

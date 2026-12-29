@@ -1,0 +1,19 @@
+Olay: Marmaris 2021 — hedef yıl: 2026
+
+--- NAİF rastgele piksel ayrımı (sızıntılı, referans) (train n=675172, test n=168793) ---
+  Linear Regression   R²=0.528  RMSE=0.092
+  Random Forest       R²=0.609  RMSE=0.084
+
+Blok sayısı: 1387 (test için seçilen: 277)
+Piksel dağılımı — train: 116210  test: 162588  tampon (dışlanan): 565167
+
+--- TAMPONLU MEKANSAL BLOK ayrımı (doğru değerlendirme) (train n=116210, test n=162588) ---
+  Linear Regression   R²=0.460  RMSE=0.097
+  Random Forest       R²=0.489  RMSE=0.094
+
+Özellik önemi (mekansal blok ayrımlı Random Forest):
+  yangın öncesi NBR   : 0.755
+  dNBR (şiddet)       : 0.116
+  yükseklik           : 0.071
+  eğim (derece)       : 0.019
+  kuzey-güney eğim    : 0.039

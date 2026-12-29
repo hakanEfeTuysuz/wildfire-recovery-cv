@@ -1,0 +1,12 @@
+siddet_poligonlari (Marmaris 2021): 9,484 poligon (yanmış alan içinde < 0.25 ha sınıf lekeleri komşu sınıfa katıldı)
+  Düşük şiddet        :   5,204 poligon       2,174 ha
+  Orta-düşük şiddet   :   1,702 poligon       2,136 ha
+  Orta-yüksek şiddet  :   1,506 poligon       1,944 ha
+  Yüksek şiddet       :   1,072 poligon       2,214 ha
+  toplam yanmış alan: 8,469 ha
+
+toparlanma_100m: 11,866 hücre (en az 10 geçerli piksel; 3,042 hücre atlandı)
+  Het < −1 (benzerlerine göre geride) hücre oranı: %8.4
+  Het > +1 (benzerlerinden iyi) hücre oranı:       %10.5
+
+Kaydedildi: /mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/outputs/marmaris/gis/marmaris_2021.gpkg (13.6 MB)

@@ -1,0 +1,95 @@
+--- Yangın öncesi (2021-07-18) ---
+  B08 okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SPA_20210718T230242
+  B08 okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SNA_20210718T223052
+  B12 okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SPA_20210718T230242
+  B12 okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SNA_20210718T223052
+  SCL okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SPA_20210718T230242
+  SCL okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SNA_20210718T223052
+--- ESA WorldCover (orman + maki maskesi) ---
+  map okunuyor: ESA_WorldCover_10m_2020_v100_N36E027
+--- Yangın hemen sonrası (2021-08-17) ---
+  B08 okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SPA_20210817T175749
+  B08 okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SNA_20210817T190334
+  B12 okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SPA_20210817T175749
+  B12 okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SNA_20210817T190334
+  SCL okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SPA_20210817T175749
+  SCL okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SNA_20210817T190334
+=== 2022 Ağustos ===
+  Seçilen tarih: 2022-08-17
+  B08 okunuyor: S2B_MSIL2A_20220817T084559_R107_T35SPA_20240703T224110
+  B08 okunuyor: S2B_MSIL2A_20220817T084559_R107_T35SNA_20240703T224110
+  B12 okunuyor: S2B_MSIL2A_20220817T084559_R107_T35SPA_20240703T224110
+  B12 okunuyor: S2B_MSIL2A_20220817T084559_R107_T35SNA_20240703T224110
+  SCL okunuyor: S2B_MSIL2A_20220817T084559_R107_T35SPA_20240703T224110
+  SCL okunuyor: S2B_MSIL2A_20220817T084559_R107_T35SNA_20240703T224110
+=== 2023 Ağustos ===
+  Seçilen tarih: 2023-08-02
+  B08 okunuyor: S2B_MSIL2A_20230802T084609_R107_T35SPA_20241025T040038
+  B08 okunuyor: S2B_MSIL2A_20230802T084609_R107_T35SNA_20241025T040038
+  B12 okunuyor: S2B_MSIL2A_20230802T084609_R107_T35SPA_20241025T040038
+  B12 okunuyor: S2B_MSIL2A_20230802T084609_R107_T35SNA_20241025T040038
+  SCL okunuyor: S2B_MSIL2A_20230802T084609_R107_T35SPA_20241025T040038
+  SCL okunuyor: S2B_MSIL2A_20230802T084609_R107_T35SNA_20241025T040038
+=== 2024 Ağustos ===
+  Seçilen tarih: 2024-08-01
+  B08 okunuyor: S2A_MSIL2A_20240801T084601_R107_T35SPA_20240801T150054
+  B08 okunuyor: S2A_MSIL2A_20240801T084601_R107_T35SNA_20240801T150054
+  B12 okunuyor: S2A_MSIL2A_20240801T084601_R107_T35SPA_20240801T150054
+  B12 okunuyor: S2A_MSIL2A_20240801T084601_R107_T35SNA_20240801T150054
+  SCL okunuyor: S2A_MSIL2A_20240801T084601_R107_T35SPA_20240801T150054
+  SCL okunuyor: S2A_MSIL2A_20240801T084601_R107_T35SNA_20240801T150054
+=== 2025 Ağustos ===
+  Seçilen tarih: 2025-08-31
+  B08 okunuyor: S2B_MSIL2A_20250831T084559_R107_T35SPA_20250831T110735
+  B08 okunuyor: S2B_MSIL2A_20250831T084559_R107_T35SNA_20250831T110735
+  B12 okunuyor: S2B_MSIL2A_20250831T084559_R107_T35SPA_20250831T110735
+  B12 okunuyor: S2B_MSIL2A_20250831T084559_R107_T35SNA_20250831T110735
+  SCL okunuyor: S2B_MSIL2A_20250831T084559_R107_T35SPA_20250831T110735
+  SCL okunuyor: S2B_MSIL2A_20250831T084559_R107_T35SNA_20250831T110735
+=== 2026 Ağustos ===
+  Seçilen tarih: 2026-08-31
+  B08 okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SPA_20260831T140922
+  B08 okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SNA_20260831T140922
+  B12 okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SPA_20260831T140922
+  B12 okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SNA_20260831T140922
+  SCL okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SPA_20260831T140922
+  SCL okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SNA_20260831T140922
+             donem       siddet_sinifi  ...  kontrol_sapmasi  kontrole_gore_nbr
+0    yangin_oncesi            Yanmamış  ...           0.0000           0.323398
+1    yangin_oncesi        Düşük şiddet  ...           0.0000           0.418152
+2    yangin_oncesi   Orta-düşük şiddet  ...           0.0000           0.428246
+3    yangin_oncesi  Orta-yüksek şiddet  ...           0.0000           0.390947
+4    yangin_oncesi       Yüksek şiddet  ...           0.0000           0.502080
+5   yangin_sonrasi            Yanmamış  ...          -0.0017           0.323398
+6   yangin_sonrasi        Düşük şiddet  ...          -0.0017           0.229393
+7   yangin_sonrasi   Orta-düşük şiddet  ...          -0.0017           0.079946
+8   yangin_sonrasi  Orta-yüksek şiddet  ...          -0.0017          -0.152126
+9   yangin_sonrasi       Yüksek şiddet  ...          -0.0017          -0.337060
+10            2022            Yanmamış  ...          -0.0159           0.323398
+11            2022        Düşük şiddet  ...          -0.0159           0.184069
+12            2022   Orta-düşük şiddet  ...          -0.0159           0.031821
+13            2022  Orta-yüksek şiddet  ...          -0.0159          -0.038434
+14            2022       Yüksek şiddet  ...          -0.0159          -0.069266
+15            2023            Yanmamış  ...          -0.0260           0.323398
+16            2023        Düşük şiddet  ...          -0.0260           0.200369
+17            2023   Orta-düşük şiddet  ...          -0.0260           0.105202
+18            2023  Orta-yüksek şiddet  ...          -0.0260           0.083383
+19            2023       Yüksek şiddet  ...          -0.0260           0.119462
+20            2024            Yanmamış  ...          -0.0189           0.323398
+21            2024        Düşük şiddet  ...          -0.0189           0.223971
+22            2024   Orta-düşük şiddet  ...          -0.0189           0.147742
+23            2024  Orta-yüksek şiddet  ...          -0.0189           0.127621
+24            2024       Yüksek şiddet  ...          -0.0189           0.171882
+25            2025            Yanmamış  ...          -0.0020           0.323398
+26            2025        Düşük şiddet  ...          -0.0020           0.253416
+27            2025   Orta-düşük şiddet  ...          -0.0020           0.183812
+28            2025  Orta-yüksek şiddet  ...          -0.0020           0.154987
+29            2025       Yüksek şiddet  ...          -0.0020           0.207141
+30            2026            Yanmamış  ...           0.0352           0.323398
+31            2026        Düşük şiddet  ...           0.0352           0.271456
+32            2026   Orta-düşük şiddet  ...           0.0352           0.212815
+33            2026  Orta-yüksek şiddet  ...           0.0352           0.179238
+34            2026       Yüksek şiddet  ...           0.0352           0.234206
+
+[35 rows x 6 columns]
+Kaydedildi: outputs/marmaris/tables/recovery_timeseries.csv ve outputs/marmaris/figures/recovery_timeseries.png

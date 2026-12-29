@@ -1,0 +1,54 @@
+--- Yangın öncesi (2021-07-18) ---
+  B08 okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SPA_20210718T230242
+  B08 okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SNA_20210718T223052
+  B12 okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SPA_20210718T230242
+  B12 okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SNA_20210718T223052
+  SCL okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SPA_20210718T230242
+  SCL okunuyor: S2A_MSIL2A_20210718T084601_R107_T35SNA_20210718T223052
+--- ESA WorldCover (orman + maki maskesi) ---
+  map okunuyor: ESA_WorldCover_10m_2020_v100_N36E027
+--- Yangın hemen sonrası (2021-08-17) ---
+  B08 okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SPA_20210817T175749
+  B08 okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SNA_20210817T190334
+  B12 okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SPA_20210817T175749
+  B12 okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SNA_20210817T190334
+  SCL okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SPA_20210817T175749
+  SCL okunuyor: S2A_MSIL2A_20210817T084601_R107_T35SNA_20210817T190334
+--- Hedef yıl (2026 Ağustos) ---
+  Seçilen tarih: 2026-08-31
+  B08 okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SPA_20260831T140922
+  B08 okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SNA_20260831T140922
+  B12 okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SPA_20260831T140922
+  B12 okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SNA_20260831T140922
+  SCL okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SPA_20260831T140922
+  SCL okunuyor: S2C_MSIL2A_20260831T084601_R107_T35SNA_20260831T140922
+--- y+4 yılı (2025 Ağustos) ---
+  Seçilen tarih: 2025-08-31
+  B08 okunuyor: S2B_MSIL2A_20250831T084559_R107_T35SPA_20250831T110735
+  B08 okunuyor: S2B_MSIL2A_20250831T084559_R107_T35SNA_20250831T110735
+  B12 okunuyor: S2B_MSIL2A_20250831T084559_R107_T35SPA_20250831T110735
+  B12 okunuyor: S2B_MSIL2A_20250831T084559_R107_T35SNA_20250831T110735
+  SCL okunuyor: S2B_MSIL2A_20250831T084559_R107_T35SPA_20250831T110735
+  SCL okunuyor: S2B_MSIL2A_20250831T084559_R107_T35SNA_20250831T110735
+
+Sınıf içi korelasyon (yangın öncesi NBR vs. toparlanma miktarı):
+  Düşük şiddet             : r=-0.386  p=0.0000  n=208516
+  Orta-düşük şiddet        : r=-0.592  p=0.0000  n=217667
+  Orta-yüksek şiddet       : r=-0.602  p=0.0000  n=200052
+  Yüksek şiddet            : r=0.182  p=0.0000  n=217730
+
+Kaydedildi: /mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/outputs/marmaris/figures/recovery_vs_baseline_vigor.png
+
+Yangın öncesi NBR vs. 2026 NBR (mutlak seviye) korelasyonu:
+  Düşük şiddet             : r=0.765  p=0.0000
+  Orta-düşük şiddet        : r=0.705  p=0.0000
+  Orta-yüksek şiddet       : r=0.669  p=0.0000
+  Yüksek şiddet            : r=0.612  p=0.0000
+--- Copernicus DEM (yükseklik/eğim/bakı) ---
+  1 DEM karosu bulundu
+  data okunuyor: Copernicus_DSM_COG_10_N36_00_E028_00_DEM
+
+Yükseklik aralığı (temizlik öncesi): -1.6 - 997.5 m
+Eğim aralığı (temizlik öncesi): 0.0 - 74.2 derece
+Terrain temizliği sonrası geçerli piksel: 843965 / 843965
+Kaydedildi: /mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/data/interim/marmaris/recovery_dataset.npz (model için, koordinatlar dahil)

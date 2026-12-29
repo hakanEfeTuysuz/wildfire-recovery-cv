@@ -22,10 +22,11 @@ from pyproj import Transformer
 from rasterio.enums import Resampling
 import pystac_client
 import planetary_computer
+from rasterio.features import geometry_mask
 from planetary_computer import sas as pc_sas
 
-from wildfire.config import BBOX_4326, PRE_FIRE_DATE, POST_FIRE_DATE
-from wildfire.severity import classify_severity
+from wildfire import config
+from wildfire.severity import CONTROL_CLASS, classify_severity
 
 CATALOG_URL = "https://planetarycomputer.microsoft.com/api/stac/v1"
 
@@ -54,7 +55,9 @@ def get_catalog():
     return _catalog
 
 
-def clip_to_bbox(da, bbox=BBOX_4326):
+def clip_to_bbox(da, bbox=None):
+    if bbox is None:
+        bbox = config.BBOX_4326
     transformer = Transformer.from_crs("EPSG:4326", da.rio.crs, always_xy=True)
     minx, miny = transformer.transform(bbox[0], bbox[1])
     maxx, maxy = transformer.transform(bbox[2], bbox[3])
@@ -84,25 +87,37 @@ def boa_offset(item):
     # Özellik yoksa tarihe göre karar ver
     return BOA_ADD_OFFSET if str(item.datetime.date()) >= OFFSET_START_DATE else 0
 
+def _build_query(base=None):
+    query = dict(base) if base else {}
+    if config.EVENT.relative_orbit is not None:
+        query["sat:relative_orbit"] = {"eq": config.EVENT.relative_orbit}
+    return query or None
 
-def get_sentinel2_items(date_str, bbox=BBOX_4326):
+def get_sentinel2_items(date_str, bbox=None):
+    if bbox is None:
+        bbox = config.BBOX_4326
     search = get_catalog().search(
         collections=["sentinel-2-l2a"],
         bbox=bbox,
         datetime=f"{date_str}T00:00:00Z/{date_str}T23:59:59Z",
+        query=_build_query(),
     )
     items = list(search.items())
     return deduplicate_items_by_tile(items)
 
 
-def get_dates_in_window(year, start_mmdd="07-15", end_mmdd="09-15", bbox=BBOX_4326, cloud_thresh=20):
-    """Verilen yıl ve pencerede, bulutluluk eşiğinin altındaki tüm benzersiz
-    tarihleri (ve o tarihe ait item'ları) döndürür."""
+def get_dates_in_window(year, start_mmdd=None, end_mmdd=None, bbox=None, cloud_thresh=20):
+    if start_mmdd is None:
+        start_mmdd = config.EVENT.season_start
+    if end_mmdd is None:
+        end_mmdd = config.EVENT.season_end
+    if bbox is None:
+        bbox = config.BBOX_4326
     search = get_catalog().search(
         collections=["sentinel-2-l2a"],
         bbox=bbox,
         datetime=f"{year}-{start_mmdd}/{year}-{end_mmdd}",
-        query={"eo:cloud_cover": {"lt": cloud_thresh}},
+        query=_build_query({"eo:cloud_cover": {"lt": cloud_thresh}}),
     )
     items = list(search.items())
     by_date = defaultdict(list)
@@ -111,12 +126,14 @@ def get_dates_in_window(year, start_mmdd="07-15", end_mmdd="09-15", bbox=BBOX_43
     return sorted((d, deduplicate_items_by_tile(its)) for d, its in by_date.items())
 
 
-def find_best_august_date(year, cloud_thresh=20):
+def find_best_august_date(year, cloud_thresh=20, bbox=None):
+    if bbox is None:
+        bbox = config.BBOX_4326
     search = get_catalog().search(
         collections=["sentinel-2-l2a"],
-        bbox=BBOX_4326,
+        bbox=bbox,
         datetime=f"{year}-08-01/{year}-08-31",
-        query={"eo:cloud_cover": {"lt": cloud_thresh}},
+        query=_build_query({"eo:cloud_cover": {"lt": cloud_thresh}}),
     )
     items = list(search.items())
     if not items:
@@ -124,20 +141,28 @@ def find_best_august_date(year, cloud_thresh=20):
     by_date = defaultdict(list)
     for it in items:
         by_date[it.datetime.date()].append(it)
-    best_date = min(by_date, key=lambda d: min(i.properties["eo:cloud_cover"] for i in by_date[d]))
-    return best_date, deduplicate_items_by_tile(by_date[best_date])
-
+    candidates = {}
+    for d, its in by_date.items():
+        dedup = deduplicate_items_by_tile(its)
+        if len(dedup) >= config.EVENT.min_tiles:
+            candidates[d] = dedup
+    if not candidates:
+        return None, []
+    best_date = min(candidates, key=lambda d: min(i.properties["eo:cloud_cover"] for i in candidates[d]))
+    return best_date, candidates[best_date]
 
 MAX_RETRY_WAIT = 300   # s: tek bir bekleme süresinin üst sınırı
 
 
-def read_mosaic_band(items, band, bbox=BBOX_4326, max_retries=6, retry_delay=5):
+def read_mosaic_band(items, band, bbox=None, max_retries=6, retry_delay=5):
     """Bandı her karodan okuyup (gerekirse ofseti uygulayıp) mozaikler.
 
     Planetary Computer zaman zaman 403 (geçici kısıtlama) döndürür ya da yanıtı yarıda
     keser (eksik karo); hata durumunda SAS token önbelleği temizlenip artan bekleme
     süreleriyle (5, 15, 45, 135, 300 s; toplam ~8 dk) yeniden denenir.
     """
+    if bbox is None:
+        bbox = config.BBOX_4326
     is_reflectance = band in REFLECTANCE_BANDS
     arrays = []
     for it in items:
@@ -145,7 +170,10 @@ def read_mosaic_band(items, band, bbox=BBOX_4326, max_retries=6, retry_delay=5):
         last_exc = None
         for attempt in range(1, max_retries + 1):
             try:
-                href = planetary_computer.sign(it.assets[band].href)  # TAZE imza, her okumadan hemen önce
+                # sign_inplace'in eklediği eski SAS parametrelerini at;
+                # yoksa sign() sürenin dolduğuna bakmadan aynı URL'yi döndürür.
+                raw_href = it.assets[band].href.split("?", 1)[0]
+                href = planetary_computer.sign(raw_href)
                 # cache=False: açılan uzak dosyalar xarray'in dosya önbelleğinde birikmesin
                 da = rioxarray.open_rasterio(href, masked=True, cache=False).squeeze()
                 da = clip_to_bbox(da, bbox)
@@ -173,20 +201,19 @@ def read_mosaic_band(items, band, bbox=BBOX_4326, max_retries=6, retry_delay=5):
     gc.collect()
     return out
 
-
-def compute_nbr_and_mask(items, bbox=BBOX_4326):
+def compute_nbr_and_mask(items, bbox=None):
+    if bbox is None:
+        bbox = config.BBOX_4326
     nir = read_mosaic_band(items, "B08", bbox).astype("float32")
     swir2 = read_mosaic_band(items, "B12", bbox).astype("float32")
     swir2 = swir2.rio.reproject_match(nir)
     scl = read_mosaic_band(items, "SCL", bbox)
     scl = scl.rio.reproject_match(nir)
-
     nbr = (nir - swir2) / (nir + swir2 + 1e-6)
     # SCL'nin nodata (0) değeri masked=True ile NaN'a döner; isin(NaN) False olduğu
     # için bu pikseller aksi halde "iyi" sayılırdı. Kapsama dışı/NaN pikselleri dışla.
     good_mask = ~scl.isin(BAD_SCL_CLASSES) & scl.notnull() & nbr.notnull()
     return nbr, good_mask
-
 
 def align_to_reference(nbr, good_mask, reference):
     """NBR ve maskeyi referans ızgaraya taşır.
@@ -201,7 +228,9 @@ def align_to_reference(nbr, good_mask, reference):
     return nbr_r, mask_r
 
 
-def get_forest_mask(target_grid, bbox=BBOX_4326):
+def get_forest_mask(target_grid, bbox=None):
+    if bbox is None:
+        bbox = config.BBOX_4326
     print("--- ESA WorldCover (orman + maki maskesi) ---")
     search = get_catalog().search(
         collections=["esa-worldcover"], bbox=bbox, datetime="2020-01-01/2020-12-31"
@@ -212,7 +241,9 @@ def get_forest_mask(target_grid, bbox=BBOX_4326):
     return worldcover.isin(FOREST_CLASSES)
 
 
-def get_terrain_features(target_grid, bbox=BBOX_4326):
+def get_terrain_features(target_grid, bbox=None):
+    if bbox is None:
+        bbox = config.BBOX_4326
     print("--- Copernicus DEM (yükseklik/eğim/bakı) ---")
     search = get_catalog().search(collections=["cop-dem-glo-30"], bbox=bbox)
     items = list(search.items())
@@ -231,6 +262,23 @@ def get_terrain_features(target_grid, bbox=BBOX_4326):
     return elevation, slope_deg, dz_dy
 
 
+def exclude_from_control(severity_class, target_grid, polygons=None):
+    """Kontrol sınıfının ``polygons`` içinde kalan piksellerini -1 (geçersiz) yapar.
+
+    Poligonlar (boylam, enlem) köşelidir; varsayılan, olayın ``control_exclusions`` alanıdır.
+    Yanmış sınıflar değişmez.
+    """
+    if polygons is None:
+        polygons = config.EVENT.control_exclusions
+    if not polygons:
+        return severity_class
+    to_grid = Transformer.from_crs("EPSG:4326", target_grid.rio.crs, always_xy=True)
+    geoms = [{"type": "Polygon", "coordinates": [[to_grid.transform(*p) for p in (*poly, poly[0])]]}
+             for poly in polygons]
+    inside = geometry_mask(geoms, severity_class.shape, target_grid.rio.transform(), invert=True)
+    return np.where(inside & (severity_class == CONTROL_CLASS), np.int8(-1), severity_class)
+
+
 @dataclass
 class FireReference:
     """Yangın öncesi/sonrası referans görüntüler ve bunlardan türetilenler.
@@ -244,17 +292,22 @@ class FireReference:
     forest_mask: xr.DataArray
     valid: xr.DataArray            # öncesi & sonrası geçerli & orman/maki
     dnbr: xr.DataArray             # öncesi - sonrası, geçersiz pikseller NaN
-    severity_class: np.ndarray     # USGS sınıfı, geçersiz pikseller -1
+    severity_class: np.ndarray     # USGS sınıfı, geçersiz ve kontrolden çıkarılan pikseller -1
 
 
-def load_fire_reference(pre_date=PRE_FIRE_DATE, post_date=POST_FIRE_DATE):
-    """Yangın öncesi ve hemen sonrası görüntüleri indirir, dNBR ve şiddet sınıfını hesaplar."""
+def load_fire_reference(pre_date=None, post_date=None, bbox=None):
+    if pre_date is None:
+        pre_date = config.PRE_FIRE_DATE
+    if post_date is None:
+        post_date = config.POST_FIRE_DATE
+    if bbox is None:
+        bbox = config.BBOX_4326
     print(f"--- Yangın öncesi ({pre_date}) ---")
-    nbr_pre, mask_pre = compute_nbr_and_mask(get_sentinel2_items(pre_date))
-    forest_mask = get_forest_mask(target_grid=nbr_pre)
+    nbr_pre, mask_pre = compute_nbr_and_mask(get_sentinel2_items(pre_date, bbox=bbox), bbox=bbox)
+    forest_mask = get_forest_mask(target_grid=nbr_pre, bbox=bbox)
 
     print(f"--- Yangın hemen sonrası ({post_date}) ---")
-    nbr_post, mask_post = compute_nbr_and_mask(get_sentinel2_items(post_date))
+    nbr_post, mask_post = compute_nbr_and_mask(get_sentinel2_items(post_date, bbox=bbox), bbox=bbox)
     nbr_post, mask_post = align_to_reference(nbr_post, mask_post, nbr_pre)
 
     valid = mask_pre & mask_post & forest_mask
@@ -262,5 +315,5 @@ def load_fire_reference(pre_date=PRE_FIRE_DATE, post_date=POST_FIRE_DATE):
     return FireReference(
         nbr_pre=nbr_pre, mask_pre=mask_pre, nbr_post=nbr_post, mask_post=mask_post,
         forest_mask=forest_mask, valid=valid, dnbr=dnbr,
-        severity_class=classify_severity(dnbr.values),
+        severity_class=exclude_from_control(classify_severity(dnbr.values), nbr_pre),
     )

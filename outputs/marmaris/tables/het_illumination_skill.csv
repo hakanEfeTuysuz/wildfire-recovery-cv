@@ -1,0 +1,9 @@
+blok (m),model,koşul kümesi,R²,beceri skoru
+1000,Doğrusal,5 koşul,0.482,0.497
+1000,Doğrusal,5 koşul + doğu-batı eğim + gölgeleme,0.485,0.5
+1000,Sığ ağaç,5 koşul,0.521,0.535
+1000,Sığ ağaç,5 koşul + doğu-batı eğim + gölgeleme,0.523,0.536
+3000,Doğrusal,5 koşul,0.371,0.381
+3000,Doğrusal,5 koşul + doğu-batı eğim + gölgeleme,0.378,0.388
+3000,Sığ ağaç,5 koşul,0.37,0.38
+3000,Sığ ağaç,5 koşul + doğu-batı eğim + gölgeleme,0.379,0.388

@@ -1,0 +1,41 @@
+Referans ızgara (Manavgat 2021): 7232 × 5980 piksel, geçerli 21,122,429
+2018: 9 uygun tarih, seçilen: 2018-08-15, 2018-08-25, 2018-08-30, 2018-09-04
+2019: 10 uygun tarih, seçilen: 2019-07-21, 2019-07-31, 2019-08-10, 2019-09-09
+2020: 13 uygun tarih, seçilen: 2020-07-25, 2020-08-04, 2020-08-24, 2020-09-03
+  2018-08-15: önbellekten okundu
+  2018-08-25: önbellekten okundu
+  2018-08-30: önbellekten okundu
+  2018-09-04: önbellekten okundu
+  2019-07-21: önbellekten okundu
+  2019-07-31: önbellekten okundu
+  2019-08-10: önbellekten okundu
+  2019-09-09: önbellekten okundu
+  2020-07-25: önbellekten okundu
+  2020-08-04: önbellekten okundu
+--- 2020-08-24 okunuyor ---
+  B08 okunuyor: S2B_MSIL2A_20200824T083609_R064_T36SUG_20201027T091021
+  B08 okunuyor: S2B_MSIL2A_20200824T083609_R064_T36SUF_20200827T160925
+  B12 okunuyor: S2B_MSIL2A_20200824T083609_R064_T36SUG_20201027T091021
+  B12 okunuyor: S2B_MSIL2A_20200824T083609_R064_T36SUF_20200827T160925
+  SCL okunuyor: S2B_MSIL2A_20200824T083609_R064_T36SUG_20201027T091021
+  SCL okunuyor: S2B_MSIL2A_20200824T083609_R064_T36SUF_20200827T160925
+  2020-08-24: geçerli piksel oranı %99.9
+--- 2020-09-03 okunuyor ---
+  B08 okunuyor: S2B_MSIL2A_20200903T083609_R064_T36SUG_20201027T145823
+  B08 okunuyor: S2B_MSIL2A_20200903T083609_R064_T36SUF_20201027T145750
+  B12 okunuyor: S2B_MSIL2A_20200903T083609_R064_T36SUG_20201027T145823
+  B12 okunuyor: S2B_MSIL2A_20200903T083609_R064_T36SUF_20201027T145750
+  SCL okunuyor: S2B_MSIL2A_20200903T083609_R064_T36SUG_20201027T145823
+  SCL okunuyor: S2B_MSIL2A_20200903T083609_R064_T36SUF_20201027T145750
+  2020-09-03: geçerli piksel oranı %99.7
+
+Gözlem sayısı (piksel başına): medyan 12, en az 3 gözlemi olan piksel oranı %100.0
+
+Sınıf ortalaması: tek görüntü (2021-07-20) ve 2018-2020 yaz medyanı
+  Yanmamış            : medyan 0.307  tek görüntü 0.292  fark +0.015  (kapsama %100.0)
+  Düşük şiddet        : medyan 0.309  tek görüntü 0.288  fark +0.021  (kapsama %100.0)
+  Orta-düşük şiddet   : medyan 0.347  tek görüntü 0.316  fark +0.031  (kapsama %100.0)
+  Orta-yüksek şiddet  : medyan 0.372  tek görüntü 0.337  fark +0.036  (kapsama %100.0)
+  Yüksek şiddet       : medyan 0.479  tek görüntü 0.440  fark +0.039  (kapsama %100.0)
+
+Kaydedildi: /mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/data/interim/manavgat/nbr_pre_median_2018_2020.tif ve /mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/outputs/manavgat/tables/prefire_baseline.csv

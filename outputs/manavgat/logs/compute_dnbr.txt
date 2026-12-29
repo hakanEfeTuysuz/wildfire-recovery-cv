@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/scripts/1_severity/compute_dnbr.py", line 3, in <module>
+    import matplotlib.pyplot as plt
+  File "/mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/.venv/lib/python3.12/site-packages/matplotlib/pyplot.py", line 73, in <module>
+    from matplotlib.figure import Figure, FigureBase, figaspect
+  File "/mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/.venv/lib/python3.12/site-packages/matplotlib/figure.py", line 40, in <module>
+    from matplotlib import _blocking_input, backend_bases, _docstring, projections
+  File "/mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/.venv/lib/python3.12/site-packages/matplotlib/projections/__init__.py", line 56, in <module>
+    from .geo import AitoffAxes, HammerAxes, LambertAxes, MollweideAxes
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1085, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1208, in path_stats
+  File "<frozen importlib._bootstrap_external>", line 147, in _path_stat
+KeyboardInterrupt

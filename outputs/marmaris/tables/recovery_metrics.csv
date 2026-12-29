@@ -1,0 +1,5 @@
+siddet_sinifi,son_gozlem_yil,yangin_oncesi_nbr,RRI_ham,RRI_kontrol,R80P_ham,R80P_kontrol,T80_gozlenen_yil,T80_dogrusal_yil,T80_model_yil,YrYr_ham,YrYr_kontrol,yangin_oncesi_nbr_medyan,RRI_ham_medyan,RRI_kontrol_medyan,R80P_ham_medyan,R80P_kontrol_medyan,T80_gozlenen_yil_medyan,T80_dogrusal_yil_medyan,T80_model_yil_medyan
+Düşük şiddet,5.08,0.4182,0.4145,0.2228,0.9166,0.8115,,6.3,,0.01579,0.00841,0.4322,0.386,0.2062,0.8868,0.7816,,6.6,
+Orta-düşük şiddet,5.08,0.4282,0.485,0.3815,0.7239,0.6212,,7.3,,0.03395,0.02657,0.4423,0.4663,0.3655,0.7009,0.5981,,7.5,
+Orta-yüksek şiddet,5.08,0.3909,0.676,0.6102,0.6856,0.5731,,7.4,,0.07365,0.06627,0.4009,0.6638,0.5979,0.6685,0.5551,,7.6,
+Yüksek şiddet,5.08,0.5021,0.7233,0.6808,0.6707,0.5831,,7.7,,0.12163,0.11425,0.5166,0.711,0.6683,0.6518,0.5638,,8.0,

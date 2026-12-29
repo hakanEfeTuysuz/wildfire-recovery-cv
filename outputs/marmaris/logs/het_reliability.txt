@@ -1,0 +1,37 @@
+--- 2026-08-01 indiriliyor ---
+  B08 okunuyor: S2C_MSIL2A_20260801T084601_R107_T35SPA_20260801T142555
+  B08 okunuyor: S2C_MSIL2A_20260801T084601_R107_T35SNA_20260801T142555
+  B12 okunuyor: S2C_MSIL2A_20260801T084601_R107_T35SPA_20260801T142555
+  B12 okunuyor: S2C_MSIL2A_20260801T084601_R107_T35SNA_20260801T142555
+  SCL okunuyor: S2C_MSIL2A_20260801T084601_R107_T35SPA_20260801T142555
+  SCL okunuyor: S2C_MSIL2A_20260801T084601_R107_T35SNA_20260801T142555
+    koordinat sapması: medyan 0.0 m, en büyük 0.0 m
+--- 2026-08-23 indiriliyor ---
+  B08 okunuyor: S2A_MSIL2A_20260823T084731_R107_T35SPA_20260823T153512
+  B08 okunuyor: S2A_MSIL2A_20260823T084731_R107_T35SNA_20260823T153512
+  B12 okunuyor: S2A_MSIL2A_20260823T084731_R107_T35SPA_20260823T153512
+  B12 okunuyor: S2A_MSIL2A_20260823T084731_R107_T35SNA_20260823T153512
+  SCL okunuyor: S2A_MSIL2A_20260823T084731_R107_T35SPA_20260823T153512
+  SCL okunuyor: S2A_MSIL2A_20260823T084731_R107_T35SNA_20260823T153512
+    koordinat sapması: medyan 0.0 m, en büyük 0.0 m
+Tüm tarihlerde geçerli piksel (Marmaris 2021): 843,414 / 843,965
+beklenen NBR modeli: 2026-08-31
+beklenen NBR modeli: 2026-08-01
+beklenen NBR modeli: 2026-08-23
+
+=== Test-tekrar test güvenilirliği (aynı yaz, farklı tarihler) ===
+       gösterge  ölçek (m)  tarihler arası ortalama r
+            Het         10                      0.962
+            Het         50                      0.987
+            Het        100                      0.991
+            Het        250                      0.993
+ Ham toparlanma         10                      0.995
+ Ham toparlanma         50                      0.999
+ Ham toparlanma        100                      0.999
+ Ham toparlanma        250                      0.999
+2026 NBR düzeyi         10                      0.985
+2026 NBR düzeyi         50                      0.996
+2026 NBR düzeyi        100                      0.997
+2026 NBR düzeyi        250                      0.998
+
+Kaydedildi: /mnt/c/Users/Tayfa/Software-Developing/Projects/wildfire-recovery-cv/outputs/marmaris/tables/het_reliability.csv

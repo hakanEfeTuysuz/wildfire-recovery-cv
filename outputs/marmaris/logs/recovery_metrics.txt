@@ -1,0 +1,74 @@
+=== Sınıf ortalaması üzerinden göstergeler (Marmaris 2021: y=2021, y+4=2025, y+5=2026) ===
+    ham: ölçülen NBR; kontrol: yanmamış ormanın referansa göre değişimi çıkarılmış NBR
+
+Düşük şiddet
+  [tek görüntü 2021-07-18] öncesi NBR 0.418, %80 hedefi 0.335
+    RRI ham 0.415 / kontrol 0.223   R80P ham 0.917 / kontrol 0.811   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~6.3. yılda
+  [2018–2020 yaz medyanı] öncesi NBR 0.432, %80 hedefi 0.346
+    RRI ham 0.386 / kontrol 0.206   R80P ham 0.887 / kontrol 0.782   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~6.6. yılda
+  YrYr ham +0.0158 / kontrol +0.0084 NBR/yıl
+
+Orta-düşük şiddet
+  [tek görüntü 2021-07-18] öncesi NBR 0.428, %80 hedefi 0.343
+    RRI ham 0.485 / kontrol 0.381   R80P ham 0.724 / kontrol 0.621   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~7.3. yılda
+  [2018–2020 yaz medyanı] öncesi NBR 0.442, %80 hedefi 0.354
+    RRI ham 0.466 / kontrol 0.365   R80P ham 0.701 / kontrol 0.598   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~7.5. yılda
+  YrYr ham +0.0340 / kontrol +0.0266 NBR/yıl
+
+Orta-yüksek şiddet
+  [tek görüntü 2021-07-18] öncesi NBR 0.391, %80 hedefi 0.313
+    RRI ham 0.676 / kontrol 0.610   R80P ham 0.686 / kontrol 0.573   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~7.4. yılda
+  [2018–2020 yaz medyanı] öncesi NBR 0.401, %80 hedefi 0.321
+    RRI ham 0.664 / kontrol 0.598   R80P ham 0.669 / kontrol 0.555   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~7.6. yılda
+  YrYr ham +0.0736 / kontrol +0.0663 NBR/yıl
+
+Yüksek şiddet
+  [tek görüntü 2021-07-18] öncesi NBR 0.502, %80 hedefi 0.402
+    RRI ham 0.723 / kontrol 0.681   R80P ham 0.671 / kontrol 0.583   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~7.7. yılda
+  [2018–2020 yaz medyanı] öncesi NBR 0.517, %80 hedefi 0.413
+    RRI ham 0.711 / kontrol 0.668   R80P ham 0.652 / kontrol 0.564   T80: 5.1 yılda ulaşılmadı; doğrusal hızla ~8.0. yılda
+  YrYr ham +0.1216 / kontrol +0.1143 NBR/yıl
+
+=== Yangın öncesi referanslar (piksel bazında, n = 843,965) ===
+  r(tek görüntü, medyan) = 0.960; fark (medyan − tek) medyanı +0.0133
+
+=== Piksel bazında (2025: 2025-08-31, 2026: 2026-08-31) ===
+    medyan [%25–%75]; R80P ≥ 1 olan piksellerin oranı
+
+Düşük şiddet  (n = 208,516, 2025 eksik %0.8)
+  RdNBR 300.351 [235.893–367.395]
+  RRI 0.482 [0.116–0.801]
+  R80P 0.946 [0.735–1.127]
+  YrYr 0.017 [0.004–0.029]
+  RRI_medyan 0.451 [0.109–0.778]
+  R80P_medyan 0.924 [0.708–1.117]
+  %80'e dönen piksel oranı: %42.3 (tek görüntü), %39.5 (2018–2020 medyanı)
+
+Orta-düşük şiddet  (n = 217,667, 2025 eksik %0.5)
+  RdNBR 532.932 [448.757–656.170]
+  RRI 0.503 [0.247–0.736]
+  R80P 0.741 [0.537–0.931]
+  YrYr 0.035 [0.016–0.052]
+  RRI_medyan 0.478 [0.234–0.720]
+  R80P_medyan 0.718 [0.518–0.914]
+  %80'e dönen piksel oranı: %18.1 (tek görüntü), %17.4 (2018–2020 medyanı)
+
+Orta-yüksek şiddet  (n = 200,052, 2025 eksik %0.2)
+  RdNBR 884.595 [750.582–1084.754]
+  RRI 0.693 [0.527–0.840]
+  R80P 0.705 [0.515–0.897]
+  YrYr 0.075 [0.056–0.093]
+  RRI_medyan 0.677 [0.511–0.836]
+  R80P_medyan 0.688 [0.501–0.883]
+  %80'e dönen piksel oranı: %15.5 (tek görüntü), %15.6 (2018–2020 medyanı)
+
+Yüksek şiddet  (n = 217,730, 2025 eksik %0.1)
+  RdNBR 1208.548 [1093.458–1312.911]
+  RRI 0.730 [0.643–0.806]
+  R80P 0.679 [0.517–0.825]
+  YrYr 0.120 [0.102–0.140]
+  RRI_medyan 0.717 [0.631–0.794]
+  R80P_medyan 0.660 [0.501–0.803]
+  %80'e dönen piksel oranı: %6.7 (tek görüntü), %6.0 (2018–2020 medyanı)
+
+Kaydedildi: outputs/marmaris/tables/recovery_metrics.csv ve outputs/marmaris/tables/recovery_metrics_pixels.csv
