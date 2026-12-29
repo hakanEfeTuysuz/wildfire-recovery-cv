@@ -16,3 +16,7 @@ het_reliability,scripts/4_het/het_reliability.py,evet,159.4,84.9,0.53,817,0,2026
 het_scales,scripts/4_het/het_scales.py,hayır,27.1,74.3,2.74,599,0,2026-12-27 09:33
 het_illumination,scripts/4_het/het_illumination.py,evet,35.0,46.6,1.33,738,0,2026-12-27 09:34
 export_geopackage,scripts/5_export/export_geopackage.py,hayır,10.8,5.9,0.55,517,0,2026-12-27 05:44
+compare_curves,scripts/2_timeseries/compare_curves.py,hayır,8.6,4.1,0.48,124,0,2026-12-27 13:29
+het_h1_test,scripts/4_het/het_h1_test.py,hayır,22.9,90.3,3.93,347,0,2026-12-27 13:30
+het_model_year,scripts/4_het/het_model_year.py,hayır,14.9,47.7,3.2,463,0,2026-12-27 13:30
+het_unburned,scripts/4_het/het_unburned.py,evet,192.9,115.1,0.6,1313,0,2026-12-27 13:33

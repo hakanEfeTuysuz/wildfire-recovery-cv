@@ -38,6 +38,15 @@ STEPS = [
     ("export_geopackage", "5_export/export_geopackage.py", False),
 ]
 
+EXTRA_STEPS = [
+    ("compare_curves", "2_timeseries/compare_curves.py", False),
+    ("het_h1_test", "4_het/het_h1_test.py", False),
+    ("het_model_year", "4_het/het_model_year.py", False),
+    ("het_unburned", "4_het/het_unburned.py", True),
+]
+
+ALL_STEPS = STEPS + EXTRA_STEPS
+
 
 def run_step(name, script, event_name, logs_dir):
     """Betiği alt süreçte çalıştırır; (çıkış kodu, duvar saati s, CPU s, tepe bellek MB)."""
@@ -63,15 +72,21 @@ def run_step(name, script, event_name, logs_dir):
     return code, wall, cpu, peak_mb
 
 
-def run_pipeline(event_name, start=None, only=None, skip=()):
+def run_pipeline(event_name, start=None, only=None, skip=(), extras=False):
     event = get_event(event_name)
     paths = event_paths(event, create=True)
     perf_csv = paths.tables_dir / "performance.csv"
-    names = [s[0] for s in STEPS]
+    all_names = [s[0] for s in ALL_STEPS]
 
-    steps = STEPS[names.index(start):] if start else STEPS
+    pool = EXTRA_STEPS if extras else STEPS
     if only:
-        steps = [s for s in steps if s[0] in only]
+        steps = [s for s in ALL_STEPS if s[0] in only]
+    else:
+        pool_names = [s[0] for s in pool]
+        if start and start not in pool_names:
+            hata(f"'{start}' seçili grupta yok (ek analizler için --extras ekle).")
+            return 1
+        steps = pool[pool_names.index(start):] if start else pool
     steps = [s for s in steps if s[0] not in skip]
 
     if not steps:
@@ -110,7 +125,7 @@ def run_pipeline(event_name, start=None, only=None, skip=()):
     if not prev.empty:
         prev = prev[~prev["adim"].isin(new["adim"])]
         new = pd.concat([prev, new], ignore_index=True)
-    order = {n: i for i, n in enumerate(names)}
+    order = {n: i for i, n in enumerate(all_names)}
     new = new.sort_values("adim", key=lambda s: s.map(order)).reset_index(drop=True)
     new.to_csv(perf_csv, index=False)
 
@@ -124,21 +139,24 @@ def run_pipeline(event_name, start=None, only=None, skip=()):
 
 
 def build_parser():
-    names = [s[0] for s in STEPS]
+    all_names = [s[0] for s in ALL_STEPS]
     ap = argparse.ArgumentParser(
         prog="wildfire",
         description="Çok yangınlı uydu tabanlı toparlanma analizi.",
     )
     ap.add_argument("event", choices=sorted(EVENTS), help="çalıştırılacak yangın olayı")
-    ap.add_argument("--from", dest="start", choices=names, help="bu adımdan başla")
-    ap.add_argument("--only", nargs="+", choices=names, help="yalnızca bu adımlar")
-    ap.add_argument("--skip", nargs="+", choices=names, default=[], help="bu adımları atla")
+    ap.add_argument("--extras", action="store_true", help="yalnızca dört ek analizi çalıştır")
+    ap.add_argument("--from", dest="start", choices=all_names, help="bu adımdan başla")
+    ap.add_argument("--only", nargs="+", choices=all_names, help="yalnızca bu adımlar")
+    ap.add_argument("--skip", nargs="+", choices=all_names, default=[], help="bu adımları atla")
     return ap
 
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
-    sys.exit(run_pipeline(args.event, start=args.start, only=args.only, skip=args.skip))
+    sys.exit(run_pipeline(
+        args.event, start=args.start, only=args.only, skip=args.skip, extras=args.extras
+    ))
 
 
 if __name__ == "__main__":

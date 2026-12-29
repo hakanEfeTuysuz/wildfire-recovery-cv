@@ -21,3 +21,7 @@ outputs/gis/
 *.gpkg
 *.tif
 *.tiff
+
+# Rapor dosyaları (kişisel bilgi içerir)
+kitapcik/
+durum_raporu*

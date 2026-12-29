@@ -249,15 +249,19 @@ wildfire marmaris --only recovery_metrics        # yalnızca bir adım
 
 İlk çalıştırmada aşamalar sırayla gitmelidir, çünkü sonraki adımlar öncekilerin ürettiği dosyaları kullanır.
 
-Dört ek analiz `wildfire` komutunun içinde yer almaz; ana analiz bittikten sonra ayrı ayrı çalıştırılır. Yangın `WILDFIRE_EVENT` ile seçilir (yazılmazsa Manavgat):
+Dört ek analiz ana akışın içinde değildir; ana analiz bittikten sonra `--extras` ile çalıştırılır:
 
 ```bash
-python scripts/2_timeseries/compare_curves.py   # doygunluk ve lojistik eğrinin karşılaştırılması
-python scripts/4_het/het_h1_test.py             # şiddet mi, yangın öncesi durum mu?
-python scripts/4_het/het_model_year.py          # doğrusal model ve 2025–2026 karşılaştırması
-python scripts/4_het/het_unburned.py            # yanmamış alanla karşılaştırma (görüntü indirir)
-WILDFIRE_EVENT=marmaris python scripts/4_het/het_h1_test.py   # aynı analiz, Marmaris için
+wildfire manavgat --extras                       # dört ek analizin hepsi
+wildfire marmaris --only het_h1_test             # yalnızca biri
 ```
+
+| Ek analiz          | Ne yapar?                                                    |
+| ------------------ | ------------------------------------------------------------ |
+| `compare_curves` | Doygunluk ve lojistik eğriyi karşılaştırır                   |
+| `het_h1_test`    | Şiddet mi, yangın öncesi durum mu daha belirleyici, sınar     |
+| `het_model_year` | Doğrusal modeli ve 2025–2026 haritalarını karşılaştırır       |
+| `het_unburned`   | Yanmamış alanla karşılaştırır (görüntü indirir)               |
 
 Ana analizin her adımının çıktısı `outputs/<yangın>/logs/` klasörüne, süre ve bellek ölçümleri `outputs/<yangın>/tables/performance.csv` dosyasına yazılır. Yoğun zaman serisi hariç ana analiz yaklaşık 1–1,5 saat sürer; sürenin önemli kısmı görüntü indirmeye gider. Yoğun seri tek başına 2–3 saat ekler, ama kesilirse kaldığı yerden devam eder. 8 GB bellek yeterli olmalıdır.
 

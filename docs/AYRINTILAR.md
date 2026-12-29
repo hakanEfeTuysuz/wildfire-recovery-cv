@@ -166,9 +166,10 @@ Tüm adımları tek komutla, sırayla ve ölçümlü çalıştırmak için:
 wildfire manavgat                                # tüm adımlar
 wildfire manavgat --from het_method              # bir adımdan başlayarak
 wildfire marmaris --skip build_dense_timeseries
+wildfire manavgat --extras                       # yalnızca dört ek analiz
 ```
 
-Yukarıda "(ek)" ile işaretlenen dört betik `wildfire` komutunun içinde değildir; ana adımlar bittikten sonra ayrı çalıştırılır (`het_unburned.py` ilk seferde görüntü indirir).
+Yukarıda "(ek)" ile işaretlenen dört betik varsayılan akışta çalışmaz; ana adımlar bittikten sonra `--extras` ile ya da adları `--only` seçeneğine yazılarak çalıştırılır (`het_unburned` ilk seferde görüntü indirir). `--from` ile bir ek analizden başlamak için `--extras` da yazılmalıdır. Hız ölçümü yapan `benchmark_dense_date.py` komutun dışındadır.
 
 Her adımın konsol çıktısı `outputs/<yangın>/logs/<adım>.txt` dosyasına; süre, CPU süresi ve en yüksek bellek kullanımı `outputs/<yangın>/tables/performance.csv` dosyasına yazılır. Bir adım hata verirse çalıştırma durur.
 
@@ -185,6 +186,7 @@ Birim testleri ağ erişimi gerektirmez; uzak okuma fonksiyonları sahte veriler
 - **het:** her pikselin tek bir kata düşmesi, test bloğu ve 3×3 komşularının eğitimden çıkarılması, küçük blok hatası, OOF tahmin, beceri skoru referansı, kantilden persentil, yayılım oranı, NaN'a dayanıklı düzleştirme, sürüm uyarısı.
 - **recovery:** analitik dönüş süresi, bilinen parametrelerin geri kazanılması, doğrusal artışın model süresi olarak raporlanmaması, gerçek platonun tanınması, sınıra dayanan tavanın işaretlenmesi.
 - **metrics:** RdNBR'nin literatür ölçeği ve küçük paydanın sınırlanması, RRI/R80P'nin y+4 ve y+5'in büyüğünü kullanması ve eksik yılı tolere etmesi, kayıp yoksa tanımsız olması, YrYr, T80 için eşik geçiş zamanının ara değerlenmesi, anlamsız veya azalan trendde süre verilmemesi.
+- **cli:** ana ve ek adımların ayrı çalışması, `--only`, `--skip` ve `--from` davranışı, hata veren adımda durma, `performance.csv` sırası (gerçek betikler çalıştırılmaz).
 
 Testlerin eski hataları yakaladığı, hatalar koda geçici olarak geri konularak doğrulanmıştır (SCL nodata, maske dolgusu, ofset, tampon bölge, kapsama eşiği).
 
